@@ -1,0 +1,61 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation.vector
+
+class CircleFilledAnimation extends ::Animation {
+    static jclassname = "CircleFilledAnimation";
+    static jpackage = "org.allbinary.animation.vector";
+    static jinterfaces = " ColorCompositeInterface ";
+    width = 0;
+    height = 0;
+
+    function initFields_CircleFilledAnimation() {
+        ;
+        ;
+    }
+    
+
+    function jinit_CircleFilledAnimation_3(width, height, basicColor) {
+        base.jinit_Animation_0();
+        this.initFields_CircleFilledAnimation();
+        this.width = width;
+        this.height = height;
+        this.setBasicColorP_1(basicColor);
+        return this;
+    }
+    
+
+    function nextFrame_0() {
+    }
+    
+
+    function paintXY_3(graphics, x, y) {
+        this.basicSetColorUtil.setBasicColorP3_3(graphics, this.getBasicColorP_0(), this.getColor_0());
+        graphics.fillRect_4(x, y, this.width, this.height);
+    }
+    
+
+    function getBasicColorP_0() {
+        return base.getBasicColorP_0();
+    }
+    
+
+    function setBasicColorP_1(basicColor) {
+        base.setBasicColorP_1(basicColor);
+    }
+}
+
+

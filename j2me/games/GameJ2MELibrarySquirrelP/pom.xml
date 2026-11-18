@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMSquirrel</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMSquirrel</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibrarySquirrelM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibrarySquirrelM</module>
+        <!--
+        <module>../../../../working_thirdpartysquirrel/security/BouncyCastleDESJavaLibrarySquirrelM</module>
+        <module>../../../../working_thirdpartysquirrel/communication/XmlRpc/XmlRpcJavaLibrarySquirrelM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibrarySquirrelM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibrarySquirrelM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibrarySquirrelM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibrarySquirrelM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibrarySquirrelM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibrarySquirrelM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibrarySquirrelM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibrarySquirrelM</module>
+
+        <module>../../DebugJavaLibrarySquirrelM</module>             
+        <module>../../ResourceLibrarySquirrelM</module>
+        <module>../../ResourceJ2MEJavaLibrarySquirrelM</module>
+        <!--<module>../../AndroidResourceLibrarySquirrelM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibrarySquirrelM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibrarySquirrelM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibrarySquirrelM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibrarySquirrelM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibrarySquirrelM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibrarySquirrelM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibrarySquirrelM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibrarySquirrelM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibrarySquirrelM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibrarySquirrelM</module>
+
+        <module>../../media/graphics/animation/AnimationLibrarySquirrelM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibrarySquirrelM</module>
+
+        <module>../../games/GameInputLibrarySquirrelM</module>
+
+        <module>../../games/GameScoresBaseJavaLibrarySquirrelM</module>
+        <module>../../games/GameScoresBaseJ2MELibrarySquirrelM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibrarySquirrelM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibrarySquirrelM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibrarySquirrelM</module>   
+        <module>../../games/GameConfigurationJavaLibrarySquirrelM</module>
+
+        <module>../../games/GameIntermissionLibrarySquirrelM</module>
+
+        <module>../../GroupLibrarySquirrelM</module>
+
+        <module>../../input/NoSensorJavaLibrarySquirrelM</module>
+
+        <module>../../input/AllBinarySensorJavaLibrarySquirrelM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibrarySquirrelM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibrarySquirrelM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibrarySquirrelM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibrarySquirrelM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibrarySquirrelM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibrarySquirrelM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibrarySquirrelM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibrarySquirrelM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibrarySquirrelM</module>
+        <module>../../input/MotionGestureJavaLibrarySquirrelM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibrarySquirrelM</module>
+
+        <module>../../games/GameInputPersistanceLibrarySquirrelM</module>
+        <module>../../games/GameInputNoPersistanceLibrarySquirrelM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibrarySquirrelM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibrarySquirrelM</module>
+        <module>../../input/NoGyroSensorJavaLibrarySquirrelM</module>
+        <module>../../input/JSEGyroSensorJavaLibrarySquirrelM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibrarySquirrelM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibrarySquirrelM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibrarySquirrelM</module>
+        <module>../../media/sound/NoPlayerJavaLibrarySquirrelM</module>
+        <module>../../media/sound/SoundJ2MELibrarySquirrelM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibrarySquirrelM</module>
+        <module>../../media/motion/NoVibrateJavaLibrarySquirrelM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibrarySquirrelM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibrarySquirrelM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibrarySquirrelM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibrarySquirrelM</module>
+        
+        <module>../../media/graphics/FormJavaLibrarySquirrelM</module>
+        <module>../../media/graphics/FormBaseJavaLibrarySquirrelM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibrarySquirrelM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibrarySquirrelM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibrarySquirrelM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibrarySquirrelM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibrarySquirrelM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibrarySquirrelM</module>
+        <module>../../games/GameResourceJavaLibrarySquirrelM</module>
+        <module>../../games/GameSoundsJavaLibrarySquirrelM</module>
+
+        <module>../../input/TouchInputLibrarySquirrelP</module>
+
+        <module>../../media/MediaDataSquirrelM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibrarySquirrelM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibrarySquirrelM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibrarySquirrelM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibrarySquirrelM</module>
+
+        <module>../../FullScreenNoneJavaLibrarySquirrelM</module>
+        <!--
+        <module>../../FullScreenJavaLibrarySquirrelM</module>
+        -->
+
+        <module>../../../physics/VelocityLibrarySquirrelM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibrarySquirrelM</module>
+
+        <module>../../lib/TrigJ2MELibrarySquirrelM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibrarySquirrelM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibrarySquirrelM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibrarySquirrelM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibrarySquirrelM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibrarySquirrelM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibrarySquirrelM</module>
+
+        <module>../GameNotificationJavaLibrarySquirrelM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibrarySquirrelM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibrarySquirrelM</module>
+        <module>../SWTJavaLibrarySquirrelM</module>
+        <module>../GameJ2MELibrarySquirrelM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOSquirrelM</module>
+        -->
+    
+    </modules>
+
+</project>
+

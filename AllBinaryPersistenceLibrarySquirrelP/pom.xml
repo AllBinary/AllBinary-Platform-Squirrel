@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPSquirrel</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPSquirrel</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibrarySquirrelM</module>
+        <module>../allbinary_src/PermutationsJavaLibrarySquirrelM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibrarySquirrelM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibrarySquirrelM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibrarySquirrelM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibrarySquirrelM</module>-->
+        <module>../j2me/PCResourceLibrarySquirrelM</module>
+        <module>../j2me/ProgressJ2MEJavaLibrarySquirrelM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibrarySquirrelM</module>
+        <!--<module>../allbinary_src/licensing/RemoteXmlRpcJavaLibrarySquirrelM</module>-->
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibrarySquirrelM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibrarySquirrelM</module>
+        -->
+    </modules>
+
+</project>
+

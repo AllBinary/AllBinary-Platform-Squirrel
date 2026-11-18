@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMSquirrel</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMSquirrel</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibrarySquirrelM</module>
+        <module>../TempBaseJavaLibrarySquirrelM</module>
+        
+        <module>../../allbinary_src/LogSquirrelM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcSquirrelM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibrarySquirrelM</module>
+
+        <module>../ExceptionHTMLJavaLibrarySquirrelM</module>
+        <module>../J2MEExceptionLibrarySquirrelM</module>
+        <module>../../allbinary_src/J2SEExceptionLibrarySquirrelM</module>
+        <module>../J2MEUtilJavaLibrarySquirrelM</module>
+        <module>../J2MEColorJavaLibrarySquirrelM</module>
+        <module>../EventJ2MELibrarySquirrelM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibrarySquirrelM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibrarySquirrelM</module>-->
+        <module>../logging/LoggingNoneSquirrelM</module>
+        <module>../logging/LoggingJ2MEAllSquirrelM</module>
+        <module>../logging/LoggingJ2MEExceptionSquirrelM</module>
+        <!--<module>../logging/LoggingAndroidAllSquirrelM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionSquirrelM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibrarySquirrelM</module>
+        
+        <module>../lib/BaseMathLibrarySquirrelM</module>
+        <module>../lib/BasicMathLibrarySquirrelM</module>
+        
+        <module>../../allbinary_src/ThreadLibrarySquirrelM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibrarySquirrelM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/ThreadJ2MELibrarySquirrelM</module>
+        <module>../time/TimeJavaLibrarySquirrelM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibrarySquirrelM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibrarySquirrelM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibrarySquirrelM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibrarySquirrelM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibrarySquirrelM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOSquirrelM</module>
+
+        <module>../lib/TrigBaseLibrarySquirrelM</module>
+
+    </modules>
+
+</project>
+

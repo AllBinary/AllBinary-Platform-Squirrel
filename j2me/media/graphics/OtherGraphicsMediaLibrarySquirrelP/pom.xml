@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>OtherGraphicsMediaLibraryPSquirrel</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>OtherGraphicsMediaLibraryPSquirrel</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../graphics/animation/vector/VectorAnimationBaseJavaLibrarySquirrelM</module>
+
+        <module>../../graphics/animation/vector/VectorAnimationJ2MEJavaLibrarySquirrelM</module>
+        <module>../../graphics/animation/vector/VectorAnimationJavaLibrarySquirrelM</module>
+
+        <module>../../graphics/VectorJavaLibrarySquirrelM</module>
+
+        <module>../../graphics/BoundsJavaLibrarySquirrelM</module>
+
+        <module>../../../../graphics/opengl/OpenGLESNullImageJavaLibrarySquirrelM</module>
+        <module>../../../../graphics/opengl/OpenGLESNullImageJ2MEJavaLibrarySquirrelM</module>
+
+        <module>../../graphics/animation/image/AllBinaryImageAnimationJavaLibrarySquirrelM</module>
+        <module>../../graphics/animation/sprite/AllBinarySpriteAnimationJavaLibrarySquirrelM</module>
+
+        <!--
+        ../../
+        <module>../../../../../worksquirrel/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibrarySquirrelM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../../worksquirrel/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimation2JavaLibrarySquirrelM</module>
+        -->
+
+        <module>../../graphics/animation/image/ImageJ2MEJavaLibrarySquirrelM</module>
+        <!--
+        <module>../../graphics/animation/image/ImageHTMLJavaLibrarySquirrelM</module>
+        -->
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibrarySquirrelM</module>-->
+        <!--
+        <module>../../graphics/animation/image/ImageAndroidJavaLibrarySquirrelM</module>
+        -->
+        <!--
+        <module>../../graphics/animation/image/ImageSwtJ2SEJavaLibrarySquirrelM</module>
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../../worksquirrel/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibrarySquirrelM</module>
+        <module>../../graphics/layer/AllBinaryTiledLayerJavaLibrarySquirrelM</module>
+        -->
+
+        <!-- Not used in Platform Libraries -->
+        <module>../../graphics/GraphicsBasicImageJavaLibrarySquirrelM</module>
+        <!--
+        -->
+        <module>../../graphics/animation/image/AllBinaryImageAnimationRotationJavaLibrarySquirrelM</module>
+
+    </modules>
+
+</project>
+

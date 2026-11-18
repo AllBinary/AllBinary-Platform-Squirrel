@@ -1,0 +1,59 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation.image
+
+class ImageArrayRotationAnimationPool extends ::BasicArrayListResetablePool {
+    static jclassname = "ImageArrayRotationAnimationPool";
+    static jpackage = "org.allbinary.animation.image";
+    static jinterfaces = " ";
+
+    function initFields_ImageArrayRotationAnimationPool() {
+    }
+    function staticGet_IMAGE_ROTATION_ANIMATION_POOL() {
+        if (!("ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL" in ::jstatic)) {
+            ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- null;
+            ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- ::ImageArrayRotationAnimationPool().jinit_ImageArrayRotationAnimationPool_1(::ImageArrayRotationAnimationCacheableInterfaceFactory().jinit_ImageArrayRotationAnimationCacheableInterfaceFactory_0());
+        }
+        return ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"];
+    }
+    function staticSet_IMAGE_ROTATION_ANIMATION_POOL(value) {
+        ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- value;
+        return value;
+    };
+    
+
+    function jinit_ImageArrayRotationAnimationPool_1(cacheableInterfaceFactoryInterface) {
+        base.jinit_BasicArrayListResetablePool_1(cacheableInterfaceFactoryInterface);
+        this.initFields_ImageArrayRotationAnimationPool();
+        return this;
+    }
+    
+
+    function getInstance_0() {
+        return ::ImageArrayRotationAnimationPool.staticGet_IMAGE_ROTATION_ANIMATION_POOL();
+    }
+    
+
+    function remove_1(key) {
+        local cacheableInterface = base.remove_1(key);
+        local allBinaryImageRotationAnimationInfo = key;
+        local imageArrayRotationAnimationCacheable = (cacheableInterface);
+        imageArrayRotationAnimationCacheable.setImageArray_1(allBinaryImageRotationAnimationInfo.getImageArray_0());
+        return cacheableInterface;
+    }
+}
+
+

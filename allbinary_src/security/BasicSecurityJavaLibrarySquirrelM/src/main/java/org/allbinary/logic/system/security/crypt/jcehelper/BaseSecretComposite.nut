@@ -1,0 +1,54 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.logic.system.security.crypt.jcehelper
+
+class BaseSecretComposite extends ::JObject {
+    static jclassname = "BaseSecretComposite";
+    static jpackage = "org.allbinary.logic.system.security.crypt.jcehelper";
+    static jinterfaces = " ";
+
+    function initFields_BaseSecretComposite() {
+    }
+
+    function jinit_BaseSecretComposite_0() {
+        base.jinit_JObject_0();
+        this.initFields_BaseSecretComposite();
+        return this;
+    }
+    function staticGet_NULL_SECRET_COMPOSITE() {
+        if (!("BaseSecretComposite.NULL_SECRET_COMPOSITE" in ::jstatic)) {
+            ::jstatic["BaseSecretComposite.NULL_SECRET_COMPOSITE"] <- null;
+            ::jstatic["BaseSecretComposite.NULL_SECRET_COMPOSITE"] <- ::BaseSecretComposite().jinit_BaseSecretComposite_0();
+        }
+        return ::jstatic["BaseSecretComposite.NULL_SECRET_COMPOSITE"];
+    }
+    function staticSet_NULL_SECRET_COMPOSITE(value) {
+        ::jstatic["BaseSecretComposite.NULL_SECRET_COMPOSITE"] <- value;
+        return value;
+    };
+    
+
+    function encrypt_1(array) {
+        return ::NullUtil.getInstance_0().NULL_BYTE_ARRAY;
+    }
+    
+
+    function decrypt_1(array) {
+        return ::NullUtil.getInstance_0().NULL_BYTE_ARRAY;
+    }
+}
+
+
