@@ -38,16 +38,16 @@
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibrarySquirrelM</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibrarySquirrelM</module>
         
-        <!--<module>../j2me/FullScreenJavaLibrarySquirrelM</module>-->
+        <module>../j2me/FullScreenJavaLibrarySquirrelM</module>
 
-        <!--<module>../j2me/SWTToJ2MELibrarySquirrelM</module>-->
+        <module>../j2me/SWTToJ2MELibrarySquirrelM</module>
         
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibrarySquirrelM</module>
         <module>../graphics/opengl/Min3dForNullJavaLibrarySquirrelM</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibrarySquirrelM</module>
         <module>../graphics/opengl/OpenGLESJavaLibrarySquirrelM</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibrarySquirrelM</module>
-        <!--<module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibrarySquirrelM</module>-->
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibrarySquirrelM</module>
 
         <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibrarySquirrelM</module>        
         <module>../j2me/media/graphics/geography/map/GeographicMapLibrarySquirrelM</module>
