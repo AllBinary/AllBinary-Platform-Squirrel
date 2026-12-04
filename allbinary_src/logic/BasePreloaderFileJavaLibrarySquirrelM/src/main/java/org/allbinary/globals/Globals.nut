@@ -53,7 +53,7 @@ class Globals extends ::JObject {
         local commonStrings = ::CommonStrings.getInstance_0();
         local appUrlGlobals = ::AppUrlGlobals().jinit_AppUrlGlobals_0();
         appUrlGlobals.setWebappPath_1(pathString);
-        jinheritedstatic(::Globals, "URLGLOBALS").init_1(appUrlGlobals);
+        ::URLGLOBALS.init_1(appUrlGlobals);
         ::WebappClassLoaderInfo.setLoader_1(classLoader);
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         stringBuffer.append_1("Setting Up AllBinary System Configuration Args: ");
@@ -69,12 +69,12 @@ class Globals extends ::JObject {
             stringBuffer.append_1(::CommonSeps.getInstance_0().SPACE);
             stringBuffer.append_1(::CommonSeps.getInstance_0().EQUALS);
             stringBuffer.append_1(::CommonSeps.getInstance_0().SPACE);
-            stringBuffer.append_1(jinheritedstatic(::Globals, "URLGLOBALS").getWebappPath_0());
+            stringBuffer.append_1(::URLGLOBALS.getWebappPath_0());
             this.logUtil.putF_3(stringBuffer.toString_0(), this, commonStrings.INIT);
         }
         stringBuffer.delete_2(0, stringBuffer.length_0());
         stringBuffer.append_1("Webapp Path Set To: ");
-        stringBuffer.append_1(jinheritedstatic(::Globals, "URLGLOBALS").getWebappPath_0());
+        stringBuffer.append_1(::URLGLOBALS.getWebappPath_0());
         this.logUtil.putF_3(stringBuffer.toString_0(), this, commonStrings.INIT);
     }
 }

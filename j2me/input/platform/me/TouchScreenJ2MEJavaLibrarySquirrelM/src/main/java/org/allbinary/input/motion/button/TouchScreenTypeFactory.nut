@@ -22,12 +22,6 @@ class TouchScreenTypeFactory extends ::JObject {
 
     function initFields_TouchScreenTypeFactory() {
     }
-
-    function jinit_TouchScreenTypeFactory_0() {
-        base.jinit_JObject_0();
-        this.initFields_TouchScreenTypeFactory();
-        return this;
-    }
     function staticGet_instance() {
         if (!("TouchScreenTypeFactory.instance" in ::jstatic)) {
             ::jstatic["TouchScreenTypeFactory.instance"] <- null;
@@ -46,9 +40,12 @@ class TouchScreenTypeFactory extends ::JObject {
     }
     
 
-    function TouchScreenTypeFactory_0() {
+    function jinit_TouchScreenTypeFactory_0() {
+        base.jinit_JObject_0();
+        this.initFields_TouchScreenTypeFactory();
         local touchScreenFactory = ::TouchScreenFactory.getInstance_0();
         touchScreenFactory.setTouch_1(true);
+        return this;
     }
 }
 

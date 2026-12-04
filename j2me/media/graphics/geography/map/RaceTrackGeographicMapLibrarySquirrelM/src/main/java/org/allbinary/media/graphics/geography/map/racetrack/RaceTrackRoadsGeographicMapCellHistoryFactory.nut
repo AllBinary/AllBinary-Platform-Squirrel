@@ -1,0 +1,50 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+class RaceTrackRoadsGeographicMapCellHistoryFactory extends ::JObject {
+    static jclassname = "RaceTrackRoadsGeographicMapCellHistoryFactory";
+    static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
+    static jinterfaces = " ";
+
+    function initFields_RaceTrackRoadsGeographicMapCellHistoryFactory() {
+    }
+    function staticGet_geographicMapCellHistory() {
+        if (!("RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory" in ::jstatic)) {
+            ::jstatic["RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory"] <- null;
+            ::jstatic["RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory"] <- ::GeographicMapCellHistory().jinit_GeographicMapCellHistory_0();
+        }
+        return ::jstatic["RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory"];
+    }
+    function staticSet_geographicMapCellHistory(value) {
+        ::jstatic["RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory"] <- value;
+        return value;
+    };
+    
+
+    function jinit_RaceTrackRoadsGeographicMapCellHistoryFactory_0() {
+        base.jinit_JObject_0();
+        this.initFields_RaceTrackRoadsGeographicMapCellHistoryFactory();
+        return this;
+    }
+    
+
+    function getInstance_0() {
+        return ::RaceTrackRoadsGeographicMapCellHistoryFactory.staticGet_geographicMapCellHistory();
+    }
+}
+
+

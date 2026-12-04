@@ -28,9 +28,9 @@ class WeaponLayerArrayLayerCircularStaticPool extends ::JObject {
     function initFields_WeaponLayerArrayLayerCircularStaticPool() {
         this.MAX = 5;
         this.circularIndexUtil = ::CircularIndexUtil.createInstance_1(this.MAX);
-        this.WEAPONLAYER_ARRAY = null;
-        this.TWO_WEAPONLAYER_ARRAY = null;
-        this.THREE_WEAPONLAYER_ARRAY = null;
+        this.WEAPONLAYER_ARRAY = jnewarray(jint(this.MAX * 2), null);
+        this.TWO_WEAPONLAYER_ARRAY = jnewarray(this.MAX, null);
+        this.THREE_WEAPONLAYER_ARRAY = jnewarray(this.MAX, null);
     }
 
     function jinit_WeaponLayerArrayLayerCircularStaticPool_0() {
@@ -57,17 +57,14 @@ class WeaponLayerArrayLayerCircularStaticPool extends ::JObject {
     
 
     function init_0() {
-        local WEAPONLAYER_ARRAY = jnewarray(jint(this.MAX * 2), null);
-        local TWO_WEAPONLAYER_ARRAY = jnewarray(this.MAX, null);
-        local THREE_WEAPONLAYER_ARRAY = jnewarray(this.MAX, null);
         for (local index = 0; (index < this.MAX); index++) {
-            WEAPONLAYER_ARRAY[index] = jnewarray(1, null);
-            TWO_WEAPONLAYER_ARRAY[index] = jnewarray(2, null);
-            THREE_WEAPONLAYER_ARRAY[index] = jnewarray(3, null);
+            this.WEAPONLAYER_ARRAY[index] = jnewarray(1, null);
+            this.TWO_WEAPONLAYER_ARRAY[index] = jnewarray(2, null);
+            this.THREE_WEAPONLAYER_ARRAY[index] = jnewarray(3, null);
         }
-        this.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY;
-        this.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY;
-        this.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY;
+        this.WEAPONLAYER_ARRAY = this.WEAPONLAYER_ARRAY;
+        this.TWO_WEAPONLAYER_ARRAY = this.TWO_WEAPONLAYER_ARRAY;
+        this.THREE_WEAPONLAYER_ARRAY = this.THREE_WEAPONLAYER_ARRAY;
     }
     
 

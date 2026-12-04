@@ -53,12 +53,18 @@ list="$object_dir/files.txt"
     # allbinary_java.nut first, then the java/... classes
     find "$short_tree/r" -maxdepth 1 -type f -name '*.nut' | sort
     find "$short_tree/r" -mindepth 2 -type f -name '*.nut' | sort
-    find "$short_tree/d" -type f -name '*.nut' | sort | while IFS= read -r file; do
-        if sed -n 's/^class \([A-Za-z0-9_]*\) extends.*/\1/p' "$file" | grep -qxF -f "$project_classes"; then continue; fi
-        echo "$file"
-    done
+    # one grep and one awk for all dependency files (a process per file made the check take minutes per module in
+    # Cygwin, Quirrel precedent): the files that declare a class of this project are left out
+    find "$short_tree/d" -type f -name '*.nut' | sort > "$object_dir/dependency-files.txt"
+    if [ -s "$object_dir/dependency-files.txt" ]; then
+        (cd "$short_tree/d" && find . -type f -name '*.nut' -exec grep -H -o '^class [A-Za-z0-9_]* extends' {} + ) \
+            | awk '{ file = $0; sub(/:class .*/, "", file); sub(/^\.\//, "", file); name = $0; sub(/.*:class /, "", name); sub(/ extends$/, "", name); print file " " name }' > "$object_dir/dependency-classes.txt"
+        awk -v prefix="$short_tree/d/" 'FILENAME == ARGV[1] { project[$0] = 1; next }
+            FILENAME == ARGV[2] { if ($2 in project) skip[prefix $1] = 1; next }
+            !($0 in skip) { print }' "$project_classes" "$object_dir/dependency-classes.txt" "$object_dir/dependency-files.txt"
+    fi
     find "$short_tree/p" -type f -name '*.nut' | sort
-} | while IFS= read -r file; do cygpath -w "$file"; done > "$list"
+} | cygpath -w -f - > "$list"
 
 echo "Squirrel sources: $(find "$source_dir" -name '*.nut' | wc -l)"
 output="$("$compiler" "${compiler_flags[@]}" "@$(cygpath -w "$list")" 2>&1)"

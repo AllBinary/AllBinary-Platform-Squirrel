@@ -32,7 +32,7 @@ class NullUtil extends ::JObject {
     NULL_FLOAT_ARRAY = null;
 
     function initFields_NullUtil() {
-        this.NULL_OBJECT = ::Any().jinit_Any_0();
+        this.NULL_OBJECT = ::JObject().jinit_JObject_0();
         this.NULL_CLASS = jgetclass(this.NULL_OBJECT);
         this.NULL_OBJECT_ARRAY = jnewarray(0, null);
         this.NULL_CHAR_ARRAY = jnewarray(0, 0);
