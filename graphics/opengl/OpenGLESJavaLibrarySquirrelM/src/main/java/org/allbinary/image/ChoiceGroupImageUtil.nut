@@ -61,7 +61,8 @@ class ChoiceGroupImageUtil extends ::JObject {
     }
     
 
-    function update_1(gl) {
+    // jquirrel overload: GL
+    function update_1_jo1(gl) {
         local features = ::Features.getInstance_0();
         local choiceGroupFactory = ::ChoiceGroupImageFactory.getInstance_0();
         local imageArray = choiceGroupFactory.getImageArray_0();
@@ -76,7 +77,8 @@ class ChoiceGroupImageUtil extends ::JObject {
     }
     
 
-    function update_1(graphics) {
+    // jquirrel overload: Graphics
+    function update_1_jo2(graphics) {
         local features = ::Features.getInstance_0();
         local choiceGroupFactory = ::ChoiceGroupImageFactory.getInstance_0();
         local imageArray = choiceGroupFactory.getImageArray_0();
@@ -88,6 +90,12 @@ class ChoiceGroupImageUtil extends ::JObject {
             }
         }
         choiceGroupFactory.init_1(imageArray);
+    }
+
+    // Quirrel: Java overloads of update_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function update_1(jarg0) {
+        if (::jquirreloverload([jarg0], "GL")) return this.update_1_jo1(jarg0);
+        return this.update_1_jo2(jarg0);
     }
 }
 

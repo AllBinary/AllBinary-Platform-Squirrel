@@ -24,7 +24,7 @@ class LoadGameForm extends ::CommandForm {
 
     function initFields_LoadGameForm() {
         this.meUtil = ::MIDPUtil.getInstance_0();
-        this.areChoices = false;
+        ;
     }
     
 
@@ -55,7 +55,7 @@ class LoadGameForm extends ::CommandForm {
             this.add_3(list, "Select A Saved Game", ::Choice.staticGet_EXCLUSIVE());
             this.areChoices = true;
         } else {
-            this.meUtil.appendItem_2(this, ::StringItem().jinit_StringItem_3("No Saved Games", ::StringUtil.getInstance_0().EMPTY_STRING, ::Item.staticGet_PLAIN()));
+            this.meUtil.appendItem_2(this, ::StringItem().jinit_StringItem_3("No Saved Games", ::StringUtil.getInstance_0().EMPTY_STRING, ::jinheritedstatic(::LcduiItem, "PLAIN")));
             this.areChoices = false;
         }
         base.update_0();

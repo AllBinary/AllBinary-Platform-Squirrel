@@ -88,7 +88,7 @@ class ResourceUtil extends ::JObject {
         local commonSeps = ::CommonSeps.getInstance_0();
         local index = resource.indexOf_1(commonSeps.COLON);
         local resourcePath = resource.substring_1(jint(index + startIndex));
-        local inputStream = jgetclass(resource).getResourceAsStream_1(resourcePath);
+        local inputStream = ::ClassLoader.getClassResourceAsStream_2(jgetclass(resource), resourcePath);
         if ((inputStream != null)) {
             return inputStream;
         }

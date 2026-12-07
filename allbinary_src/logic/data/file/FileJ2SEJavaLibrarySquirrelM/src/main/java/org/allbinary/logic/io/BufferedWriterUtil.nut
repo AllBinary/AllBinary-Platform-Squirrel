@@ -54,7 +54,8 @@ class BufferedWriterUtil extends ::JObject {
     }
     
 
-    function overwrite_2(path, data) {
+    // jquirrel overload: String String
+    function overwrite_2_jo1(path, data) {
         local abFile = ::AbFile.createAbFile_1(path);
         if (abFile.exists_0()) {
             this.logUtil.putF_3((this.REMOVING_OLD + path), this, this.commonStrings.CREATE);
@@ -75,7 +76,8 @@ class BufferedWriterUtil extends ::JObject {
     }
     
 
-    function overwrite_2(abFile, data) {
+    // jquirrel overload: AbFile String
+    function overwrite_2_jo2(abFile, data) {
         if (abFile.exists_0()) {
             this.logUtil.putF_3((this.REMOVING_OLD + abFile.getPath_0()), this, this.commonStrings.CREATE);
             abFile.delete_0();
@@ -92,6 +94,12 @@ class BufferedWriterUtil extends ::JObject {
             }
         }
         this.write_2(abFile, data);
+    }
+
+    // Quirrel: Java overloads of overwrite_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function overwrite_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "String String")) return this.overwrite_2_jo1(jarg0, jarg1);
+        return this.overwrite_2_jo2(jarg0, jarg1);
     }
     
 

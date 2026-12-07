@@ -51,7 +51,8 @@ class VectorMirrorGenerator extends ::JObject {
     }
     
 
-    function getInstance_2(points, width) {
+    // jquirrel overload: [] int
+    function getInstance_2_jo1(points, width) {
         try {
             local pointFactory = ::PointFactory.getInstance_0();
             local pointBasicArrayList = null;
@@ -87,11 +88,18 @@ class VectorMirrorGenerator extends ::JObject {
     }
     
 
-    function getInstance_2(pointBasicArrayList, width) {
+    // jquirrel overload: BasicArrayList int
+    function getInstance_2_jo2(pointBasicArrayList, width) {
         local graphicsPipe = ::BasicGraphicsPipeline().jinit_BasicGraphicsPipeline_1(pointBasicArrayList);
         graphicsPipe.createMatrix_0();
         graphicsPipe.mirror_1(width);
         return graphicsPipe.getMatrix_0();
+    }
+
+    // Quirrel: Java overloads of getInstance_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function getInstance_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "[] int")) return this.getInstance_2_jo1(jarg0, jarg1);
+        return this.getInstance_2_jo2(jarg0, jarg1);
     }
 }
 

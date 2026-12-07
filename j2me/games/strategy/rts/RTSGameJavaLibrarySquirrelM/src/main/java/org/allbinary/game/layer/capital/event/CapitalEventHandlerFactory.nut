@@ -44,8 +44,10 @@ class CapitalEventHandlerFactory extends ::JObject {
     
 
     function jstaticinit() {
+        {
         for (local index = jint(::CapitalEventHandlerFactory.staticGet_capitalEventHandlerArray().len() - 1); (index >= 0); index--) {
             ::CapitalEventHandlerFactory.staticGet_capitalEventHandlerArray()[index] = ::CapitalEventHandler().jinit_CapitalEventHandler_0();
+        }
         }
     }
     

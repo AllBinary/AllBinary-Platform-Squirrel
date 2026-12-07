@@ -53,7 +53,7 @@ class CommandTextItemArrayFactory extends ::JObject {
             if ((command.getPriority_0() < priorityLimit)) {
                 local aBoolean = this.visitorInterface.visit_1(command);
                 if (aBoolean.booleanValue_0()) {
-                    textItem = ::CommandTextItem().jinit_CommandTextItem_5(command, ::ImageItem.staticGet_LAYOUT_DEFAULT(), ::StringUtil.getInstance_0().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
+                    textItem = ::CommandTextItem().jinit_CommandTextItem_5(command, ::jinheritedstatic(::LcduiImageItem, "LAYOUT_DEFAULT"), ::StringUtil.getInstance_0().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
                     this.list.add_1(textItem);
                 }
             }
