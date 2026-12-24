@@ -85,7 +85,7 @@ class AllBinaryMediaManager extends ::JObject {
     
 
     function createPlayer_1(resource) {
-        if (resource.startsWith_1(::Manager.staticGet_TONE_DEVICE_LOCATOR())) {
+        if ((((resource != null) && (::Manager.staticGet_TONE_DEVICE_LOCATOR() != null)) && resource.startsWith_1(::Manager.staticGet_TONE_DEVICE_LOCATOR()))) {
             return ::AllBinaryMediaManager.createPlayerFromInputStream_2(::ByteArrayInputStream().jinit_ByteArrayInputStream_1(::NullUtil.getInstance_0().NULL_BYTE_ARRAY), ::AudioContentTypeDataFactory.getInstance_0().MIME_AUDIO_TONE.getName_0());
         } else if (::Features.getInstance_0().isFeature_1(::GameFeatureFactory.getInstance_0().SOUND)) {
             try {

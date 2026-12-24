@@ -19,22 +19,31 @@ class OpenGLFeatureUtil extends ::JObject {
     static jclassname = "OpenGLFeatureUtil";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLFeatureUtil"];
     anyThreed = false;
 
     function initFields_OpenGLFeatureUtil() {
         ;
     }
     function staticGet_instance() {
-        if (!("OpenGLFeatureUtil.instance" in ::jstatic)) {
-            ::jstatic["OpenGLFeatureUtil.instance"] <- null;
-            ::jstatic["OpenGLFeatureUtil.instance"] <- ::OpenGLFeatureUtil().jinit_OpenGLFeatureUtil_0();
+        if (::OpenGLFeatureUtil.jclinitstate[0] != 3) {
+            jclinit(::OpenGLFeatureUtil);
+            if (!("OpenGLFeatureUtil.instance" in ::jstatic)) {
+                ::jstatic["OpenGLFeatureUtil.instance"] <- null;
+                ::jstatic["OpenGLFeatureUtil.instance"] <- ::OpenGLFeatureUtil().jinit_OpenGLFeatureUtil_0();
+            }
         }
         return ::jstatic["OpenGLFeatureUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLFeatureUtil.jclinitstate[0] != 3) jclinit(::OpenGLFeatureUtil);
         ::jstatic["OpenGLFeatureUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLFeatureUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class OpenGLFeatureUtil extends ::JObject {
     
 
     function jinit_OpenGLFeatureUtil_0() {
+        if (::OpenGLFeatureUtil.jclinitstate[0] != 3) jclinit(::OpenGLFeatureUtil);
         base.jinit_JObject_0();
         this.initFields_OpenGLFeatureUtil();
         local openGLConfiguration = ::OpenGLConfiguration.getInstance_0();

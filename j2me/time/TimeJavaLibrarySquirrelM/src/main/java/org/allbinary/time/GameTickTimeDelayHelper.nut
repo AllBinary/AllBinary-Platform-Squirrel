@@ -24,7 +24,7 @@ class GameTickTimeDelayHelper extends ::JObject {
     lastStartTime = 0;
 
     function initFields_GameTickTimeDelayHelper() {
-        this.timeDelta = 0;
+        ;
         ;
         ;
     }

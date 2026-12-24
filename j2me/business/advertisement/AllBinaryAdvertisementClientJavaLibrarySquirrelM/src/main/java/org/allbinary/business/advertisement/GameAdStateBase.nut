@@ -26,7 +26,7 @@ class GameAdStateBase extends ::JObject {
     function initFields_GameAdStateBase() {
         ;
         this.advertisementsP = ::Advertisements().jinit_Advertisements_0();
-        this.okayToShowAdsP = false;
+        ;
     }
     
 

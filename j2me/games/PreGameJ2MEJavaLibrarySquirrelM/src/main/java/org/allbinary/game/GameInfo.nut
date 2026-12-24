@@ -19,6 +19,7 @@ class GameInfo extends ::JObject {
     static jclassname = "GameInfo";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInfo"];
     logUtil = null;
     gameInfoData = null;
     gameType = null;
@@ -36,37 +37,44 @@ class GameInfo extends ::JObject {
         ;
         ;
         ;
-        this.highestLevel = 0;
+        ;
         ;
         this.NEW_LEVEL = "New Level: ";
         this.SET_CURRENT_LEVEL = "setCurrentLevel";
         this.NEXT_GAME_LEVEL = "nextGameLevel";
     }
     function staticGet_NONE() {
-        if (!("GameInfo.NONE" in ::jstatic)) {
-            ::jstatic["GameInfo.NONE"] <- null;
-            ::jstatic["GameInfo.NONE"] <- ::GameInfo().jinit_GameInfo_5(::GameTypeFactory.getInstance_0().NONE, ::GameMode.staticGet_NONE(), ::PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, jint(-1), jint(-1));
+        if (::GameInfo.jclinitstate[0] != 3) {
+            jclinit(::GameInfo);
+            if (!("GameInfo.NONE" in ::jstatic)) {
+                ::jstatic["GameInfo.NONE"] <- null;
+                ::jstatic["GameInfo.NONE"] <- ::GameInfo().jinit_GameInfo_5(::GameTypeFactory.getInstance_0().NONE, ::GameMode.staticGet_NONE(), ::PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, jint(-1), jint(-1));
+            }
         }
         return ::jstatic["GameInfo.NONE"];
     }
     function staticSet_NONE(value) {
+        if (::GameInfo.jclinitstate[0] != 3) jclinit(::GameInfo);
         ::jstatic["GameInfo.NONE"] <- value;
         return value;
     };
     function staticGet_LEVEL_NAME() {
-        if (!("GameInfo.LEVEL_NAME" in ::jstatic)) {
-            ::jstatic["GameInfo.LEVEL_NAME"] <- null;
-            ::jstatic["GameInfo.LEVEL_NAME"] <- "LEVEL";
-        }
+        if (!("GameInfo.LEVEL_NAME" in ::jstatic)) ::jstatic["GameInfo.LEVEL_NAME"] <- "LEVEL";
         return ::jstatic["GameInfo.LEVEL_NAME"];
     }
     function staticSet_LEVEL_NAME(value) {
+        if (::GameInfo.jclinitstate[0] != 3) jclinit(::GameInfo);
         ::jstatic["GameInfo.LEVEL_NAME"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameInfo, ["NONE", "LEVEL_NAME"]);
+    }
     
 
     function jinit_GameInfo_5(gameType, gameMode, playerType, highestLevel, currentLevel) {
+        if (::GameInfo.jclinitstate[0] != 3) jclinit(::GameInfo);
         base.jinit_JObject_0();
         this.initFields_GameInfo();
         this.gameType = gameType;
@@ -116,7 +124,7 @@ class GameInfo extends ::JObject {
 
     function nextGameLevel_0() {
         if ((this.getCurrentLevel_0() < this.getHighestLevel_0())) {
-            this.currentLevel++;
+            this.currentLevel += (this.currentLevel != 2147483647 ? 1 : -4294967295);
         }
         this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1(::CommonLabels.getInstance_0().NEXT).append_1(::CommonSeps.getInstance_0().SPACE).append_1(this.NEW_LEVEL).appendint_1(this.getCurrentLevel_0()).toString_0(), this, this.NEXT_GAME_LEVEL);
     }
@@ -124,7 +132,7 @@ class GameInfo extends ::JObject {
 
     function previousGameLevel_0() {
         if ((this.getCurrentLevel_0() > 1)) {
-            this.currentLevel--;
+            this.currentLevel -= (this.currentLevel != -2147483648 ? 1 : -4294967295);
         }
     }
     

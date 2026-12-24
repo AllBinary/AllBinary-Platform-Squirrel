@@ -23,7 +23,7 @@ class ReloadTechnology extends ::JObject {
     maxLevel = 0;
 
     function initFields_ReloadTechnology() {
-        this.level = 0;
+        ;
         ;
     }
     
@@ -90,7 +90,7 @@ class ReloadTechnology extends ::JObject {
     
 
     function upgrade_0() {
-        this.level++;
+        this.level += (this.level != 2147483647 ? 1 : -4294967295);
         local unitTechnologySingletonFactory = ::UnitTechnologySingletonFactory.getInstance_0();
         unitTechnologySingletonFactory.setReload_1(jint(unitTechnologySingletonFactory.getReload_0() + (jint(this.getLevel_0() * 10))));
     }

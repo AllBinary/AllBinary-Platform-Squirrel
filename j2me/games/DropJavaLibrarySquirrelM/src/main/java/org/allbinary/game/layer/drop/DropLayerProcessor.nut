@@ -19,23 +19,33 @@ class DropLayerProcessor extends ::BasicLayerProcessor {
     static jclassname = "DropLayerProcessor";
     static jpackage = "org.allbinary.game.layer.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DropLayerProcessor"];
 
     function initFields_DropLayerProcessor() {
     }
     function staticGet_LAYER_PROCESSOR() {
-        if (!("DropLayerProcessor.LAYER_PROCESSOR" in ::jstatic)) {
-            ::jstatic["DropLayerProcessor.LAYER_PROCESSOR"] <- null;
-            ::jstatic["DropLayerProcessor.LAYER_PROCESSOR"] <- ::DropLayerProcessor().jinit_DropLayerProcessor_0();
+        if (::DropLayerProcessor.jclinitstate[0] != 3) {
+            jclinit(::DropLayerProcessor);
+            if (!("DropLayerProcessor.LAYER_PROCESSOR" in ::jstatic)) {
+                ::jstatic["DropLayerProcessor.LAYER_PROCESSOR"] <- null;
+                ::jstatic["DropLayerProcessor.LAYER_PROCESSOR"] <- ::DropLayerProcessor().jinit_DropLayerProcessor_0();
+            }
         }
         return ::jstatic["DropLayerProcessor.LAYER_PROCESSOR"];
     }
     function staticSet_LAYER_PROCESSOR(value) {
+        if (::DropLayerProcessor.jclinitstate[0] != 3) jclinit(::DropLayerProcessor);
         ::jstatic["DropLayerProcessor.LAYER_PROCESSOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DropLayerProcessor, ["LAYER_PROCESSOR"]);
+    }
     
 
     function jinit_DropLayerProcessor_0() {
+        if (::DropLayerProcessor.jclinitstate[0] != 3) jclinit(::DropLayerProcessor);
         base.jinit_BasicLayerProcessor_0();
         this.initFields_DropLayerProcessor();
         return this;

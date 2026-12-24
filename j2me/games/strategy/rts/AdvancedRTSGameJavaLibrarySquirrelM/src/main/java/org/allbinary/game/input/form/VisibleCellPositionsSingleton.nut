@@ -19,6 +19,7 @@ class VisibleCellPositionsSingleton extends ::JObject {
     static jclassname = "VisibleCellPositionsSingleton";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " BuildingEventListenerInterface ScrollMapEventListenerInterface ";
+    static jclinitstate = [0, "VisibleCellPositionsSingleton"];
     stationaryVisibleCellPositions = null;
     visibleCellPositions = null;
     currentlyVisibleCellPositions = null;
@@ -34,19 +35,27 @@ class VisibleCellPositionsSingleton extends ::JObject {
         this.ALL_VISIBLE_TILEDLAYER = ::SimpleTiledLayer().jinit_SimpleTiledLayer_4(0, 0, 0, 0);
         this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
         this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
-        this.currentIndex = 0;
+        ;
     }
     function staticGet_instance() {
-        if (!("VisibleCellPositionsSingleton.instance" in ::jstatic)) {
-            ::jstatic["VisibleCellPositionsSingleton.instance"] <- null;
-            ::jstatic["VisibleCellPositionsSingleton.instance"] <- ::VisibleCellPositionsSingleton().jinit_VisibleCellPositionsSingleton_0();
+        if (::VisibleCellPositionsSingleton.jclinitstate[0] != 3) {
+            jclinit(::VisibleCellPositionsSingleton);
+            if (!("VisibleCellPositionsSingleton.instance" in ::jstatic)) {
+                ::jstatic["VisibleCellPositionsSingleton.instance"] <- null;
+                ::jstatic["VisibleCellPositionsSingleton.instance"] <- ::VisibleCellPositionsSingleton().jinit_VisibleCellPositionsSingleton_0();
+            }
         }
         return ::jstatic["VisibleCellPositionsSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::VisibleCellPositionsSingleton.jclinitstate[0] != 3) jclinit(::VisibleCellPositionsSingleton);
         ::jstatic["VisibleCellPositionsSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::VisibleCellPositionsSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@ class VisibleCellPositionsSingleton extends ::JObject {
     
 
     function jinit_VisibleCellPositionsSingleton_0() {
+        if (::VisibleCellPositionsSingleton.jclinitstate[0] != 3) jclinit(::VisibleCellPositionsSingleton);
         base.jinit_JObject_0();
         this.initFields_VisibleCellPositionsSingleton();
         ::LocalPlayerBuildingEventHandler.getInstance_0().addListenerInterface_1(this);
@@ -93,7 +103,7 @@ class VisibleCellPositionsSingleton extends ::JObject {
     function addStationaryCellPositions_1(list) {
         for (local index = jint(list.size_0() - 1); (index >= 0); index--) {
             local cellPosition = list.get_1(index);
-            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]++;
+            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = jshort(this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1);
         }
     }
     
@@ -101,7 +111,7 @@ class VisibleCellPositionsSingleton extends ::JObject {
     function removeStationaryCellPositions_1(list) {
         for (local index = jint(list.size_0() - 1); (index >= 0); index--) {
             local cellPosition = list.get_1(index);
-            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]--;
+            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = jshort(this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] - 1);
         }
     }
     
@@ -117,7 +127,7 @@ class VisibleCellPositionsSingleton extends ::JObject {
                 }
             }
         }
-        this.currentIndex++;
+        this.currentIndex += (this.currentIndex != 2147483647 ? 1 : -4294967295);
         if ((this.currentIndex > 10)) {
             this.currentIndex = 0;
         }
@@ -136,13 +146,13 @@ class VisibleCellPositionsSingleton extends ::JObject {
     function addCellPositions_1(list) {
         for (local index = jint(list.size_0() - 1); (index >= 0); index--) {
             local cellPosition = list.get_1(index);
-            this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]++;
+            this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = jshort(this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1);
         }
     }
     
 
     function isVisible_1(cellPosition) {
-        if ((this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] > 0)) {
+        if ((jint(this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]) > 0)) {
             return true;
         } else {
             return false;

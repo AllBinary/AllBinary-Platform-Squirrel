@@ -19,22 +19,31 @@ class PrimaryWaypointHelper extends ::JObject {
     static jclassname = "PrimaryWaypointHelper";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PrimaryWaypointHelper"];
     waypointLayer = null;
 
     function initFields_PrimaryWaypointHelper() {
         this.waypointLayer = ::NullPathFindingLayer.staticGet_NULL_PATH_FINDING_LAYER();
     }
     function staticGet_instance() {
-        if (!("PrimaryWaypointHelper.instance" in ::jstatic)) {
-            ::jstatic["PrimaryWaypointHelper.instance"] <- null;
-            ::jstatic["PrimaryWaypointHelper.instance"] <- ::PrimaryWaypointHelper().jinit_PrimaryWaypointHelper_0();
+        if (::PrimaryWaypointHelper.jclinitstate[0] != 3) {
+            jclinit(::PrimaryWaypointHelper);
+            if (!("PrimaryWaypointHelper.instance" in ::jstatic)) {
+                ::jstatic["PrimaryWaypointHelper.instance"] <- null;
+                ::jstatic["PrimaryWaypointHelper.instance"] <- ::PrimaryWaypointHelper().jinit_PrimaryWaypointHelper_0();
+            }
         }
         return ::jstatic["PrimaryWaypointHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::PrimaryWaypointHelper.jclinitstate[0] != 3) jclinit(::PrimaryWaypointHelper);
         ::jstatic["PrimaryWaypointHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PrimaryWaypointHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class PrimaryWaypointHelper extends ::JObject {
     
 
     function jinit_PrimaryWaypointHelper_0() {
+        if (::PrimaryWaypointHelper.jclinitstate[0] != 3) jclinit(::PrimaryWaypointHelper);
         base.jinit_JObject_0();
         this.initFields_PrimaryWaypointHelper();
         return this;

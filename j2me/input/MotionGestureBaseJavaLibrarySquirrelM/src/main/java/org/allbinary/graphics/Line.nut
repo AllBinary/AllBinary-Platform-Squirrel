@@ -27,8 +27,8 @@ class Line extends ::JObject {
     function initFields_Line() {
         ;
         ;
-        this.deltaX = 0.0;
-        this.deltaY = 0.0;
+        ;
+        ;
     }
     
 

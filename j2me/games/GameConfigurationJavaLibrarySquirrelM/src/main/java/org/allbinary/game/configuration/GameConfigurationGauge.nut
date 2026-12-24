@@ -25,7 +25,7 @@ class GameConfigurationGauge extends ::Gauge {
     
 
     function jinit_GameConfigurationGauge_1(gameConfiguration) {
-        base.jinit_Gauge_4(gameConfiguration.getName_0(), gameConfiguration.isModifiable_0().booleanValue_0(), (gameConfiguration.getMaxValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()), (gameConfiguration.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
+        base.jinit_Gauge_4(gameConfiguration.getName_0(), gameConfiguration.isModifiable_0().booleanValue_0(), jint(gameConfiguration.getMaxValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()), jint(gameConfiguration.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
         this.initFields_GameConfigurationGauge();
         return this;
     }

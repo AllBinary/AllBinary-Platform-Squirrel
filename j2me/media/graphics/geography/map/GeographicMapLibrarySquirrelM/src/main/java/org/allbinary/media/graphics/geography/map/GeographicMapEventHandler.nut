@@ -19,22 +19,31 @@ class GeographicMapEventHandler extends ::BasicEventHandler {
     static jclassname = "GeographicMapEventHandler";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapEventHandler"];
     list = null;
 
     function initFields_GeographicMapEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("GeographicMapEventHandler.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapEventHandler.instance"] <- null;
-            ::jstatic["GeographicMapEventHandler.instance"] <- ::GeographicMapEventHandler().jinit_GeographicMapEventHandler_0();
+        if (::GeographicMapEventHandler.jclinitstate[0] != 3) {
+            jclinit(::GeographicMapEventHandler);
+            if (!("GeographicMapEventHandler.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapEventHandler.instance"] <- null;
+                ::jstatic["GeographicMapEventHandler.instance"] <- ::GeographicMapEventHandler().jinit_GeographicMapEventHandler_0();
+            }
         }
         return ::jstatic["GeographicMapEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapEventHandler.jclinitstate[0] != 3) jclinit(::GeographicMapEventHandler);
         ::jstatic["GeographicMapEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GeographicMapEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class GeographicMapEventHandler extends ::BasicEventHandler {
     
 
     function jinit_GeographicMapEventHandler_0() {
+        if (::GeographicMapEventHandler.jclinitstate[0] != 3) jclinit(::GeographicMapEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_GeographicMapEventHandler();
         return this;
@@ -69,7 +79,7 @@ class GeographicMapEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_0() {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local gameLayer = this.list.get_1(index);
                 gameLayer.move_0();

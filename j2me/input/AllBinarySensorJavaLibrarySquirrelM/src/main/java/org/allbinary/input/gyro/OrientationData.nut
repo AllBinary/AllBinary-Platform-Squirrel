@@ -19,6 +19,7 @@ class OrientationData extends ::JObject {
     static jclassname = "OrientationData";
     static jpackage = "org.allbinary.input.gyro";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OrientationData"];
     ORIENTATION_SENSOR_INPUT = null;
     ORIENTATION_TYPE = null;
 
@@ -27,19 +28,28 @@ class OrientationData extends ::JObject {
         this.ORIENTATION_TYPE = "Orientation Type";
     }
     function staticGet_SINGLETON() {
-        if (!("OrientationData.SINGLETON" in ::jstatic)) {
-            ::jstatic["OrientationData.SINGLETON"] <- null;
-            ::jstatic["OrientationData.SINGLETON"] <- ::OrientationData().jinit_OrientationData_0();
+        if (::OrientationData.jclinitstate[0] != 3) {
+            jclinit(::OrientationData);
+            if (!("OrientationData.SINGLETON" in ::jstatic)) {
+                ::jstatic["OrientationData.SINGLETON"] <- null;
+                ::jstatic["OrientationData.SINGLETON"] <- ::OrientationData().jinit_OrientationData_0();
+            }
         }
         return ::jstatic["OrientationData.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::OrientationData.jclinitstate[0] != 3) jclinit(::OrientationData);
         ::jstatic["OrientationData.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OrientationData, ["SINGLETON"]);
+    }
     
 
     function jinit_OrientationData_0() {
+        if (::OrientationData.jclinitstate[0] != 3) jclinit(::OrientationData);
         base.jinit_JObject_0();
         this.initFields_OrientationData();
         return this;

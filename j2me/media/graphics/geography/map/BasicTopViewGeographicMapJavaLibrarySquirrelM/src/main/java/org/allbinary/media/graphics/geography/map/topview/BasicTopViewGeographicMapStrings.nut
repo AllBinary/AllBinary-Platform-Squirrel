@@ -19,6 +19,7 @@ class BasicTopViewGeographicMapStrings extends ::JObject {
     static jclassname = "BasicTopViewGeographicMapStrings";
     static jpackage = "org.allbinary.media.graphics.geography.map.topview";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicTopViewGeographicMapStrings"];
     DEFAULT = null;
     OTHER = null;
     WALL = null;
@@ -40,21 +41,30 @@ class BasicTopViewGeographicMapStrings extends ::JObject {
     }
 
     function jinit_BasicTopViewGeographicMapStrings_0() {
+        if (::BasicTopViewGeographicMapStrings.jclinitstate[0] != 3) jclinit(::BasicTopViewGeographicMapStrings);
         base.jinit_JObject_0();
         this.initFields_BasicTopViewGeographicMapStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicTopViewGeographicMapStrings.instance" in ::jstatic)) {
-            ::jstatic["BasicTopViewGeographicMapStrings.instance"] <- null;
-            ::jstatic["BasicTopViewGeographicMapStrings.instance"] <- ::BasicTopViewGeographicMapStrings().jinit_BasicTopViewGeographicMapStrings_0();
+        if (::BasicTopViewGeographicMapStrings.jclinitstate[0] != 3) {
+            jclinit(::BasicTopViewGeographicMapStrings);
+            if (!("BasicTopViewGeographicMapStrings.instance" in ::jstatic)) {
+                ::jstatic["BasicTopViewGeographicMapStrings.instance"] <- null;
+                ::jstatic["BasicTopViewGeographicMapStrings.instance"] <- ::BasicTopViewGeographicMapStrings().jinit_BasicTopViewGeographicMapStrings_0();
+            }
         }
         return ::jstatic["BasicTopViewGeographicMapStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicTopViewGeographicMapStrings.jclinitstate[0] != 3) jclinit(::BasicTopViewGeographicMapStrings);
         ::jstatic["BasicTopViewGeographicMapStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicTopViewGeographicMapStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

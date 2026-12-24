@@ -19,26 +19,36 @@ class ItemPaintableFactory extends ::ItemPaintable {
     static jclassname = "ItemPaintableFactory";
     static jpackage = "org.allbinary.graphics.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ItemPaintableFactory"];
 
     function initFields_ItemPaintableFactory() {
     }
 
     function jinit_ItemPaintableFactory_0() {
+        if (::ItemPaintableFactory.jclinitstate[0] != 3) jclinit(::ItemPaintableFactory);
         base.jinit_ItemPaintable_0();
         this.initFields_ItemPaintableFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ItemPaintableFactory.instance" in ::jstatic)) {
-            ::jstatic["ItemPaintableFactory.instance"] <- null;
-            ::jstatic["ItemPaintableFactory.instance"] <- ::ItemPaintableFactory().jinit_ItemPaintableFactory_0();
+        if (::ItemPaintableFactory.jclinitstate[0] != 3) {
+            jclinit(::ItemPaintableFactory);
+            if (!("ItemPaintableFactory.instance" in ::jstatic)) {
+                ::jstatic["ItemPaintableFactory.instance"] <- null;
+                ::jstatic["ItemPaintableFactory.instance"] <- ::ItemPaintableFactory().jinit_ItemPaintableFactory_0();
+            }
         }
         return ::jstatic["ItemPaintableFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ItemPaintableFactory.jclinitstate[0] != 3) jclinit(::ItemPaintableFactory);
         ::jstatic["ItemPaintableFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ItemPaintableFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

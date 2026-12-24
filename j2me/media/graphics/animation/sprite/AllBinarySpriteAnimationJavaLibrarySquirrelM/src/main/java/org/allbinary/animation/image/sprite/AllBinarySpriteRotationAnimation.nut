@@ -25,7 +25,7 @@ class AllBinarySpriteRotationAnimation extends ::HackRotationSpriteIndexedAnimat
     
 
     function jinit_AllBinarySpriteRotationAnimation_3(sprite, image, animationBehavior) {
-        base.jinit_HackRotationSpriteIndexedAnimation_4(sprite, image, ::AngleInfo.getInstance_1(jshort(((::AngleFactory.getInstance_0().TOTAL_ANGLE / sprite.getRawFrameCount_0())))), animationBehavior);
+        base.jinit_HackRotationSpriteIndexedAnimation_4(sprite, image, ::AngleInfo.getInstance_1(jshort((jint(jint(::AngleFactory.getInstance_0().TOTAL_ANGLE) / sprite.getRawFrameCount_0())))), animationBehavior);
         this.initFields_AllBinarySpriteRotationAnimation();
         this.angleInfo.adjustAngle_1(this.sprite.getFrame_0());
         return this;

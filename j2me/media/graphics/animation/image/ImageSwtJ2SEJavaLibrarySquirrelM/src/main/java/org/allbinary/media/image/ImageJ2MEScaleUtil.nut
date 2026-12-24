@@ -19,20 +19,29 @@ class ImageJ2MEScaleUtil extends ::JObject {
     static jclassname = "ImageJ2MEScaleUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageJ2MEScaleUtil"];
 
     function initFields_ImageJ2MEScaleUtil() {
     }
     function staticGet_instance() {
-        if (!("ImageJ2MEScaleUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageJ2MEScaleUtil.instance"] <- null;
-            ::jstatic["ImageJ2MEScaleUtil.instance"] <- ::ImageJ2MEScaleUtil().jinit_ImageJ2MEScaleUtil_0();
+        if (::ImageJ2MEScaleUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageJ2MEScaleUtil);
+            if (!("ImageJ2MEScaleUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageJ2MEScaleUtil.instance"] <- null;
+                ::jstatic["ImageJ2MEScaleUtil.instance"] <- ::ImageJ2MEScaleUtil().jinit_ImageJ2MEScaleUtil_0();
+            }
         }
         return ::jstatic["ImageJ2MEScaleUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageJ2MEScaleUtil.jclinitstate[0] != 3) jclinit(::ImageJ2MEScaleUtil);
         ::jstatic["ImageJ2MEScaleUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageJ2MEScaleUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ImageJ2MEScaleUtil extends ::JObject {
     
 
     function jinit_ImageJ2MEScaleUtil_0() {
+        if (::ImageJ2MEScaleUtil.jclinitstate[0] != 3) jclinit(::ImageJ2MEScaleUtil);
         base.jinit_JObject_0();
         this.initFields_ImageJ2MEScaleUtil();
         return this;
@@ -49,7 +59,7 @@ class ImageJ2MEScaleUtil extends ::JObject {
 
     function scaleArray_3(images, width, height) {
         local scaledImages = jnewarray(images.len(), null);
-        for (local index = images.len(); (--index >= 0); ) {
+        for (local index = images.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             scaledImages[index] = this.scale_3(images[index], width, height);
         }
         return scaledImages;

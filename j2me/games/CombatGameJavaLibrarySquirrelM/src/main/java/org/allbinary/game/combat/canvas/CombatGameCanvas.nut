@@ -19,23 +19,33 @@ class CombatGameCanvas extends ::AllBinaryGameCanvas {
     static jclassname = "CombatGameCanvas";
     static jpackage = "org.allbinary.game.combat.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CombatGameCanvas"];
 
     function initFields_CombatGameCanvas() {
     }
     function staticGet_basicLayerProcessor() {
-        if (!("CombatGameCanvas.basicLayerProcessor" in ::jstatic)) {
-            ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- null;
-            ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- jnewarray(0, null);
+        if (::CombatGameCanvas.jclinitstate[0] != 3) {
+            jclinit(::CombatGameCanvas);
+            if (!("CombatGameCanvas.basicLayerProcessor" in ::jstatic)) {
+                ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- null;
+                ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- jnewarray(0, null);
+            }
         }
         return ::jstatic["CombatGameCanvas.basicLayerProcessor"];
     }
     function staticSet_basicLayerProcessor(value) {
+        if (::CombatGameCanvas.jclinitstate[0] != 3) jclinit(::CombatGameCanvas);
         ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CombatGameCanvas, ["basicLayerProcessor"]);
+    }
     
 
     function jinit_CombatGameCanvas_5(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered) {
+        if (::CombatGameCanvas.jclinitstate[0] != 3) jclinit(::CombatGameCanvas);
         base.jinit_AllBinaryGameCanvas_5(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered);
         this.initFields_CombatGameCanvas();
         return this;
@@ -72,7 +82,7 @@ class CombatGameCanvas extends ::AllBinaryGameCanvas {
 
     function processPlayingGame_0() {
         base.processPlayingGame_0();
-        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); (--index >= 0); ) {
+        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             ::CombatGameCanvas.staticGet_basicLayerProcessor()[index].process_1(this.gameLayerManager);
         }
     }
@@ -80,7 +90,7 @@ class CombatGameCanvas extends ::AllBinaryGameCanvas {
 
     function cleanupGame_0() {
         base.cleanupGame_0();
-        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); (--index >= 0); ) {
+        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             ::CombatGameCanvas.staticGet_basicLayerProcessor()[index].getList_0().clear_0();
         }
         ::GroupLayerManagerListener.getInstance_0().clear_0();

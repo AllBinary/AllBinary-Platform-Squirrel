@@ -19,6 +19,7 @@ class ArtificialIntelligenceInterfaceFactoryInterfaceFactory extends ::JObject {
     static jclassname = "ArtificialIntelligenceInterfaceFactoryInterfaceFactory";
     static jpackage = "org.allbinary.game.ai";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ArtificialIntelligenceInterfaceFactoryInterfaceFactory"];
     list = null;
 
     function initFields_ArtificialIntelligenceInterfaceFactoryInterfaceFactory() {
@@ -26,21 +27,30 @@ class ArtificialIntelligenceInterfaceFactoryInterfaceFactory extends ::JObject {
     }
 
     function jinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory_0() {
+        if (::ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinitstate[0] != 3) jclinit(::ArtificialIntelligenceInterfaceFactoryInterfaceFactory);
         base.jinit_JObject_0();
         this.initFields_ArtificialIntelligenceInterfaceFactoryInterfaceFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON"] <- null;
-            ::jstatic["ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON"] <- ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory().jinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory_0();
+        if (::ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinitstate[0] != 3) {
+            jclinit(::ArtificialIntelligenceInterfaceFactoryInterfaceFactory);
+            if (!("ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON"] <- null;
+                ::jstatic["ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON"] <- ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory().jinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory_0();
+            }
         }
         return ::jstatic["ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinitstate[0] != 3) jclinit(::ArtificialIntelligenceInterfaceFactoryInterfaceFactory);
         ::jstatic["ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ArtificialIntelligenceInterfaceFactoryInterfaceFactory, ["SINGLETON"]);
+    }
     
 
     function clear_0() {

@@ -81,7 +81,7 @@ class DownGameKeyEventHandlerBase extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local playerGameInput = this.list.objectArray[index];
                 playerGameInput.onDownGameKeyEvent_1(eventObject);
@@ -127,7 +127,7 @@ class DownGameKeyEventHandlerBase extends ::BasicEventHandler {
                     throw jcaught1;
                 }
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return stringBuffer.toString_0();
     }

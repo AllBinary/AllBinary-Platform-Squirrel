@@ -19,20 +19,29 @@ class GamePersistanceSingleton extends ::KeyValuePersistance {
     static jclassname = "GamePersistanceSingleton";
     static jpackage = "org.allbinary.game.configuration.persistance";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GamePersistanceSingleton"];
 
     function initFields_GamePersistanceSingleton() {
     }
     function staticGet_GAME_PERSISTANCE() {
-        if (!("GamePersistanceSingleton.GAME_PERSISTANCE" in ::jstatic)) {
-            ::jstatic["GamePersistanceSingleton.GAME_PERSISTANCE"] <- null;
-            ::jstatic["GamePersistanceSingleton.GAME_PERSISTANCE"] <- ::GamePersistanceSingleton().jinit_GamePersistanceSingleton_0();
+        if (::GamePersistanceSingleton.jclinitstate[0] != 3) {
+            jclinit(::GamePersistanceSingleton);
+            if (!("GamePersistanceSingleton.GAME_PERSISTANCE" in ::jstatic)) {
+                ::jstatic["GamePersistanceSingleton.GAME_PERSISTANCE"] <- null;
+                ::jstatic["GamePersistanceSingleton.GAME_PERSISTANCE"] <- ::GamePersistanceSingleton().jinit_GamePersistanceSingleton_0();
+            }
         }
         return ::jstatic["GamePersistanceSingleton.GAME_PERSISTANCE"];
     }
     function staticSet_GAME_PERSISTANCE(value) {
+        if (::GamePersistanceSingleton.jclinitstate[0] != 3) jclinit(::GamePersistanceSingleton);
         ::jstatic["GamePersistanceSingleton.GAME_PERSISTANCE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GamePersistanceSingleton, ["GAME_PERSISTANCE"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class GamePersistanceSingleton extends ::KeyValuePersistance {
     
 
     function jinit_GamePersistanceSingleton_0() {
+        if (::GamePersistanceSingleton.jclinitstate[0] != 3) jclinit(::GamePersistanceSingleton);
         base.jinit_KeyValuePersistance_1(::GamePersistanceStrings.getInstance_0().SAVED_GAME_RECORD_ID);
         this.initFields_GamePersistanceSingleton();
         return this;

@@ -19,6 +19,7 @@ class DrawStringUtil extends ::JObject {
     static jclassname = "DrawStringUtil";
     static jpackage = "org.allbinary.graphics.draw";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DrawStringUtil"];
     EMPTY_STRING = null;
     anchor = 0;
 
@@ -28,21 +29,30 @@ class DrawStringUtil extends ::JObject {
     }
 
     function jinit_DrawStringUtil_0() {
+        if (::DrawStringUtil.jclinitstate[0] != 3) jclinit(::DrawStringUtil);
         base.jinit_JObject_0();
         this.initFields_DrawStringUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("DrawStringUtil.instance" in ::jstatic)) {
-            ::jstatic["DrawStringUtil.instance"] <- null;
-            ::jstatic["DrawStringUtil.instance"] <- ::DrawStringUtil().jinit_DrawStringUtil_0();
+        if (::DrawStringUtil.jclinitstate[0] != 3) {
+            jclinit(::DrawStringUtil);
+            if (!("DrawStringUtil.instance" in ::jstatic)) {
+                ::jstatic["DrawStringUtil.instance"] <- null;
+                ::jstatic["DrawStringUtil.instance"] <- ::DrawStringUtil().jinit_DrawStringUtil_0();
+            }
         }
         return ::jstatic["DrawStringUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DrawStringUtil.jclinitstate[0] != 3) jclinit(::DrawStringUtil);
         ::jstatic["DrawStringUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DrawStringUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,7 +61,7 @@ class DrawStringUtil extends ::JObject {
     
 
     function drawCenterString_6(graphics, string, offset, length, x, y) {
-        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> 1));
+        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> (1 & 31)));
         try {
             graphics.drawSubstring_6(string, offset, length, jint(x - width), y, this.anchor);
         } catch (jcaught0) {
@@ -86,17 +96,17 @@ class DrawStringUtil extends ::JObject {
                     }
                     if ((jint(offset + currentLength) != size)) {
                         while (((currentLength > 0) && (stringArray[index].charAt_1(jint(offset + currentLength)) != ' '))) {
-                            currentLength--;
+                            currentLength -= (currentLength != -2147483648 ? 1 : -4294967295);
                         }
                         if ((currentLength <= 4)) {
                             currentLength = linePortion;
                         }
                     }
-                    this.drawCenterString_6(graphics, string, offset, currentLength, x, jint(y + (jint((jint(index + extraLines++)) * charHeight))));
+                    this.drawCenterString_6(graphics, string, offset, currentLength, x, jint(y + (jint((jint(index + (extraLines++ == 2147483647 ? (extraLines -= 4294967296) + 4294967295 : extraLines - 1))) * charHeight))));
                     offset = jint(offset + currentLength);
                     currentLength = linePortion;
                 }
-                extraLines--;
+                extraLines -= (extraLines != -2147483648 ? 1 : -4294967295);
             }
         }
     }

@@ -19,26 +19,36 @@ class GameKeyUtil extends ::JObject {
     static jclassname = "GameKeyUtil";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKeyUtil"];
 
     function initFields_GameKeyUtil() {
     }
 
     function jinit_GameKeyUtil_0() {
+        if (::GameKeyUtil.jclinitstate[0] != 3) jclinit(::GameKeyUtil);
         base.jinit_JObject_0();
         this.initFields_GameKeyUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameKeyUtil.instance" in ::jstatic)) {
-            ::jstatic["GameKeyUtil.instance"] <- null;
-            ::jstatic["GameKeyUtil.instance"] <- ::GameKeyUtil().jinit_GameKeyUtil_0();
+        if (::GameKeyUtil.jclinitstate[0] != 3) {
+            jclinit(::GameKeyUtil);
+            if (!("GameKeyUtil.instance" in ::jstatic)) {
+                ::jstatic["GameKeyUtil.instance"] <- null;
+                ::jstatic["GameKeyUtil.instance"] <- ::GameKeyUtil().jinit_GameKeyUtil_0();
+            }
         }
         return ::jstatic["GameKeyUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameKeyUtil.jclinitstate[0] != 3) jclinit(::GameKeyUtil);
         ::jstatic["GameKeyUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameKeyUtil, ["instance"]);
+    }
     
 
     function isDirectionKey_1(key) {

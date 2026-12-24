@@ -32,8 +32,6 @@ class BuildingLayer extends ::AdvancedRTSGameLayer {
     timeDelayHelper = null;
 
     function initFields_BuildingLayer() {
-        this.buildingLevelCost = 0;
-        this.productivity = 0;
         ;
         ;
         ;
@@ -41,7 +39,9 @@ class BuildingLayer extends ::AdvancedRTSGameLayer {
         ;
         ;
         ;
-        this.local_ = false;
+        ;
+        ;
+        ;
         this.timeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(3000);
     }
     
@@ -116,7 +116,7 @@ class BuildingLayer extends ::AdvancedRTSGameLayer {
         if (!this.getHealthInterface_0().isAlive_0()) {
             if (this.isReadyForExplosion_0()) {
                 local currentFrame = this.destroyAnimationInterface.getFrame_0();
-                local size = (this.destroyAnimationInterface.getSize_0() - 1);
+                local size = jint(this.destroyAnimationInterface.getSize_0() - 1);
                 if (((currentFrame == size) && !this.timeDelayHelper.isTimeTNT_0())) {
                     if (!this.getHealthInterface_0().isAlive_0()) {
                         this.setDestroyed_1(true);
@@ -153,7 +153,7 @@ class BuildingLayer extends ::AdvancedRTSGameLayer {
     function getDowngradeCost_0() {
         local downgradeCost = ::RTSLayerUtil.getInstance_0().getCostExponential_1((jint((jint(this.getLevel_0() - 1)) * this.getBuildingLevelCost_0())));
         this.logUtil.putF_3(("Cost: " + jstr(downgradeCost)), this, "getDowngradeCost");
-        return jint(jint(jint(downgradeCost) * 9) / 10);
+        return (jint(jint(downgradeCost) * 9) / 10);
     }
     
 
@@ -167,7 +167,7 @@ class BuildingLayer extends ::AdvancedRTSGameLayer {
         base.downgrade_0();
         this.setProductivity_1(jint(this.getProductivity_0() - 1));
         this.setEfficiency_1(jint(this.getEfficiency_0() - this.calculateEfficiency_0()));
-        this.getHealthInterface_0().setMaxHealth_1((this.getHealthInterface_0().getMaxHealth_0() - (jint((jint(this.getLevel_0() + 1)) * 100))));
+        this.getHealthInterface_0().setMaxHealth_1(jint(this.getHealthInterface_0().getMaxHealth_0() - (jint((jint(this.getLevel_0() + 1)) * 100))));
     }
     
 
@@ -175,7 +175,7 @@ class BuildingLayer extends ::AdvancedRTSGameLayer {
         base.upgrade_0();
         this.setProductivity_1(jint(this.getProductivity_0() + 1));
         this.setEfficiency_1(jint(this.getEfficiency_0() + this.calculateEfficiency_0()));
-        this.getHealthInterface_0().setMaxHealth_1((this.getHealthInterface_0().getMaxHealth_0() + (jint(this.getLevel_0() * 100))));
+        this.getHealthInterface_0().setMaxHealth_1(jint(this.getHealthInterface_0().getMaxHealth_0() + (jint(this.getLevel_0() * 100))));
     }
     
 

@@ -19,20 +19,29 @@ class BasicColorSetUtil extends ::JObject {
     static jclassname = "BasicColorSetUtil";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicColorSetUtil"];
 
     function initFields_BasicColorSetUtil() {
     }
     function staticGet_instance() {
-        if (!("BasicColorSetUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicColorSetUtil.instance"] <- null;
-            ::jstatic["BasicColorSetUtil.instance"] <- ::BasicColorSetUtil().jinit_BasicColorSetUtil_0();
+        if (::BasicColorSetUtil.jclinitstate[0] != 3) {
+            jclinit(::BasicColorSetUtil);
+            if (!("BasicColorSetUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicColorSetUtil.instance"] <- null;
+                ::jstatic["BasicColorSetUtil.instance"] <- ::BasicColorSetUtil().jinit_BasicColorSetUtil_0();
+            }
         }
         return ::jstatic["BasicColorSetUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicColorSetUtil.jclinitstate[0] != 3) jclinit(::BasicColorSetUtil);
         ::jstatic["BasicColorSetUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicColorSetUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class BasicColorSetUtil extends ::JObject {
     
 
     function jinit_BasicColorSetUtil_0() {
+        if (::BasicColorSetUtil.jclinitstate[0] != 3) jclinit(::BasicColorSetUtil);
         base.jinit_JObject_0();
         this.initFields_BasicColorSetUtil();
         return this;

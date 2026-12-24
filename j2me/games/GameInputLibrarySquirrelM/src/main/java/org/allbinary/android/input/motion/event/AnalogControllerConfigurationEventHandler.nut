@@ -19,22 +19,31 @@ class AnalogControllerConfigurationEventHandler extends ::BasicEventHandler {
     static jclassname = "AnalogControllerConfigurationEventHandler";
     static jpackage = "org.allbinary.android.input.motion.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnalogControllerConfigurationEventHandler"];
     list = null;
 
     function initFields_AnalogControllerConfigurationEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("AnalogControllerConfigurationEventHandler.instance" in ::jstatic)) {
-            ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- null;
-            ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- ::AnalogControllerConfigurationEventHandler().jinit_AnalogControllerConfigurationEventHandler_0();
+        if (::AnalogControllerConfigurationEventHandler.jclinitstate[0] != 3) {
+            jclinit(::AnalogControllerConfigurationEventHandler);
+            if (!("AnalogControllerConfigurationEventHandler.instance" in ::jstatic)) {
+                ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- null;
+                ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- ::AnalogControllerConfigurationEventHandler().jinit_AnalogControllerConfigurationEventHandler_0();
+            }
         }
         return ::jstatic["AnalogControllerConfigurationEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnalogControllerConfigurationEventHandler.jclinitstate[0] != 3) jclinit(::AnalogControllerConfigurationEventHandler);
         ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AnalogControllerConfigurationEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class AnalogControllerConfigurationEventHandler extends ::BasicEventHandler {
     
 
     function jinit_AnalogControllerConfigurationEventHandler_0() {
+        if (::AnalogControllerConfigurationEventHandler.jclinitstate[0] != 3) jclinit(::AnalogControllerConfigurationEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_AnalogControllerConfigurationEventHandler();
         return this;
@@ -69,7 +79,7 @@ class AnalogControllerConfigurationEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local playerGameInput = this.list.objectArray[index];
                 playerGameInput.onAnalogControllerConfigurationEvent_1(eventObject);

@@ -19,6 +19,7 @@ class RaceTrackRandomDropCellPositionGenerator extends ::RaceTrackDropCellPositi
     static jclassname = "RaceTrackRandomDropCellPositionGenerator";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackRandomDropCellPositionGenerator"];
     myRandomFactory = null;
     cellsPerRowOrColumn = 0;
     totalCells = 0;
@@ -33,20 +34,28 @@ class RaceTrackRandomDropCellPositionGenerator extends ::RaceTrackDropCellPositi
         this.totalCells = jint(this.cellsPerRowOrColumn * this.cellsPerRowOrColumn);
         this.rowArray = [0, 1, 2, 0, 1, 2, 0, 1, 2];
         this.columnArray = [0, 0, 0, 1, 1, 1, 2, 2, 2];
-        this.cellWidth = 0;
-        this.cellHeight = 0;
+        ;
+        ;
     }
     function staticGet_SINGLETON() {
-        if (!("RaceTrackRandomDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
-            ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- null;
-            ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackRandomDropCellPositionGenerator().jinit_RaceTrackRandomDropCellPositionGenerator_0();
+        if (::RaceTrackRandomDropCellPositionGenerator.jclinitstate[0] != 3) {
+            jclinit(::RaceTrackRandomDropCellPositionGenerator);
+            if (!("RaceTrackRandomDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
+                ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- null;
+                ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackRandomDropCellPositionGenerator().jinit_RaceTrackRandomDropCellPositionGenerator_0();
+            }
         }
         return ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RaceTrackRandomDropCellPositionGenerator.jclinitstate[0] != 3) jclinit(::RaceTrackRandomDropCellPositionGenerator);
         ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RaceTrackRandomDropCellPositionGenerator, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@ class RaceTrackRandomDropCellPositionGenerator extends ::RaceTrackDropCellPositi
     
 
     function jinit_RaceTrackRandomDropCellPositionGenerator_0() {
+        if (::RaceTrackRandomDropCellPositionGenerator.jclinitstate[0] != 3) jclinit(::RaceTrackRandomDropCellPositionGenerator);
         base.jinit_RaceTrackDropCellPositionGenerator_0();
         this.initFields_RaceTrackRandomDropCellPositionGenerator();
         return this;
@@ -75,11 +85,11 @@ class RaceTrackRandomDropCellPositionGenerator extends ::RaceTrackDropCellPositi
         local randomCell = this.myRandomFactory.getAbsoluteNextInt_1(this.totalCells);
         local row = this.rowArray[randomCell];
         local column = this.columnArray[randomCell];
-        local x = (point.getX_0() + (jint(row * this.cellWidth)));
-        local y = (point.getY_0() + (jint(column * this.cellHeight)));
+        local x = jint(point.getX_0() + (jint(row * this.cellWidth)));
+        local y = jint(point.getY_0() + (jint(column * this.cellHeight)));
         local pickedUpLayerInterfaceFactory = ::DropLayerFactory.getInstance_0().getRandomInstance_0();
         local tiledLayer = this.raceTrackGeographicMap.getAllBinaryTiledLayer_0();
-        local pickupLayer = ::PickupLayerCircularStaticPool.getInstance_0().getInstanceXYZ_4(pickedUpLayerInterfaceFactory, x, y, (tiledLayer.getZP_0() + 3));
+        local pickupLayer = ::PickupLayerCircularStaticPool.getInstance_0().getInstanceXYZ_4(pickedUpLayerInterfaceFactory, x, y, jint(tiledLayer.getZP_0() + 3));
         pickupLayer.setTiledLayer_1(tiledLayer);
         allBinaryLayerManager.append_1(pickupLayer);
     }

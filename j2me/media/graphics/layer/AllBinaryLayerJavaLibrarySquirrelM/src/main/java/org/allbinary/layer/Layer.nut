@@ -19,6 +19,7 @@ class Layer extends ::JObject {
     static jclassname = "Layer";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Layer"];
     logUtil = null;
     x = 0;
     y = 0;
@@ -29,27 +30,36 @@ class Layer extends ::JObject {
 
     function initFields_Layer() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.x = 0;
-        this.y = 0;
+        ;
+        ;
         this.z = 3;
-        this.width = 0;
-        this.height = 0;
+        ;
+        ;
         this.visible = true;
     }
     function staticGet_ID() {
-        if (!("Layer.ID" in ::jstatic)) {
-            ::jstatic["Layer.ID"] <- null;
-            ::jstatic["Layer.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0);
+        if (::Layer.jclinitstate[0] != 3) {
+            jclinit(::Layer);
+            if (!("Layer.ID" in ::jstatic)) {
+                ::jstatic["Layer.ID"] <- null;
+                ::jstatic["Layer.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0);
+            }
         }
         return ::jstatic["Layer.ID"];
     }
     function staticSet_ID(value) {
+        if (::Layer.jclinitstate[0] != 3) jclinit(::Layer);
         ::jstatic["Layer.ID"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::Layer, ["ID"]);
+    }
     
 
     function jinit_Layer_2(width, height) {
+        if (::Layer.jclinitstate[0] != 3) jclinit(::Layer);
         base.jinit_JObject_0();
         this.initFields_Layer();
         this.setLayerWidth_1(width);

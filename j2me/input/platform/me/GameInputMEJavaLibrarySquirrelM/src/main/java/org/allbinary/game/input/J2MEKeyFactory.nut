@@ -19,22 +19,31 @@ class J2MEKeyFactory extends ::JObject {
     static jclassname = "J2MEKeyFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "J2MEKeyFactory"];
     gameKeyFactory = null;
 
     function initFields_J2MEKeyFactory() {
         this.gameKeyFactory = ::GameKeyFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("J2MEKeyFactory.instance" in ::jstatic)) {
-            ::jstatic["J2MEKeyFactory.instance"] <- null;
-            ::jstatic["J2MEKeyFactory.instance"] <- ::J2MEKeyFactory().jinit_J2MEKeyFactory_0();
+        if (::J2MEKeyFactory.jclinitstate[0] != 3) {
+            jclinit(::J2MEKeyFactory);
+            if (!("J2MEKeyFactory.instance" in ::jstatic)) {
+                ::jstatic["J2MEKeyFactory.instance"] <- null;
+                ::jstatic["J2MEKeyFactory.instance"] <- ::J2MEKeyFactory().jinit_J2MEKeyFactory_0();
+            }
         }
         return ::jstatic["J2MEKeyFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::J2MEKeyFactory.jclinitstate[0] != 3) jclinit(::J2MEKeyFactory);
         ::jstatic["J2MEKeyFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::J2MEKeyFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class J2MEKeyFactory extends ::JObject {
     
 
     function jinit_J2MEKeyFactory_0() {
+        if (::J2MEKeyFactory.jclinitstate[0] != 3) jclinit(::J2MEKeyFactory);
         base.jinit_JObject_0();
         this.initFields_J2MEKeyFactory();
         return this;
@@ -52,7 +62,7 @@ class J2MEKeyFactory extends ::JObject {
     function init_0() {
         local gameKeyArray = [this.gameKeyFactory.DOWN, this.gameKeyFactory.FIRE, this.gameKeyFactory.GAME_A, this.gameKeyFactory.GAME_B, this.gameKeyFactory.GAME_C, this.gameKeyFactory.GAME_D, this.gameKeyFactory.KEY_NUM0, this.gameKeyFactory.KEY_NUM1, this.gameKeyFactory.KEY_NUM2, this.gameKeyFactory.KEY_NUM3, this.gameKeyFactory.KEY_NUM4, this.gameKeyFactory.KEY_NUM5, this.gameKeyFactory.KEY_NUM6, this.gameKeyFactory.KEY_NUM7, this.gameKeyFactory.KEY_NUM8, this.gameKeyFactory.KEY_NUM9, this.gameKeyFactory.KEY_POUND, this.gameKeyFactory.KEY_STAR, this.gameKeyFactory.LEFT, this.gameKeyFactory.LEVEL_DOWN, this.gameKeyFactory.LEVEL_UP, this.gameKeyFactory.NONE, this.gameKeyFactory.RIGHT, this.gameKeyFactory.UP];
         local inputFactory = ::InputFactory.getInstance_0();
-        for (local index = gameKeyArray.len(); (--index >= 0); ) {
+        for (local index = gameKeyArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             inputFactory.add_2(gameKeyArray[index].getId_0(), gameKeyArray[index]);
         }
     }

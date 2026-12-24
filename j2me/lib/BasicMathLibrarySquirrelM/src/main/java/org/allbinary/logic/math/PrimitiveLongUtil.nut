@@ -33,7 +33,7 @@ class PrimitiveLongUtil extends ::JObject {
         ;
         ;
         ;
-        this.currentTotalDigits = 0;
+        ;
         this.primitiveLongSingleton = ::PrimitiveLongSingleton.getInstance_0();
     }
     
@@ -77,11 +77,11 @@ class PrimitiveLongUtil extends ::JObject {
             if (((digit >= 0) && (digit < 10))) {
                 if (((digit == 0) && (index == 0))) {
                 } else {
-                    this.charArray[index++] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit];
+                    { local jix1 = index++; this.charArray[jix1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit] };
                 }
                 lastValue = jint(lastValue + jint(digit * div));
             }
-            div = jint(div / 10);
+            div = (div / 10);
         }
         this.setCurrentTotalDigits_1(index);
         return this.charArray;

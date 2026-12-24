@@ -19,6 +19,7 @@ class RTSLayerSelectedLogHelper extends ::RTSLayerLogHelper {
     static jclassname = "RTSLayerSelectedLogHelper";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RTSLayerSelectedLogHelper"];
     logUtil = null;
     commonSeps = null;
     positionStrings = null;
@@ -32,21 +33,30 @@ class RTSLayerSelectedLogHelper extends ::RTSLayerLogHelper {
     }
 
     function jinit_RTSLayerSelectedLogHelper_0() {
+        if (::RTSLayerSelectedLogHelper.jclinitstate[0] != 3) jclinit(::RTSLayerSelectedLogHelper);
         base.jinit_RTSLayerLogHelper_0();
         this.initFields_RTSLayerSelectedLogHelper();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("RTSLayerSelectedLogHelper.instanceC" in ::jstatic)) {
-            ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- null;
-            ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- ::RTSLayerSelectedLogHelper().jinit_RTSLayerSelectedLogHelper_0();
+        if (::RTSLayerSelectedLogHelper.jclinitstate[0] != 3) {
+            jclinit(::RTSLayerSelectedLogHelper);
+            if (!("RTSLayerSelectedLogHelper.instanceC" in ::jstatic)) {
+                ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- null;
+                ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- ::RTSLayerSelectedLogHelper().jinit_RTSLayerSelectedLogHelper_0();
+            }
         }
         return ::jstatic["RTSLayerSelectedLogHelper.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::RTSLayerSelectedLogHelper.jclinitstate[0] != 3) jclinit(::RTSLayerSelectedLogHelper);
         ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RTSLayerSelectedLogHelper, ["instanceC"]);
+    }
     
 
     function getInstance_0() {
@@ -96,7 +106,7 @@ class RTSLayerSelectedLogHelper extends ::RTSLayerLogHelper {
         stringBuffer.append_1(" movementAngle: ");
         stringBuffer.append_1(movementAngle.name);
         stringBuffer.append_1(this.commonSeps.FORWARD_SLASH);
-        stringBuffer.appendshort_1(jshort(movementAngle.getValue_0()));
+        stringBuffer.appendshort_1(movementAngle.getValue_0());
         if ((angleInfo != null)) {
             local angleIncrement = angleInfo.getAngleIncrementInfo_0().getAngleIncrement_0();
             stringBuffer.append_1(" angleIncrement: ");
@@ -159,7 +169,7 @@ class RTSLayerSelectedLogHelper extends ::RTSLayerLogHelper {
     
 
     function handle_2(associatedAdvancedRTSGameLayer, movementAngle) {
-        this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1(associatedAdvancedRTSGameLayer.getName_0()).append_1(" steering - movementAngle: ").append_1(movementAngle.name).append_1(this.commonSeps.FORWARD_SLASH).appendshort_1(jshort(movementAngle.getValue_0())).toString_0(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1(associatedAdvancedRTSGameLayer.getName_0()).append_1(" steering - movementAngle: ").append_1(movementAngle.name).append_1(this.commonSeps.FORWARD_SLASH).appendshort_1(movementAngle.getValue_0()).toString_0(), this, this.TRACKTO_TURNTO);
     }
     
 

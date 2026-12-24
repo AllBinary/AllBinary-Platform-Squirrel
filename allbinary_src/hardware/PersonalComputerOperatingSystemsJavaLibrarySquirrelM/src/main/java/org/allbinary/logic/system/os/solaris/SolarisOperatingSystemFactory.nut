@@ -19,22 +19,31 @@ class SolarisOperatingSystemFactory extends ::JObject {
     static jclassname = "SolarisOperatingSystemFactory";
     static jpackage = "org.allbinary.logic.system.os.solaris";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SolarisOperatingSystemFactory"];
     logUtil = null;
 
     function initFields_SolarisOperatingSystemFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("SolarisOperatingSystemFactory.instance" in ::jstatic)) {
-            ::jstatic["SolarisOperatingSystemFactory.instance"] <- null;
-            ::jstatic["SolarisOperatingSystemFactory.instance"] <- ::SolarisOperatingSystemFactory().jinit_SolarisOperatingSystemFactory_0();
+        if (::SolarisOperatingSystemFactory.jclinitstate[0] != 3) {
+            jclinit(::SolarisOperatingSystemFactory);
+            if (!("SolarisOperatingSystemFactory.instance" in ::jstatic)) {
+                ::jstatic["SolarisOperatingSystemFactory.instance"] <- null;
+                ::jstatic["SolarisOperatingSystemFactory.instance"] <- ::SolarisOperatingSystemFactory().jinit_SolarisOperatingSystemFactory_0();
+            }
         }
         return ::jstatic["SolarisOperatingSystemFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SolarisOperatingSystemFactory.jclinitstate[0] != 3) jclinit(::SolarisOperatingSystemFactory);
         ::jstatic["SolarisOperatingSystemFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SolarisOperatingSystemFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class SolarisOperatingSystemFactory extends ::JObject {
     
 
     function jinit_SolarisOperatingSystemFactory_0() {
+        if (::SolarisOperatingSystemFactory.jclinitstate[0] != 3) jclinit(::SolarisOperatingSystemFactory);
         base.jinit_JObject_0();
         this.initFields_SolarisOperatingSystemFactory();
         return this;

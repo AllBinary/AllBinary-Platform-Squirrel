@@ -34,9 +34,9 @@ class NumberStringHud extends ::BasicHud {
         ;
         ;
         ;
-        this.offset = 0;
         ;
-        this.valueTotalDigits = 0;
+        ;
+        ;
     }
     
 
@@ -58,7 +58,7 @@ class NumberStringHud extends ::BasicHud {
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.offset = (font.stringWidth_1(this.prependString) + ::MyFontProcessor.defaultCharWidth_1(font));
+        this.offset = jint(font.stringWidth_1(this.prependString) + ::MyFontProcessor.defaultCharWidth_1(font));
         base.updateMeasurement_1(graphics);
     }
     

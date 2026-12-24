@@ -32,8 +32,8 @@ class LevelHudWidget extends ::BasicHud {
         ;
         ;
         this.levelNumberCharArray = ::NullUtil.getInstance_0().NULL_CHAR_ARRAY;
-        this.levelNumberTotalDigits = 0;
-        this.offset = 0;
+        ;
+        ;
         ;
     }
     
@@ -59,8 +59,8 @@ class LevelHudWidget extends ::BasicHud {
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.updateMaxWidth = (font.getSize_0() * 4);
-        this.offset = (font.charsWidth_3(this.levelString, 0, this.levelString.len()) + font.getSize_0());
+        this.updateMaxWidth = jint(font.getSize_0() * 4);
+        this.offset = jint(font.charsWidth_3(this.levelString, 0, this.levelString.len()) + font.getSize_0());
         base.updateMeasurement_1(graphics);
     }
     
@@ -78,13 +78,13 @@ class LevelHudWidget extends ::BasicHud {
     
 
     function nextLevel_0() {
-        this.level++;
+        this.level += (this.level != 2147483647 ? 1 : -4294967295);
         this.update_0();
     }
     
 
     function previousLevel_0() {
-        this.level--;
+        this.level -= (this.level != -2147483648 ? 1 : -4294967295);
         if ((this.level < 0)) {
             this.level = 0;
         }

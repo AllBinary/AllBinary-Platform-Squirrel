@@ -19,22 +19,31 @@ class BooleanUtil extends ::JObject {
     static jclassname = "BooleanUtil";
     static jpackage = "org.allbinary.logic.java.bool";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BooleanUtil"];
     tsUtil = null;
 
     function initFields_BooleanUtil() {
         this.tsUtil = ::TsUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("BooleanUtil.instance" in ::jstatic)) {
-            ::jstatic["BooleanUtil.instance"] <- null;
-            ::jstatic["BooleanUtil.instance"] <- ::BooleanUtil().jinit_BooleanUtil_0();
+        if (::BooleanUtil.jclinitstate[0] != 3) {
+            jclinit(::BooleanUtil);
+            if (!("BooleanUtil.instance" in ::jstatic)) {
+                ::jstatic["BooleanUtil.instance"] <- null;
+                ::jstatic["BooleanUtil.instance"] <- ::BooleanUtil().jinit_BooleanUtil_0();
+            }
         }
         return ::jstatic["BooleanUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BooleanUtil.jclinitstate[0] != 3) jclinit(::BooleanUtil);
         ::jstatic["BooleanUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BooleanUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class BooleanUtil extends ::JObject {
     
 
     function jinit_BooleanUtil_0() {
+        if (::BooleanUtil.jclinitstate[0] != 3) jclinit(::BooleanUtil);
         base.jinit_JObject_0();
         this.initFields_BooleanUtil();
         return this;

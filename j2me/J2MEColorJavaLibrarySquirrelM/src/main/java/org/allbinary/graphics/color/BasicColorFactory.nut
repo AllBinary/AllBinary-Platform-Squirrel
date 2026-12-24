@@ -19,6 +19,7 @@ class BasicColorFactory extends ::JObject {
     static jclassname = "BasicColorFactory";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicColorFactory"];
     NULL_COLOR = null;
     TAN = null;
     SKIN_PINK = null;
@@ -82,21 +83,30 @@ class BasicColorFactory extends ::JObject {
     }
 
     function jinit_BasicColorFactory_0() {
+        if (::BasicColorFactory.jclinitstate[0] != 3) jclinit(::BasicColorFactory);
         base.jinit_JObject_0();
         this.initFields_BasicColorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicColorFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicColorFactory.instance"] <- null;
-            ::jstatic["BasicColorFactory.instance"] <- ::BasicColorFactory().jinit_BasicColorFactory_0();
+        if (::BasicColorFactory.jclinitstate[0] != 3) {
+            jclinit(::BasicColorFactory);
+            if (!("BasicColorFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicColorFactory.instance"] <- null;
+                ::jstatic["BasicColorFactory.instance"] <- ::BasicColorFactory().jinit_BasicColorFactory_0();
+            }
         }
         return ::jstatic["BasicColorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicColorFactory.jclinitstate[0] != 3) jclinit(::BasicColorFactory);
         ::jstatic["BasicColorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicColorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

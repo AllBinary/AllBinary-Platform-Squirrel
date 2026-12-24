@@ -15,17 +15,18 @@
 // Generated Code Do Not Modify
 // package org.eclipse.swt.widgets
 
-class Display extends ::JObject {
-    static jclassname = "Display";
+class EclipseDisplay extends ::JObject {
+    static joriginalname_EclipseDisplay = "org.eclipse.swt.widgets.Display";
+    static jclassname = "EclipseDisplay";
     static jpackage = "org.eclipse.swt.widgets";
     static jinterfaces = " ";
 
-    function initFields_Display() {
+    function initFields_EclipseDisplay() {
     }
 
-    function jinit_Display_0() {
+    function jinit_EclipseDisplay_0() {
         base.jinit_JObject_0();
-        this.initFields_Display();
+        this.initFields_EclipseDisplay();
         return this;
     }
     

@@ -19,6 +19,7 @@ class DamageUtil extends ::JObject {
     static jclassname = "DamageUtil";
     static jpackage = "org.allbinary.game.combat.damage";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DamageUtil"];
     logUtil = null;
     COLLIDE = null;
 
@@ -27,16 +28,24 @@ class DamageUtil extends ::JObject {
         this.COLLIDE = "collide";
     }
     function staticGet_instance() {
-        if (!("DamageUtil.instance" in ::jstatic)) {
-            ::jstatic["DamageUtil.instance"] <- null;
-            ::jstatic["DamageUtil.instance"] <- ::DamageUtil().jinit_DamageUtil_0();
+        if (::DamageUtil.jclinitstate[0] != 3) {
+            jclinit(::DamageUtil);
+            if (!("DamageUtil.instance" in ::jstatic)) {
+                ::jstatic["DamageUtil.instance"] <- null;
+                ::jstatic["DamageUtil.instance"] <- ::DamageUtil().jinit_DamageUtil_0();
+            }
         }
         return ::jstatic["DamageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DamageUtil.jclinitstate[0] != 3) jclinit(::DamageUtil);
         ::jstatic["DamageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DamageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@ class DamageUtil extends ::JObject {
     
 
     function jinit_DamageUtil_0() {
+        if (::DamageUtil.jclinitstate[0] != 3) jclinit(::DamageUtil);
         base.jinit_JObject_0();
         this.initFields_DamageUtil();
         return this;

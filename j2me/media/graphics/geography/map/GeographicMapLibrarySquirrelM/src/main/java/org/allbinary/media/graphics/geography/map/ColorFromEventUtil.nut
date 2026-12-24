@@ -19,6 +19,7 @@ class ColorFromEventUtil extends ::JObject {
     static jclassname = "ColorFromEventUtil";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorFromEventUtil"];
     YELLOW = null;
     COLOR_INT = 0;
 
@@ -28,21 +29,30 @@ class ColorFromEventUtil extends ::JObject {
     }
 
     function jinit_ColorFromEventUtil_0() {
+        if (::ColorFromEventUtil.jclinitstate[0] != 3) jclinit(::ColorFromEventUtil);
         base.jinit_JObject_0();
         this.initFields_ColorFromEventUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ColorFromEventUtil.instance" in ::jstatic)) {
-            ::jstatic["ColorFromEventUtil.instance"] <- null;
-            ::jstatic["ColorFromEventUtil.instance"] <- ::ColorFromEventUtil().jinit_ColorFromEventUtil_0();
+        if (::ColorFromEventUtil.jclinitstate[0] != 3) {
+            jclinit(::ColorFromEventUtil);
+            if (!("ColorFromEventUtil.instance" in ::jstatic)) {
+                ::jstatic["ColorFromEventUtil.instance"] <- null;
+                ::jstatic["ColorFromEventUtil.instance"] <- ::ColorFromEventUtil().jinit_ColorFromEventUtil_0();
+            }
         }
         return ::jstatic["ColorFromEventUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ColorFromEventUtil.jclinitstate[0] != 3) jclinit(::ColorFromEventUtil);
         ::jstatic["ColorFromEventUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ColorFromEventUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

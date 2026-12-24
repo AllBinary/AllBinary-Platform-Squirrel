@@ -19,6 +19,7 @@ class InputToGameKeyMapping extends ::InputMapping {
     static jclassname = "InputToGameKeyMapping";
     static jpackage = "org.allbinary.game.input.mapping";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputToGameKeyMapping"];
     gameKeyFactory = null;
     mappedGameKeys = null;
     platformToGameKeyMapping = null;
@@ -31,19 +32,28 @@ class InputToGameKeyMapping extends ::InputMapping {
         this.negativePlatformToGameKeyMapping = jnewarray(0, null);
     }
     function staticGet_instance() {
-        if (!("InputToGameKeyMapping.instance" in ::jstatic)) {
-            ::jstatic["InputToGameKeyMapping.instance"] <- null;
-            ::jstatic["InputToGameKeyMapping.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) {
+            jclinit(::InputToGameKeyMapping);
+            if (!("InputToGameKeyMapping.instance" in ::jstatic)) {
+                ::jstatic["InputToGameKeyMapping.instance"] <- null;
+                ::jstatic["InputToGameKeyMapping.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["InputToGameKeyMapping.instance"];
     }
     function staticSet_instance(value) {
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) jclinit(::InputToGameKeyMapping);
         ::jstatic["InputToGameKeyMapping.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::InputToGameKeyMapping, ["instance"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) jclinit(::InputToGameKeyMapping);
         if ((::InputToGameKeyMapping.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::InputToGameKeyMapping.staticSet_instance(::InputToGameKeyMapping().jinit_InputToGameKeyMapping_0());
         }
@@ -52,6 +62,7 @@ class InputToGameKeyMapping extends ::InputMapping {
     
 
     function jinit_InputToGameKeyMapping_0() {
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) jclinit(::InputToGameKeyMapping);
         base.jinit_InputMapping_0();
         this.initFields_InputToGameKeyMapping();
         this.logUtil.putF_3(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
@@ -149,7 +160,7 @@ class InputToGameKeyMapping extends ::InputMapping {
     function getSmallestCanvasGameKeyCode_1(canvas) {
         local nextKey = 0;
         local smallestKey = 0;
-        for (local index = this.mappedGameKeys.len(); (--index >= 0); ) {
+        for (local index = this.mappedGameKeys.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             nextKey = canvas.getKeyCode_1(this.mappedGameKeys[index].getId_0());
             if ((nextKey < smallestKey)) {
                 smallestKey = nextKey;
@@ -164,17 +175,17 @@ class InputToGameKeyMapping extends ::InputMapping {
             local negativePlatformToGameKeyMapping = jnewarray(0, null);
             local smallestKey = this.getSmallestCanvasGameKeyCode_1(canvas);
             if ((smallestKey < 0)) {
-                smallestKey--;
+                smallestKey -= (smallestKey != -2147483648 ? 1 : -4294967295);
                 if ((smallestKey < jint(-256))) {
                     smallestKey = jint(-256);
                 }
                 negativePlatformToGameKeyMapping = jnewarray(jint(-smallestKey), null);
-                for (local index = negativePlatformToGameKeyMapping.len(); (--index >= 0); ) {
+                for (local index = negativePlatformToGameKeyMapping.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                     negativePlatformToGameKeyMapping[index] = this.gameKeyFactory.NONE;
                 }
                 this.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping;
             }
-            for (local index = this.mappedGameKeys.len(); (--index >= 0); ) {
+            for (local index = this.mappedGameKeys.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 this.initGameKey_2(canvas, this.mappedGameKeys[index]);
             }
         } catch (jcaught0) {

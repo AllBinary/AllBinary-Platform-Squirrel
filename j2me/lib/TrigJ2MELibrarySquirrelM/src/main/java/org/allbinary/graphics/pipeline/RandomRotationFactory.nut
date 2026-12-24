@@ -19,6 +19,7 @@ class RandomRotationFactory extends ::JObject {
     static jclassname = "RandomRotationFactory";
     static jpackage = "org.allbinary.graphics.pipeline";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RandomRotationFactory"];
     myRandomFactory = null;
     angleFactory = null;
 
@@ -28,21 +29,30 @@ class RandomRotationFactory extends ::JObject {
     }
 
     function jinit_RandomRotationFactory_0() {
+        if (::RandomRotationFactory.jclinitstate[0] != 3) jclinit(::RandomRotationFactory);
         base.jinit_JObject_0();
         this.initFields_RandomRotationFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("RandomRotationFactory.instance" in ::jstatic)) {
-            ::jstatic["RandomRotationFactory.instance"] <- null;
-            ::jstatic["RandomRotationFactory.instance"] <- ::RandomRotationFactory().jinit_RandomRotationFactory_0();
+        if (::RandomRotationFactory.jclinitstate[0] != 3) {
+            jclinit(::RandomRotationFactory);
+            if (!("RandomRotationFactory.instance" in ::jstatic)) {
+                ::jstatic["RandomRotationFactory.instance"] <- null;
+                ::jstatic["RandomRotationFactory.instance"] <- ::RandomRotationFactory().jinit_RandomRotationFactory_0();
+            }
         }
         return ::jstatic["RandomRotationFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::RandomRotationFactory.jclinitstate[0] != 3) jclinit(::RandomRotationFactory);
         ::jstatic["RandomRotationFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RandomRotationFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -39,7 +39,7 @@ class GameCanvasPaintHelper extends ::ProcessPaintable {
     
 
     function paint_1(graphics) {
-        this.gameCanvas.draw_1(graphics);
+        this.gameCanvas.draw_1_jGraphics_(graphics);
     }
 }
 

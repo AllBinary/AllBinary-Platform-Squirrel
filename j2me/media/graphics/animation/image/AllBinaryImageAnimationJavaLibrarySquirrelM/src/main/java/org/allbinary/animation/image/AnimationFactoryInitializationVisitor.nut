@@ -27,12 +27,12 @@ class AnimationFactoryInitializationVisitor extends ::JObject {
     originalDy = 0;
 
     function initFields_AnimationFactoryInitializationVisitor() {
-        this.width = 0;
-        this.height = 0;
-        this.dx = 0;
-        this.dy = 0;
-        this.originalDx = 0;
-        this.originalDy = 0;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
 
     function jinit_AnimationFactoryInitializationVisitor_0() {

@@ -20,6 +20,7 @@ class PersistentInputMapping extends ::JObject {
     static jclassname = "PersistentInputMapping";
     static jpackage = "org.allbinary.game.input.mapping";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PersistentInputMapping"];
     logUtil = null;
     commonStrings = null;
     enumerationUtil = null;
@@ -38,19 +39,28 @@ class PersistentInputMapping extends ::JObject {
         this.inputMappingEvent = ::InputMappingEvent().jinit_InputMappingEvent_1(this);
     }
     function staticGet_instance() {
-        if (!("PersistentInputMapping.instance" in ::jstatic)) {
-            ::jstatic["PersistentInputMapping.instance"] <- null;
-            ::jstatic["PersistentInputMapping.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::PersistentInputMapping.jclinitstate[0] != 3) {
+            jclinit(::PersistentInputMapping);
+            if (!("PersistentInputMapping.instance" in ::jstatic)) {
+                ::jstatic["PersistentInputMapping.instance"] <- null;
+                ::jstatic["PersistentInputMapping.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["PersistentInputMapping.instance"];
     }
     function staticSet_instance(value) {
+        if (::PersistentInputMapping.jclinitstate[0] != 3) jclinit(::PersistentInputMapping);
         ::jstatic["PersistentInputMapping.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PersistentInputMapping, ["instance"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::PersistentInputMapping.jclinitstate[0] != 3) jclinit(::PersistentInputMapping);
         if ((::PersistentInputMapping.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::PersistentInputMapping.staticSet_instance(::PersistentInputMapping().jinit_PersistentInputMapping_1(::GamePersistanceStrings.getInstance_0().SAVED_INPUT_CONFIGURATION_RECORD_ID));
         }
@@ -59,6 +69,7 @@ class PersistentInputMapping extends ::JObject {
     
 
     function jinit_PersistentInputMapping_1(name) {
+        if (::PersistentInputMapping.jclinitstate[0] != 3) jclinit(::PersistentInputMapping);
         base.jinit_JObject_0();
         this.initFields_PersistentInputMapping();
         this.inputPersistance = ::InputPersistance().jinit_InputPersistance_1(name);
@@ -132,7 +143,7 @@ class PersistentInputMapping extends ::JObject {
             while (this.enumerationUtil.hasMoreElements_1(enumeration)) {
                 mappedToInput = this.enumerationUtil.nextElement_1(enumeration);
                 gameActionInput = hashtable.get_1(mappedToInput);
-                totalMappedTo++;
+                totalMappedTo += (totalMappedTo != 2147483647 ? 1 : -4294967295);
                 this.getInputMapping_0().add_2(gameActionInput, mappedToInput);
             }
         }

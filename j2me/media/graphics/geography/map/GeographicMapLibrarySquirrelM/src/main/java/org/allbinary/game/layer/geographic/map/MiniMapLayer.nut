@@ -104,7 +104,7 @@ class MiniMapLayer extends ::AllBinaryLayer {
         local length = localPositionList.size_0();
         local point = null;
         local basicColor = null;
-        for (local index = length; (--index >= 0); ) {
+        for (local index = length; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             point = localPositionList.get_1(index);
             basicColor = localBasicColorList.get_1(index);
             graphics.setColor_1(basicColor.intValue_0());

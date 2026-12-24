@@ -5,24 +5,33 @@ class BasicGeographicMapExtractedPathsCacheFactory extends ::BaseBasicArrayListC
     static jclassname = "BasicGeographicMapExtractedPathsCacheFactory";
     static jpackage = "org.allbinary.media.graphics.geography.pathfinding";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGeographicMapExtractedPathsCacheFactory"];
     maxConcurrentPaths = 0;
     maxPaths = 0;
 
     function initFields_BasicGeographicMapExtractedPathsCacheFactory() {
-        this.maxConcurrentPaths = 0;
-        this.maxPaths = 0;
+        ;
+        ;
     }
     function staticGet_instance() {
-        if (!("BasicGeographicMapExtractedPathsCacheFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicGeographicMapExtractedPathsCacheFactory.instance"] <- null;
-            ::jstatic["BasicGeographicMapExtractedPathsCacheFactory.instance"] <- ::BasicGeographicMapExtractedPathsCacheFactory().jinit_BasicGeographicMapExtractedPathsCacheFactory_0();
+        if (::BasicGeographicMapExtractedPathsCacheFactory.jclinitstate[0] != 3) {
+            jclinit(::BasicGeographicMapExtractedPathsCacheFactory);
+            if (!("BasicGeographicMapExtractedPathsCacheFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicGeographicMapExtractedPathsCacheFactory.instance"] <- null;
+                ::jstatic["BasicGeographicMapExtractedPathsCacheFactory.instance"] <- ::BasicGeographicMapExtractedPathsCacheFactory().jinit_BasicGeographicMapExtractedPathsCacheFactory_0();
+            }
         }
         return ::jstatic["BasicGeographicMapExtractedPathsCacheFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicGeographicMapExtractedPathsCacheFactory.jclinitstate[0] != 3) jclinit(::BasicGeographicMapExtractedPathsCacheFactory);
         ::jstatic["BasicGeographicMapExtractedPathsCacheFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicGeographicMapExtractedPathsCacheFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -31,6 +40,7 @@ class BasicGeographicMapExtractedPathsCacheFactory extends ::BaseBasicArrayListC
     
 
     function jinit_BasicGeographicMapExtractedPathsCacheFactory_0() {
+        if (::BasicGeographicMapExtractedPathsCacheFactory.jclinitstate[0] != 3) jclinit(::BasicGeographicMapExtractedPathsCacheFactory);
         base.jinit_BaseBasicArrayListCache_0();
         this.initFields_BasicGeographicMapExtractedPathsCacheFactory();
         return this;

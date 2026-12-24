@@ -19,6 +19,7 @@ class TouchFeatureFactory extends ::JObject {
     static jclassname = "TouchFeatureFactory";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchFeatureFactory"];
     TOUCH_ENABLED = null;
     SHOW_SCREEN_BUTTONS = null;
     AUTO_HIDE_SHOW_SCREEN_BUTTONS = null;
@@ -31,16 +32,24 @@ class TouchFeatureFactory extends ::JObject {
         this.HIDE_SCREEN_BUTTONS = ::TouchFeature().jinit_TouchFeature_1("Hide");
     }
     function staticGet_instance() {
-        if (!("TouchFeatureFactory.instance" in ::jstatic)) {
-            ::jstatic["TouchFeatureFactory.instance"] <- null;
-            ::jstatic["TouchFeatureFactory.instance"] <- ::TouchFeatureFactory().jinit_TouchFeatureFactory_0();
+        if (::TouchFeatureFactory.jclinitstate[0] != 3) {
+            jclinit(::TouchFeatureFactory);
+            if (!("TouchFeatureFactory.instance" in ::jstatic)) {
+                ::jstatic["TouchFeatureFactory.instance"] <- null;
+                ::jstatic["TouchFeatureFactory.instance"] <- ::TouchFeatureFactory().jinit_TouchFeatureFactory_0();
+            }
         }
         return ::jstatic["TouchFeatureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchFeatureFactory.jclinitstate[0] != 3) jclinit(::TouchFeatureFactory);
         ::jstatic["TouchFeatureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TouchFeatureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@ class TouchFeatureFactory extends ::JObject {
     
 
     function jinit_TouchFeatureFactory_0() {
+        if (::TouchFeatureFactory.jclinitstate[0] != 3) jclinit(::TouchFeatureFactory);
         base.jinit_JObject_0();
         this.initFields_TouchFeatureFactory();
         return this;

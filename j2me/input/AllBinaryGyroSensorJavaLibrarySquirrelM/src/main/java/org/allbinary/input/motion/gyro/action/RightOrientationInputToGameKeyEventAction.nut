@@ -19,23 +19,33 @@ class RightOrientationInputToGameKeyEventAction extends ::GameKeyCompleteMotionG
     static jclassname = "RightOrientationInputToGameKeyEventAction";
     static jpackage = "org.allbinary.input.motion.gyro.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RightOrientationInputToGameKeyEventAction"];
 
     function initFields_RightOrientationInputToGameKeyEventAction() {
     }
     function staticGet_instance() {
-        if (!("RightOrientationInputToGameKeyEventAction.instance" in ::jstatic)) {
-            ::jstatic["RightOrientationInputToGameKeyEventAction.instance"] <- null;
-            ::jstatic["RightOrientationInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::RightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) {
+            jclinit(::RightOrientationInputToGameKeyEventAction);
+            if (!("RightOrientationInputToGameKeyEventAction.instance" in ::jstatic)) {
+                ::jstatic["RightOrientationInputToGameKeyEventAction.instance"] <- null;
+                ::jstatic["RightOrientationInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["RightOrientationInputToGameKeyEventAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::RightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) jclinit(::RightOrientationInputToGameKeyEventAction);
         ::jstatic["RightOrientationInputToGameKeyEventAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RightOrientationInputToGameKeyEventAction, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::RightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) jclinit(::RightOrientationInputToGameKeyEventAction);
         if ((::RightOrientationInputToGameKeyEventAction.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::RightOrientationInputToGameKeyEventAction.staticSet_instance(::RightOrientationInputToGameKeyEventAction().jinit_RightOrientationInputToGameKeyEventAction_0());
         }
@@ -44,6 +54,7 @@ class RightOrientationInputToGameKeyEventAction extends ::GameKeyCompleteMotionG
     
 
     function jinit_RightOrientationInputToGameKeyEventAction_0() {
+        if (::RightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) jclinit(::RightOrientationInputToGameKeyEventAction);
         base.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", ::OrientationMotionGestureFactory.getInstance_0().RIGHT, ::PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0());
         this.initFields_RightOrientationInputToGameKeyEventAction();
         return this;

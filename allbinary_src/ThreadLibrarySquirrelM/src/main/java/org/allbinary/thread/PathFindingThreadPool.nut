@@ -20,20 +20,29 @@ class PathFindingThreadPool extends ::ThreadPool {
     static jclassname = "PathFindingThreadPool";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PathFindingThreadPool"];
 
     function initFields_PathFindingThreadPool() {
     }
     function staticGet_instance() {
-        if (!("PathFindingThreadPool.instance" in ::jstatic)) {
-            ::jstatic["PathFindingThreadPool.instance"] <- null;
-            ::jstatic["PathFindingThreadPool.instance"] <- ::PathFindingThreadPool().jinit_PathFindingThreadPool_3("PathFinding", 1, 1);
+        if (::PathFindingThreadPool.jclinitstate[0] != 3) {
+            jclinit(::PathFindingThreadPool);
+            if (!("PathFindingThreadPool.instance" in ::jstatic)) {
+                ::jstatic["PathFindingThreadPool.instance"] <- null;
+                ::jstatic["PathFindingThreadPool.instance"] <- ::PathFindingThreadPool().jinit_PathFindingThreadPool_3("PathFinding", 1, 1);
+            }
         }
         return ::jstatic["PathFindingThreadPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::PathFindingThreadPool.jclinitstate[0] != 3) jclinit(::PathFindingThreadPool);
         ::jstatic["PathFindingThreadPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PathFindingThreadPool, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -42,6 +51,7 @@ class PathFindingThreadPool extends ::ThreadPool {
     
 
     function jinit_PathFindingThreadPool_3(poolName, numThreads, priority) {
+        if (::PathFindingThreadPool.jclinitstate[0] != 3) jclinit(::PathFindingThreadPool);
         base.jinit_ThreadPool_3(poolName, numThreads, ::ThreadPool.staticGet_NORMAL_PRIORITY());
         this.initFields_PathFindingThreadPool();
         return this;

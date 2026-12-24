@@ -19,6 +19,7 @@ class MakeCountedPartsSingletonArrayFactory extends ::JObject {
     static jclassname = "MakeCountedPartsSingletonArrayFactory";
     static jpackage = "org.allbinary.game.part";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MakeCountedPartsSingletonArrayFactory"];
     logUtil = null;
     list = null;
 
@@ -28,21 +29,30 @@ class MakeCountedPartsSingletonArrayFactory extends ::JObject {
     }
 
     function jinit_MakeCountedPartsSingletonArrayFactory_0() {
+        if (::MakeCountedPartsSingletonArrayFactory.jclinitstate[0] != 3) jclinit(::MakeCountedPartsSingletonArrayFactory);
         base.jinit_JObject_0();
         this.initFields_MakeCountedPartsSingletonArrayFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("MakeCountedPartsSingletonArrayFactory.instance" in ::jstatic)) {
-            ::jstatic["MakeCountedPartsSingletonArrayFactory.instance"] <- null;
-            ::jstatic["MakeCountedPartsSingletonArrayFactory.instance"] <- ::MakeCountedPartsSingletonArrayFactory().jinit_MakeCountedPartsSingletonArrayFactory_0();
+        if (::MakeCountedPartsSingletonArrayFactory.jclinitstate[0] != 3) {
+            jclinit(::MakeCountedPartsSingletonArrayFactory);
+            if (!("MakeCountedPartsSingletonArrayFactory.instance" in ::jstatic)) {
+                ::jstatic["MakeCountedPartsSingletonArrayFactory.instance"] <- null;
+                ::jstatic["MakeCountedPartsSingletonArrayFactory.instance"] <- ::MakeCountedPartsSingletonArrayFactory().jinit_MakeCountedPartsSingletonArrayFactory_0();
+            }
         }
         return ::jstatic["MakeCountedPartsSingletonArrayFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::MakeCountedPartsSingletonArrayFactory.jclinitstate[0] != 3) jclinit(::MakeCountedPartsSingletonArrayFactory);
         ::jstatic["MakeCountedPartsSingletonArrayFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::MakeCountedPartsSingletonArrayFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

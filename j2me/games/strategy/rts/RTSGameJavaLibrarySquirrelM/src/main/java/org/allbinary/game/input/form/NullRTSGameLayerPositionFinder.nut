@@ -19,20 +19,29 @@ class NullRTSGameLayerPositionFinder extends ::JObject {
     static jclassname = "NullRTSGameLayerPositionFinder";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " LayerPositionFinderInterface ";
+    static jclinitstate = [0, "NullRTSGameLayerPositionFinder"];
 
     function initFields_NullRTSGameLayerPositionFinder() {
     }
     function staticGet_instance() {
-        if (!("NullRTSGameLayerPositionFinder.instance" in ::jstatic)) {
-            ::jstatic["NullRTSGameLayerPositionFinder.instance"] <- null;
-            ::jstatic["NullRTSGameLayerPositionFinder.instance"] <- ::NullRTSGameLayerPositionFinder().jinit_NullRTSGameLayerPositionFinder_0();
+        if (::NullRTSGameLayerPositionFinder.jclinitstate[0] != 3) {
+            jclinit(::NullRTSGameLayerPositionFinder);
+            if (!("NullRTSGameLayerPositionFinder.instance" in ::jstatic)) {
+                ::jstatic["NullRTSGameLayerPositionFinder.instance"] <- null;
+                ::jstatic["NullRTSGameLayerPositionFinder.instance"] <- ::NullRTSGameLayerPositionFinder().jinit_NullRTSGameLayerPositionFinder_0();
+            }
         }
         return ::jstatic["NullRTSGameLayerPositionFinder.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullRTSGameLayerPositionFinder.jclinitstate[0] != 3) jclinit(::NullRTSGameLayerPositionFinder);
         ::jstatic["NullRTSGameLayerPositionFinder.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullRTSGameLayerPositionFinder, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class NullRTSGameLayerPositionFinder extends ::JObject {
     
 
     function jinit_NullRTSGameLayerPositionFinder_0() {
+        if (::NullRTSGameLayerPositionFinder.jclinitstate[0] != 3) jclinit(::NullRTSGameLayerPositionFinder);
         base.jinit_JObject_0();
         this.initFields_NullRTSGameLayerPositionFinder();
         return this;

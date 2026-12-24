@@ -19,6 +19,7 @@ class NullTickable extends ::JObject {
     static jclassname = "NullTickable";
     static jpackage = "org.allbinary.game.tick";
     static jinterfaces = " TickableInterface ";
+    static jclinitstate = [0, "NullTickable"];
     NAME = null;
 
     function initFields_NullTickable() {
@@ -26,21 +27,30 @@ class NullTickable extends ::JObject {
     }
 
     function jinit_NullTickable_0() {
+        if (::NullTickable.jclinitstate[0] != 3) jclinit(::NullTickable);
         base.jinit_JObject_0();
         this.initFields_NullTickable();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("NullTickable.SINGLETON" in ::jstatic)) {
-            ::jstatic["NullTickable.SINGLETON"] <- null;
-            ::jstatic["NullTickable.SINGLETON"] <- ::NullTickable().jinit_NullTickable_0();
+        if (::NullTickable.jclinitstate[0] != 3) {
+            jclinit(::NullTickable);
+            if (!("NullTickable.SINGLETON" in ::jstatic)) {
+                ::jstatic["NullTickable.SINGLETON"] <- null;
+                ::jstatic["NullTickable.SINGLETON"] <- ::NullTickable().jinit_NullTickable_0();
+            }
         }
         return ::jstatic["NullTickable.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NullTickable.jclinitstate[0] != 3) jclinit(::NullTickable);
         ::jstatic["NullTickable.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullTickable, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

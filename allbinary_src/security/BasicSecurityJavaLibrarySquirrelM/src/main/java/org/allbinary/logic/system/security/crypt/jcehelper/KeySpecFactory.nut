@@ -19,6 +19,7 @@ class KeySpecFactory extends ::JObject {
     static jclassname = "KeySpecFactory";
     static jpackage = "org.allbinary.logic.system.security.crypt.jcehelper";
     static jinterfaces = " ";
+    static jclinitstate = [0, "KeySpecFactory"];
     DES = null;
     DESEDE = null;
     BLOWFISH = null;
@@ -29,16 +30,24 @@ class KeySpecFactory extends ::JObject {
         this.BLOWFISH = "Blowfish";
     }
     function staticGet_instance() {
-        if (!("KeySpecFactory.instance" in ::jstatic)) {
-            ::jstatic["KeySpecFactory.instance"] <- null;
-            ::jstatic["KeySpecFactory.instance"] <- ::KeySpecFactory().jinit_KeySpecFactory_0();
+        if (::KeySpecFactory.jclinitstate[0] != 3) {
+            jclinit(::KeySpecFactory);
+            if (!("KeySpecFactory.instance" in ::jstatic)) {
+                ::jstatic["KeySpecFactory.instance"] <- null;
+                ::jstatic["KeySpecFactory.instance"] <- ::KeySpecFactory().jinit_KeySpecFactory_0();
+            }
         }
         return ::jstatic["KeySpecFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::KeySpecFactory.jclinitstate[0] != 3) jclinit(::KeySpecFactory);
         ::jstatic["KeySpecFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::KeySpecFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@ class KeySpecFactory extends ::JObject {
     
 
     function jinit_KeySpecFactory_0() {
+        if (::KeySpecFactory.jclinitstate[0] != 3) jclinit(::KeySpecFactory);
         base.jinit_JObject_0();
         this.initFields_KeySpecFactory();
         return this;

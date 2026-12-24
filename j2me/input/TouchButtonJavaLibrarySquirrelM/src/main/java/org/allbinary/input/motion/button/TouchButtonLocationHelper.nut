@@ -43,9 +43,9 @@ class TouchButtonLocationHelper extends ::JObject {
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();
         this.totalColumns = ::Math.round_1(jtofloat(jtofloat(displayInfo.getLastWidth_0()) / jtofloat(buttonSize)));
         this.totalRows = ::Math.round_1(jtofloat(jtofloat(displayInfo.getLastHeight_0()) / jtofloat(buttonSize)));
-        this.columnsRemainder = (displayInfo.getLastWidth_0() % buttonSize);
+        this.columnsRemainder = (buttonSize != 0 ? displayInfo.getLastWidth_0() % buttonSize : ::jirem(displayInfo.getLastWidth_0(), 0));
         this.columnsRemainderHalf = ((this.columnsRemainder >> (1 & 31)));
-        this.rowsRemainder = (displayInfo.getLastHeight_0() % buttonSize);
+        this.rowsRemainder = (buttonSize != 0 ? displayInfo.getLastHeight_0() % buttonSize : ::jirem(displayInfo.getLastHeight_0(), 0));
         this.rowsRemainderHalf = ((this.rowsRemainder >> (1 & 31)));
         return this;
     }

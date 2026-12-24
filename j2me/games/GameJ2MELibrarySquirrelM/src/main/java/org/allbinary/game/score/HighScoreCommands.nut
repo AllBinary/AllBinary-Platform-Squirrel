@@ -19,6 +19,7 @@ class HighScoreCommands extends ::JObject {
     static jclassname = "HighScoreCommands";
     static jpackage = "org.allbinary.game.score";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HighScoreCommands"];
     DISPLAY = null;
     PERSONAL = null;
     WORLD = null;
@@ -30,21 +31,30 @@ class HighScoreCommands extends ::JObject {
     }
 
     function jinit_HighScoreCommands_0() {
+        if (::HighScoreCommands.jclinitstate[0] != 3) jclinit(::HighScoreCommands);
         base.jinit_JObject_0();
         this.initFields_HighScoreCommands();
         return this;
     }
     function staticGet_instance() {
-        if (!("HighScoreCommands.instance" in ::jstatic)) {
-            ::jstatic["HighScoreCommands.instance"] <- null;
-            ::jstatic["HighScoreCommands.instance"] <- ::HighScoreCommands().jinit_HighScoreCommands_0();
+        if (::HighScoreCommands.jclinitstate[0] != 3) {
+            jclinit(::HighScoreCommands);
+            if (!("HighScoreCommands.instance" in ::jstatic)) {
+                ::jstatic["HighScoreCommands.instance"] <- null;
+                ::jstatic["HighScoreCommands.instance"] <- ::HighScoreCommands().jinit_HighScoreCommands_0();
+            }
         }
         return ::jstatic["HighScoreCommands.instance"];
     }
     function staticSet_instance(value) {
+        if (::HighScoreCommands.jclinitstate[0] != 3) jclinit(::HighScoreCommands);
         ::jstatic["HighScoreCommands.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::HighScoreCommands, ["instance"]);
+    }
     
 
     function getInstance_0() {

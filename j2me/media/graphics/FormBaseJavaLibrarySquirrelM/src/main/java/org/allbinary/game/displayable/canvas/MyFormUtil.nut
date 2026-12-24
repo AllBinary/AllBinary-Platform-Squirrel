@@ -19,6 +19,7 @@ class MyFormUtil extends ::JObject {
     static jclassname = "MyFormUtil";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MyFormUtil"];
     logUtil = null;
     commonStrings = null;
     popupMenuRectangle = null;
@@ -30,21 +31,30 @@ class MyFormUtil extends ::JObject {
     }
 
     function jinit_MyFormUtil_0() {
+        if (::MyFormUtil.jclinitstate[0] != 3) jclinit(::MyFormUtil);
         base.jinit_JObject_0();
         this.initFields_MyFormUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("MyFormUtil.instance" in ::jstatic)) {
-            ::jstatic["MyFormUtil.instance"] <- null;
-            ::jstatic["MyFormUtil.instance"] <- ::MyFormUtil().jinit_MyFormUtil_0();
+        if (::MyFormUtil.jclinitstate[0] != 3) {
+            jclinit(::MyFormUtil);
+            if (!("MyFormUtil.instance" in ::jstatic)) {
+                ::jstatic["MyFormUtil.instance"] <- null;
+                ::jstatic["MyFormUtil.instance"] <- ::MyFormUtil().jinit_MyFormUtil_0();
+            }
         }
         return ::jstatic["MyFormUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MyFormUtil.jclinitstate[0] != 3) jclinit(::MyFormUtil);
         ::jstatic["MyFormUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::MyFormUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -76,7 +76,7 @@ class StartCanvas extends ::RunnableCanvas {
         this.menuInputProcessor = ::NoMenuInputProcessor.getInstance_0();
         this.menuForm = ::ScrollSelectionForm.getNullScrollSelectionForm_0();
         ;
-        this.initialized = false;
+        ;
         this.defaultPaintableInterface = ::NullPaintable.getInstance_0();
         this.paintableInterface = ::NullPaintable.getInstance_0();
         ;

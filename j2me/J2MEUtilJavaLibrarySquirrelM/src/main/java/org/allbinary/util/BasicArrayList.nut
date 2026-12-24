@@ -48,13 +48,13 @@ class BasicArrayList extends ::JObject {
         this.ensureCapacity_1(jint(this.currentIndex + 1));
         ::System.arraycopy_5(this.objectArray, index, this.objectArray, jint(index + 1), jint(this.currentIndex - index));
         this.objectArray[index] = element;
-        this.currentIndex++;
+        this.currentIndex += (this.currentIndex != 2147483647 ? 1 : -4294967295);
     }
     
 
     function add_1(anyType) {
         this.ensureCapacity_1(jint(this.currentIndex + 1));
-        this.objectArray[this.currentIndex++] = anyType;
+        { local jix1 = this.currentIndex++; this.objectArray[jix1] = anyType };
         return true;
     }
     
@@ -120,10 +120,10 @@ class BasicArrayList extends ::JObject {
     
 
     function addAll2_1(list) {
-        this.ensureCapacity_1((this.currentIndex + list.currentIndex));
+        this.ensureCapacity_1(jint(this.currentIndex + list.currentIndex));
         local listSize = list.currentIndex;
         for (local index = 0; (index < listSize); index++) {
-            this.objectArray[this.currentIndex++] = list.objectArray[index];
+            { local jix1 = this.currentIndex++; this.objectArray[jix1] = list.objectArray[index] };
         }
         return true;
     }

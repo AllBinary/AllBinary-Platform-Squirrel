@@ -19,6 +19,7 @@ class SmallBasicColorCacheFactory extends ::JObject {
     static jclassname = "SmallBasicColorCacheFactory";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SmallBasicColorCacheFactory"];
     SIZE = 0;
     INDEX_TO_COLOR = null;
     BASIC_COLOR_ARRAY = null;
@@ -31,16 +32,24 @@ class SmallBasicColorCacheFactory extends ::JObject {
         this.colorIndex = 0;
     }
     function staticGet_instance() {
-        if (!("SmallBasicColorCacheFactory.instance" in ::jstatic)) {
-            ::jstatic["SmallBasicColorCacheFactory.instance"] <- null;
-            ::jstatic["SmallBasicColorCacheFactory.instance"] <- ::SmallBasicColorCacheFactory().jinit_SmallBasicColorCacheFactory_0();
+        if (::SmallBasicColorCacheFactory.jclinitstate[0] != 3) {
+            jclinit(::SmallBasicColorCacheFactory);
+            if (!("SmallBasicColorCacheFactory.instance" in ::jstatic)) {
+                ::jstatic["SmallBasicColorCacheFactory.instance"] <- null;
+                ::jstatic["SmallBasicColorCacheFactory.instance"] <- ::SmallBasicColorCacheFactory().jinit_SmallBasicColorCacheFactory_0();
+            }
         }
         return ::jstatic["SmallBasicColorCacheFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SmallBasicColorCacheFactory.jclinitstate[0] != 3) jclinit(::SmallBasicColorCacheFactory);
         ::jstatic["SmallBasicColorCacheFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SmallBasicColorCacheFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@ class SmallBasicColorCacheFactory extends ::JObject {
     
 
     function jinit_SmallBasicColorCacheFactory_0() {
+        if (::SmallBasicColorCacheFactory.jclinitstate[0] != 3) jclinit(::SmallBasicColorCacheFactory);
         base.jinit_JObject_0();
         this.initFields_SmallBasicColorCacheFactory();
         return this;
@@ -57,8 +67,8 @@ class SmallBasicColorCacheFactory extends ::JObject {
 
     function add_1(basicDefaultColor) {
         this.BASIC_COLOR_ARRAY[this.colorIndex] = basicDefaultColor;
-        this.INDEX_TO_COLOR[this.colorIndex] = basicDefaultColor.intValue_0();
-        this.colorIndex++;
+        { local jix1 = this.colorIndex; this.INDEX_TO_COLOR[jix1] = basicDefaultColor.intValue_0() };
+        this.colorIndex += (this.colorIndex != 2147483647 ? 1 : -4294967295);
     }
     
 

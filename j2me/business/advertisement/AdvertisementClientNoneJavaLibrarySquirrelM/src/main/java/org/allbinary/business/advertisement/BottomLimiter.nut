@@ -19,28 +19,37 @@ class BottomLimiter extends ::JObject {
     static jclassname = "BottomLimiter";
     static jpackage = "org.allbinary.business.advertisement";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BottomLimiter"];
     bottom = 0;
     deltaY = 0;
     lower = 0;
     higher = 0;
 
     function initFields_BottomLimiter() {
-        this.bottom = 0;
-        this.deltaY = 0;
-        this.lower = 0;
-        this.higher = 0;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
-        if (!("BottomLimiter.instance" in ::jstatic)) {
-            ::jstatic["BottomLimiter.instance"] <- null;
-            ::jstatic["BottomLimiter.instance"] <- ::BottomLimiter().jinit_BottomLimiter_0();
+        if (::BottomLimiter.jclinitstate[0] != 3) {
+            jclinit(::BottomLimiter);
+            if (!("BottomLimiter.instance" in ::jstatic)) {
+                ::jstatic["BottomLimiter.instance"] <- null;
+                ::jstatic["BottomLimiter.instance"] <- ::BottomLimiter().jinit_BottomLimiter_0();
+            }
         }
         return ::jstatic["BottomLimiter.instance"];
     }
     function staticSet_instance(value) {
+        if (::BottomLimiter.jclinitstate[0] != 3) jclinit(::BottomLimiter);
         ::jstatic["BottomLimiter.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BottomLimiter, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@ class BottomLimiter extends ::JObject {
     
 
     function jinit_BottomLimiter_0() {
+        if (::BottomLimiter.jclinitstate[0] != 3) jclinit(::BottomLimiter);
         base.jinit_JObject_0();
         this.initFields_BottomLimiter();
         return this;

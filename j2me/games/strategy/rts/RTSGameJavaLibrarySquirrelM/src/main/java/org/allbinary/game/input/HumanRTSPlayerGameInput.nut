@@ -142,9 +142,9 @@ class HumanRTSPlayerGameInput extends ::RTSPlayerGameInput {
             stringBuffer.append_1(this.AT);
             stringBuffer.appendint_1((jint(viewPosition.getX_0() + rtsLayer.getHalfWidth_0())));
             stringBuffer.append_1(this.SPACE);
-            stringBuffer.appendint_1(jint(((viewPosition.getY_0() + rtsLayer.getHalfHeight_0()))));
+            stringBuffer.appendint_1((jint(viewPosition.getY_0() + rtsLayer.getHalfHeight_0())));
             this.logUtil.putF_3(stringBuffer.toString_0(), this, this.METHOD);
-            if (this.rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, jint(viewPosition.getX_0() + rtsLayer.getHalfWidth_0()), (viewPosition.getY_0() + rtsLayer.getHalfHeight_0()))) {
+            if (this.rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, jint(viewPosition.getX_0() + rtsLayer.getHalfWidth_0()), jint(viewPosition.getY_0() + rtsLayer.getHalfHeight_0()))) {
                 this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1(this.ADDING).append_1(rtsLayer.getName_0()).toString_0(), this, this.METHOD);
                 rtsLayer.select_0();
                 this.getSelectedBuildingPlayerGameInput_0().addSelectedRTSLayer_1(rtsLayer);

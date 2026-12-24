@@ -97,7 +97,7 @@ class BaseImageAnimationFactory extends ::JObject {
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         stringBuffer.append_1(base.toString_0());
         stringBuffer.append_1(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint_1(jint(this.image.getHeight_0()));
+        stringBuffer.appendint_1(this.image.getHeight_0());
         stringBuffer.append_1(commonSeps.SPACE);
         stringBuffer.append_1(this.animationFactoryInitializationVisitor.toString_0());
         return stringBuffer.toString_0();

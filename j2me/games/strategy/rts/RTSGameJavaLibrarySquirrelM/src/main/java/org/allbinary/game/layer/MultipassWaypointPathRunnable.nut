@@ -38,16 +38,10 @@ class MultipassWaypointPathRunnable extends ::WaypointPathRunnableBase {
         this.done = false;
         this.list = this.basicArrayListUtil.getImmutableInstance_0();
         this.pathFindingInfo = ::NullUtil.getInstance_0().NULL_OBJECT;
-        this.FIRST_RUNNABLE = ::FirstRunnable().jinit_FirstRunnable_1(this);
-        this.SECOND_RUNNABLE = ::SecondRunnable().jinit_SecondRunnable_1(this);
-        this.END_RUNNABLE = ::EndRunnable().jinit_EndRunnable_1(this);
-        this.ALREADY_ENDED_RUNNABLE = (class extends ::ARunnable {
-        
-
-        function run_0() {
-            throw ::RuntimeException().jinit_RuntimeException_0();
-        }
-    })().jinit_ARunnable_0();
+        this.FIRST_RUNNABLE = ::MultipassWaypointPathRunnable_FirstRunnable().jinit_MultipassWaypointPathRunnable_FirstRunnable_2(this, this);
+        this.SECOND_RUNNABLE = ::MultipassWaypointPathRunnable_SecondRunnable().jinit_MultipassWaypointPathRunnable_SecondRunnable_2(this, this);
+        this.END_RUNNABLE = ::MultipassWaypointPathRunnable_EndRunnable().jinit_MultipassWaypointPathRunnable_EndRunnable_2(this, this);
+        this.ALREADY_ENDED_RUNNABLE = ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1().jinit_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1_0();
         this.currentPassRunnable = this.FIRST_RUNNABLE;
     }
     
@@ -187,20 +181,23 @@ class MultipassWaypointPathRunnable extends ::WaypointPathRunnableBase {
     }
 }
 
-class FirstRunnable extends ::ARunnable {
-    static jclassname = "FirstRunnable";
+class MultipassWaypointPathRunnable_FirstRunnable extends ::ARunnable {
+    static jclassname = "MultipassWaypointPathRunnable_FirstRunnable";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    jouter = null;
     multipassWaypointPathRunnable = null;
 
-    function initFields_FirstRunnable() {
+    function initFields_MultipassWaypointPathRunnable_FirstRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_FirstRunnable_1(multipassWaypointPathRunnable) {
+        function jinit_MultipassWaypointPathRunnable_FirstRunnable_2(jouter, multipassWaypointPathRunnable) {
             base.jinit_ARunnable_0();
-            this.initFields_FirstRunnable();
+            this.initFields_MultipassWaypointPathRunnable_FirstRunnable();
+            this.jouter = jouter;
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
             return this;
         }
@@ -212,20 +209,23 @@ class FirstRunnable extends ::ARunnable {
 }
 
 //    private boolean first = true;
-class SecondRunnable extends ::ARunnable {
-    static jclassname = "SecondRunnable";
+class MultipassWaypointPathRunnable_SecondRunnable extends ::ARunnable {
+    static jclassname = "MultipassWaypointPathRunnable_SecondRunnable";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    jouter = null;
     multipassWaypointPathRunnable = null;
 
-    function initFields_SecondRunnable() {
+    function initFields_MultipassWaypointPathRunnable_SecondRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_SecondRunnable_1(multipassWaypointPathRunnable) {
+        function jinit_MultipassWaypointPathRunnable_SecondRunnable_2(jouter, multipassWaypointPathRunnable) {
             base.jinit_ARunnable_0();
-            this.initFields_SecondRunnable();
+            this.initFields_MultipassWaypointPathRunnable_SecondRunnable();
+            this.jouter = jouter;
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
             return this;
         }
@@ -236,20 +236,23 @@ class SecondRunnable extends ::ARunnable {
         }
 }
 
-class EndRunnable extends ::ARunnable {
-    static jclassname = "EndRunnable";
+class MultipassWaypointPathRunnable_EndRunnable extends ::ARunnable {
+    static jclassname = "MultipassWaypointPathRunnable_EndRunnable";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    jouter = null;
     multipassWaypointPathRunnable = null;
 
-    function initFields_EndRunnable() {
+    function initFields_MultipassWaypointPathRunnable_EndRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_EndRunnable_1(multipassWaypointPathRunnable) {
+        function jinit_MultipassWaypointPathRunnable_EndRunnable_2(jouter, multipassWaypointPathRunnable) {
             base.jinit_ARunnable_0();
-            this.initFields_EndRunnable();
+            this.initFields_MultipassWaypointPathRunnable_EndRunnable();
+            this.jouter = jouter;
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
             return this;
         }
@@ -257,6 +260,27 @@ class EndRunnable extends ::ARunnable {
 
         function run_0() {
             this.multipassWaypointPathRunnable.processEndRunnable_0();
+        }
+}
+
+class MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 extends ::ARunnable {
+    static jclassname = "MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1";
+    static jpackage = "org.allbinary.game.layer";
+    static jinterfaces = " ";
+
+    function initFields_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1() {
+    }
+        
+
+        function jinit_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1_0() {
+            base.jinit_ARunnable_0();
+            this.initFields_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1();
+            return this;
+        }
+        
+
+        function run_0() {
+            throw ::RuntimeException().jinit_RuntimeException_0();
         }
 }
 

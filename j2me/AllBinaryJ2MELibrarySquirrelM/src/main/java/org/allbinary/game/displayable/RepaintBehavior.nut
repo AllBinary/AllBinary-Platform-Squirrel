@@ -19,6 +19,7 @@ class RepaintBehavior extends ::JObject {
     static jclassname = "RepaintBehavior";
     static jpackage = "org.allbinary.game.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RepaintBehavior"];
     logUtil = null;
     NAME = null;
 
@@ -28,21 +29,30 @@ class RepaintBehavior extends ::JObject {
     }
 
     function jinit_RepaintBehavior_0() {
+        if (::RepaintBehavior.jclinitstate[0] != 3) jclinit(::RepaintBehavior);
         base.jinit_JObject_0();
         this.initFields_RepaintBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("RepaintBehavior.instance" in ::jstatic)) {
-            ::jstatic["RepaintBehavior.instance"] <- null;
-            ::jstatic["RepaintBehavior.instance"] <- ::RepaintBehavior().jinit_RepaintBehavior_0();
+        if (::RepaintBehavior.jclinitstate[0] != 3) {
+            jclinit(::RepaintBehavior);
+            if (!("RepaintBehavior.instance" in ::jstatic)) {
+                ::jstatic["RepaintBehavior.instance"] <- null;
+                ::jstatic["RepaintBehavior.instance"] <- ::RepaintBehavior().jinit_RepaintBehavior_0();
+            }
         }
         return ::jstatic["RepaintBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::RepaintBehavior.jclinitstate[0] != 3) jclinit(::RepaintBehavior);
         ::jstatic["RepaintBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RepaintBehavior, ["instance"]);
+    }
     
 
     function getInstance_0() {

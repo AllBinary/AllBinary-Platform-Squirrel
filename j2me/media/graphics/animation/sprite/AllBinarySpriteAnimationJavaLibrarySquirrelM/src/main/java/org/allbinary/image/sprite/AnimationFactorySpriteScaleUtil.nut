@@ -19,6 +19,7 @@ class AnimationFactorySpriteScaleUtil extends ::JObject {
     static jclassname = "AnimationFactorySpriteScaleUtil";
     static jpackage = "org.allbinary.image.sprite";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnimationFactorySpriteScaleUtil"];
     imageCache = null;
     imageScaleUtil = null;
     openGLUtil = null;
@@ -34,21 +35,30 @@ class AnimationFactorySpriteScaleUtil extends ::JObject {
     }
 
     function jinit_AnimationFactorySpriteScaleUtil_0() {
+        if (::AnimationFactorySpriteScaleUtil.jclinitstate[0] != 3) jclinit(::AnimationFactorySpriteScaleUtil);
         base.jinit_JObject_0();
         this.initFields_AnimationFactorySpriteScaleUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AnimationFactorySpriteScaleUtil.instance" in ::jstatic)) {
-            ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- null;
-            ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- ::AnimationFactorySpriteScaleUtil().jinit_AnimationFactorySpriteScaleUtil_0();
+        if (::AnimationFactorySpriteScaleUtil.jclinitstate[0] != 3) {
+            jclinit(::AnimationFactorySpriteScaleUtil);
+            if (!("AnimationFactorySpriteScaleUtil.instance" in ::jstatic)) {
+                ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- null;
+                ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- ::AnimationFactorySpriteScaleUtil().jinit_AnimationFactorySpriteScaleUtil_0();
+            }
         }
         return ::jstatic["AnimationFactorySpriteScaleUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnimationFactorySpriteScaleUtil.jclinitstate[0] != 3) jclinit(::AnimationFactorySpriteScaleUtil);
         ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AnimationFactorySpriteScaleUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -70,10 +80,10 @@ class AnimationFactorySpriteScaleUtil extends ::JObject {
                 if (this.openGLESImageExclusionUtil.isCustomScaling_1(image)) {
                     local width2 = this.j2seMath.round_1(jtofloat(jtofloat((scaleWidth)) - jtofloat(0.5)));
                     local height2 = this.j2seMath.round_1(jtofloat(jtofloat((scaleHeight)) - jtofloat(0.5)));
-                    local multiplesOf16Width = jint(width2 / 16);
+                    local multiplesOf16Width = (width2 / 16);
                     local by16Width = jint(multiplesOf16Width * 16);
                     scaleX = jtofloat((jtofloat(by16Width)) / jtofloat(width));
-                    local multiplesOf16Height = jint(height2 / 16);
+                    local multiplesOf16Height = (height2 / 16);
                     local by16Height = jint(multiplesOf16Height * 16);
                     scaleY = jtofloat((jtofloat(by16Height)) / jtofloat(height));
                     if ((scaleWidth < width)) {

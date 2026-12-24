@@ -86,7 +86,7 @@ class DemoCanvas extends ::RunnableCanvas {
         this.menuInputProcessor = ::NoMenuInputProcessor.getInstance_0();
         this.menuForm = ::ScrollSelectionForm.getNullScrollSelectionForm_0();
         ;
-        this.initialized = false;
+        ;
         ;
         this.defaultPaintableInterface = ::NullPaintable.getInstance_0();
         this.paintableInterface = ::NullPaintable.getInstance_0();
@@ -647,10 +647,7 @@ class DemoCanvas extends ::RunnableCanvas {
                 currentDisplayableFactory.setRunnable_1(demoGameRunnable);
                 currentDisplayableFactory.setMyCanvas_1(this);
             } else {
-                while (this.isRunning_0()) {
-                    this.run3_0();
-                }
-                this.end_0();
+                this.runCanvasLoop_0();
             }
         } catch (jcaught4) {
             jcaught4 = jcatch(jcaught4);
@@ -662,6 +659,14 @@ class DemoCanvas extends ::RunnableCanvas {
             }
         }
         this.logUtil.putF_3(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
+    }
+    
+
+    function runCanvasLoop_0() {
+        while (this.isRunning_0()) {
+            this.run3_0();
+        }
+        this.end_0();
     }
     
 

@@ -20,20 +20,29 @@ class TimeStampUtil extends ::JObject {
     static jclassname = "TimeStampUtil";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TimeStampUtil"];
 
     function initFields_TimeStampUtil() {
     }
     function staticGet_instance() {
-        if (!("TimeStampUtil.instance" in ::jstatic)) {
-            ::jstatic["TimeStampUtil.instance"] <- null;
-            ::jstatic["TimeStampUtil.instance"] <- ::TimeStampUtil().jinit_TimeStampUtil_0();
+        if (::TimeStampUtil.jclinitstate[0] != 3) {
+            jclinit(::TimeStampUtil);
+            if (!("TimeStampUtil.instance" in ::jstatic)) {
+                ::jstatic["TimeStampUtil.instance"] <- null;
+                ::jstatic["TimeStampUtil.instance"] <- ::TimeStampUtil().jinit_TimeStampUtil_0();
+            }
         }
         return ::jstatic["TimeStampUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TimeStampUtil.jclinitstate[0] != 3) jclinit(::TimeStampUtil);
         ::jstatic["TimeStampUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TimeStampUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -42,6 +51,7 @@ class TimeStampUtil extends ::JObject {
     
 
     function jinit_TimeStampUtil_0() {
+        if (::TimeStampUtil.jclinitstate[0] != 3) jclinit(::TimeStampUtil);
         base.jinit_JObject_0();
         this.initFields_TimeStampUtil();
         return this;

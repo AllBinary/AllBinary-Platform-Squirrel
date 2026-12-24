@@ -19,6 +19,7 @@ class AllBinaryMidlet extends ::MIDlet {
     static jclassname = "AllBinaryMidlet";
     static jpackage = "org.allbinary.midlet";
     static jinterfaces = " CommandListener ";
+    static jclinitstate = [0, "AllBinaryMidlet"];
     logUtil = null;
     commonStrings = null;
     SET_DISPLAY = null;
@@ -36,22 +37,31 @@ class AllBinaryMidlet extends ::MIDlet {
         this._DISPLAY_ = " Display: ";
         this.SETTING_NO_TITLE = "Setting: No Title, Display: ";
         this.hashtable = ::StdUtil.getInstance_0().createHashtable_0();
-        this.midletDestroyed = false;
+        ;
     }
     function staticGet_NULL_ALLBINARY_MIDLET() {
-        if (!("AllBinaryMidlet.NULL_ALLBINARY_MIDLET" in ::jstatic)) {
-            ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- null;
-            ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) {
+            jclinit(::AllBinaryMidlet);
+            if (!("AllBinaryMidlet.NULL_ALLBINARY_MIDLET" in ::jstatic)) {
+                ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- null;
+                ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"];
     }
     function staticSet_NULL_ALLBINARY_MIDLET(value) {
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) jclinit(::AllBinaryMidlet);
         ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AllBinaryMidlet, ["NULL_ALLBINARY_MIDLET"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) jclinit(::AllBinaryMidlet);
         if ((::AllBinaryMidlet.staticGet_NULL_ALLBINARY_MIDLET() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::AllBinaryMidlet.staticSet_NULL_ALLBINARY_MIDLET(::AllBinaryMidlet().jinit_AllBinaryMidlet_0());
         }
@@ -60,6 +70,7 @@ class AllBinaryMidlet extends ::MIDlet {
     
 
     function jinit_AllBinaryMidlet_0() {
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) jclinit(::AllBinaryMidlet);
         base.jinit_MIDlet_0();
         this.initFields_AllBinaryMidlet();
         this.logUtil.putF_3(this.commonStrings.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet");
@@ -71,6 +82,9 @@ class AllBinaryMidlet extends ::MIDlet {
         local title = ::StringUtil.getInstance_0().EMPTY_STRING;
         if ((newDisplay != ::NullCanvas.staticGet_NULL_CANVAS())) {
             title = newDisplay.getTitle_0();
+            if ((title == null)) {
+                title = ::StringUtil.getInstance_0().EMPTY_STRING;
+            }
             this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1(this.SETTING_).append_1(title).append_1(this._DISPLAY_).append_1(::StringUtil.getInstance_0().toString_1(newDisplay)).toString_0(), this, this.SET_DISPLAY);
         }
         local display = this.getDisplay_0();

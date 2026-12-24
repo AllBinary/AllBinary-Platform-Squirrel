@@ -42,7 +42,7 @@ class ProgressCanvas extends ::RunnableCanvas {
     ADD_EARLY_PORTION = null;
 
     function initFields_ProgressCanvas() {
-        this.hasPainted = false;
+        ;
         ;
         this.GAUGE_PAINTABLE = ::ProgressPaintable().jinit_ProgressPaintable_1(this);
         this.maxValue = jtofloat(100.0);
@@ -51,23 +51,12 @@ class ProgressCanvas extends ::RunnableCanvas {
         this.updateMyFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.myFontProcessor = this.updateMyFontProcessor;
         this.allbinaryMidlet = ::AllBinaryMidlet.getNullInstance_0();
-        this.value = 0.0;
+        ;
         this.text = this.TEXT;
         this.background = true;
         this.paintable = this.GAUGE_PAINTABLE;
         this.inProgress = false;
-        this.IN_GAME_PROCESSOR = (class extends ::Processor {
-        pathFindingThreadPool = null;
-        
-
-        function process_0() {
-            this.pathFindingThreadPool.runAPriorityTask_0();
-        }
-    function janoninit() {
-            this.pathFindingThreadPool = ::PathFindingThreadPool.getInstance_0();
-        return this;
-    }
-    })().jinit_Processor_0().janoninit();
+        this.IN_GAME_PROCESSOR = ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1().jinit_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1_0();
         this.inGameProcessor = ::Processor.getInstance_0();
         this.progressEndListener = ::ProgressEndListener.staticGet_instance();
         this.backgroundLabel = "Background AI Game Loading...";
@@ -245,6 +234,30 @@ class ProgressCanvas extends ::RunnableCanvas {
     function isBackground_0() {
         return this.background;
     }
+}
+
+class ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 extends ::Processor {
+    static jclassname = "ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1";
+    static jpackage = "org.allbinary.graphics.canvas.transition.progress";
+    static jinterfaces = " ";
+    pathFindingThreadPool = null;
+
+    function initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1() {
+            ;
+    }
+        
+
+        function jinit_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1_0() {
+            base.jinit_Processor_0();
+            this.initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1();
+            this.pathFindingThreadPool = ::PathFindingThreadPool.getInstance_0();
+            return this;
+        }
+        
+
+        function process_0() {
+            this.pathFindingThreadPool.runAPriorityTask_0();
+        }
 }
 
 

@@ -19,6 +19,7 @@ class LayerCoveringCellPositionsUtil extends ::JObject {
     static jclassname = "LayerCoveringCellPositionsUtil";
     static jpackage = "org.allbinary.game.layer.geographic.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerCoveringCellPositionsUtil"];
     cellPositionsUtil = null;
 
     function initFields_LayerCoveringCellPositionsUtil() {
@@ -26,21 +27,30 @@ class LayerCoveringCellPositionsUtil extends ::JObject {
     }
 
     function jinit_LayerCoveringCellPositionsUtil_0() {
+        if (::LayerCoveringCellPositionsUtil.jclinitstate[0] != 3) jclinit(::LayerCoveringCellPositionsUtil);
         base.jinit_JObject_0();
         this.initFields_LayerCoveringCellPositionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerCoveringCellPositionsUtil.instance" in ::jstatic)) {
-            ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- null;
-            ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- ::LayerCoveringCellPositionsUtil().jinit_LayerCoveringCellPositionsUtil_0();
+        if (::LayerCoveringCellPositionsUtil.jclinitstate[0] != 3) {
+            jclinit(::LayerCoveringCellPositionsUtil);
+            if (!("LayerCoveringCellPositionsUtil.instance" in ::jstatic)) {
+                ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- null;
+                ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- ::LayerCoveringCellPositionsUtil().jinit_LayerCoveringCellPositionsUtil_0();
+            }
         }
         return ::jstatic["LayerCoveringCellPositionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerCoveringCellPositionsUtil.jclinitstate[0] != 3) jclinit(::LayerCoveringCellPositionsUtil);
         ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LayerCoveringCellPositionsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -56,8 +66,8 @@ class LayerCoveringCellPositionsUtil extends ::JObject {
 
     function getAll_4(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList) {
         reusableList.clear_0();
-        local columns = (layerInterface.getWidth_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0());
-        local rows = (layerInterface.getHeight_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0());
+        local columns = jint(layerInterface.getWidth_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0());
+        local rows = jint(layerInterface.getHeight_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0());
         if ((columns == 0)) {
             columns = 1;
         }

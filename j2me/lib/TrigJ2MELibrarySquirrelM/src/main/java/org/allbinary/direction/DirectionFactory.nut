@@ -19,6 +19,7 @@ class DirectionFactory extends ::JObject {
     static jclassname = "DirectionFactory";
     static jpackage = "org.allbinary.direction";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DirectionFactory"];
     NAME = null;
     LEFT = null;
     RIGHT = null;
@@ -51,16 +52,24 @@ class DirectionFactory extends ::JObject {
         this.ALL_DIRECTION = ::Direction().jinit_Direction_4("ALL_DIRECTION", "ALL_DIRECTION", 12, 0);
     }
     function staticGet_instance() {
-        if (!("DirectionFactory.instance" in ::jstatic)) {
-            ::jstatic["DirectionFactory.instance"] <- null;
-            ::jstatic["DirectionFactory.instance"] <- ::DirectionFactory().jinit_DirectionFactory_0();
+        if (::DirectionFactory.jclinitstate[0] != 3) {
+            jclinit(::DirectionFactory);
+            if (!("DirectionFactory.instance" in ::jstatic)) {
+                ::jstatic["DirectionFactory.instance"] <- null;
+                ::jstatic["DirectionFactory.instance"] <- ::DirectionFactory().jinit_DirectionFactory_0();
+            }
         }
         return ::jstatic["DirectionFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::DirectionFactory.jclinitstate[0] != 3) jclinit(::DirectionFactory);
         ::jstatic["DirectionFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DirectionFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -69,6 +78,7 @@ class DirectionFactory extends ::JObject {
     
 
     function jinit_DirectionFactory_0() {
+        if (::DirectionFactory.jclinitstate[0] != 3) jclinit(::DirectionFactory);
         base.jinit_JObject_0();
         this.initFields_DirectionFactory();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();

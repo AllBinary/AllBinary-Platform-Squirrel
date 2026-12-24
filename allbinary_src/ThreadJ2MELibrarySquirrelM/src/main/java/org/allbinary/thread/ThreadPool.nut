@@ -19,6 +19,7 @@ class ThreadPool extends ::JObject {
     static jclassname = "ThreadPool";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThreadPool"];
     logUtil = null;
     commonStrings = null;
     NULL_RUNNABLE = null;
@@ -42,35 +43,42 @@ class ThreadPool extends ::JObject {
         ;
         this.isAlive = false;
         this.taskQueue = ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0();
-        this.threadID = 0;
         ;
-        this.runningTask = false;
+        ;
+        ;
     }
     function staticGet_ROOT_NAME() {
-        if (!("ThreadPool.ROOT_NAME" in ::jstatic)) {
-            ::jstatic["ThreadPool.ROOT_NAME"] <- null;
-            ::jstatic["ThreadPool.ROOT_NAME"] <- "-PooledThread-";
-        }
+        if (!("ThreadPool.ROOT_NAME" in ::jstatic)) ::jstatic["ThreadPool.ROOT_NAME"] <- "-PooledThread-";
         return ::jstatic["ThreadPool.ROOT_NAME"];
     }
     function staticSet_ROOT_NAME(value) {
+        if (::ThreadPool.jclinitstate[0] != 3) jclinit(::ThreadPool);
         ::jstatic["ThreadPool.ROOT_NAME"] <- value;
         return value;
     };
     function staticGet_NORMAL_PRIORITY() {
-        if (!("ThreadPool.NORMAL_PRIORITY" in ::jstatic)) {
-            ::jstatic["ThreadPool.NORMAL_PRIORITY"] <- 0;
-            ::jstatic["ThreadPool.NORMAL_PRIORITY"] <- ::Thread.staticGet_NORM_PRIORITY();
+        if (::ThreadPool.jclinitstate[0] != 3) {
+            jclinit(::ThreadPool);
+            if (!("ThreadPool.NORMAL_PRIORITY" in ::jstatic)) {
+                ::jstatic["ThreadPool.NORMAL_PRIORITY"] <- 0;
+                ::jstatic["ThreadPool.NORMAL_PRIORITY"] <- ::Thread.staticGet_NORM_PRIORITY();
+            }
         }
         return ::jstatic["ThreadPool.NORMAL_PRIORITY"];
     }
     function staticSet_NORMAL_PRIORITY(value) {
+        if (::ThreadPool.jclinitstate[0] != 3) jclinit(::ThreadPool);
         ::jstatic["ThreadPool.NORMAL_PRIORITY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ThreadPool, ["ROOT_NAME", "NORMAL_PRIORITY"]);
+    }
     
 
     function jinit_ThreadPool_3(poolName, numThreads, priority) {
+        if (::ThreadPool.jclinitstate[0] != 3) jclinit(::ThreadPool);
         base.jinit_JObject_0();
         this.initFields_ThreadPool();
         this.poolName = poolName;
@@ -217,7 +225,7 @@ class ThreadPool extends ::JObject {
     
 
     function createName_0() {
-        return ::StringMaker().jinit_StringMaker_0().append_1(this.poolName).append_1(::ThreadPool.staticGet_ROOT_NAME()).appendint_1(this.threadID++).toString_0();
+        return ::StringMaker().jinit_StringMaker_0().append_1(this.poolName).append_1(::ThreadPool.staticGet_ROOT_NAME()).appendint_1((this.threadID++ == 2147483647 ? (this.threadID -= 4294967296) + 4294967295 : this.threadID - 1)).toString_0();
     }
 }
 

@@ -19,23 +19,33 @@ class UpTrackballInputToGameKeyEventAction extends ::GameKeyCompleteMotionGestur
     static jclassname = "UpTrackballInputToGameKeyEventAction";
     static jpackage = "org.allbinary.input.motion.trackball.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UpTrackballInputToGameKeyEventAction"];
 
     function initFields_UpTrackballInputToGameKeyEventAction() {
     }
     function staticGet_instance() {
-        if (!("UpTrackballInputToGameKeyEventAction.instance" in ::jstatic)) {
-            ::jstatic["UpTrackballInputToGameKeyEventAction.instance"] <- null;
-            ::jstatic["UpTrackballInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::UpTrackballInputToGameKeyEventAction.jclinitstate[0] != 3) {
+            jclinit(::UpTrackballInputToGameKeyEventAction);
+            if (!("UpTrackballInputToGameKeyEventAction.instance" in ::jstatic)) {
+                ::jstatic["UpTrackballInputToGameKeyEventAction.instance"] <- null;
+                ::jstatic["UpTrackballInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["UpTrackballInputToGameKeyEventAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::UpTrackballInputToGameKeyEventAction.jclinitstate[0] != 3) jclinit(::UpTrackballInputToGameKeyEventAction);
         ::jstatic["UpTrackballInputToGameKeyEventAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UpTrackballInputToGameKeyEventAction, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::UpTrackballInputToGameKeyEventAction.jclinitstate[0] != 3) jclinit(::UpTrackballInputToGameKeyEventAction);
         if ((::UpTrackballInputToGameKeyEventAction.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::UpTrackballInputToGameKeyEventAction.staticSet_instance(::UpTrackballInputToGameKeyEventAction().jinit_UpTrackballInputToGameKeyEventAction_0());
         }
@@ -44,6 +54,7 @@ class UpTrackballInputToGameKeyEventAction extends ::GameKeyCompleteMotionGestur
     
 
     function jinit_UpTrackballInputToGameKeyEventAction_0() {
+        if (::UpTrackballInputToGameKeyEventAction.jclinitstate[0] != 3) jclinit(::UpTrackballInputToGameKeyEventAction);
         base.jinit_GameKeyCompleteMotionGestureInputEvent_3("Up Action", ::TrackballMotionGestureFactory.getInstance_0().UP, ::PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0());
         this.initFields_UpTrackballInputToGameKeyEventAction();
         return this;

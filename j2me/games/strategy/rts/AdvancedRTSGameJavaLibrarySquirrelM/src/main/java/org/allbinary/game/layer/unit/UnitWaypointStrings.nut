@@ -19,6 +19,7 @@ class UnitWaypointStrings extends ::JObject {
     static jclassname = "UnitWaypointStrings";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitWaypointStrings"];
     PATHING = null;
     WANDERING = null;
     THINKING = null;
@@ -52,7 +53,7 @@ class UnitWaypointStrings extends ::JObject {
         this.ALL_VISITED = "All Visited";
         this.ALREADY_THERE_SHORT = "Again?";
         this.ALREADY_THERE = "Already There";
-        this.NEXT_PATH_NODE = (jstr(::CommonLabels.getInstance_0().NEXT) + " Path Node");
+        this.NEXT_PATH_NODE = (::CommonLabels.getInstance_0().NEXT + " Path Node");
         this._ALL_VISITED_SHORT = " Arrived";
         this._ALREADY_THERE_SHORT = " Again?";
         this.VISITED_MOST_OF_THE_PATH = " visited most of the path";
@@ -60,21 +61,30 @@ class UnitWaypointStrings extends ::JObject {
     }
 
     function jinit_UnitWaypointStrings_0() {
+        if (::UnitWaypointStrings.jclinitstate[0] != 3) jclinit(::UnitWaypointStrings);
         base.jinit_JObject_0();
         this.initFields_UnitWaypointStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("UnitWaypointStrings.instance" in ::jstatic)) {
-            ::jstatic["UnitWaypointStrings.instance"] <- null;
-            ::jstatic["UnitWaypointStrings.instance"] <- ::UnitWaypointStrings().jinit_UnitWaypointStrings_0();
+        if (::UnitWaypointStrings.jclinitstate[0] != 3) {
+            jclinit(::UnitWaypointStrings);
+            if (!("UnitWaypointStrings.instance" in ::jstatic)) {
+                ::jstatic["UnitWaypointStrings.instance"] <- null;
+                ::jstatic["UnitWaypointStrings.instance"] <- ::UnitWaypointStrings().jinit_UnitWaypointStrings_0();
+            }
         }
         return ::jstatic["UnitWaypointStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::UnitWaypointStrings.jclinitstate[0] != 3) jclinit(::UnitWaypointStrings);
         ::jstatic["UnitWaypointStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UnitWaypointStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

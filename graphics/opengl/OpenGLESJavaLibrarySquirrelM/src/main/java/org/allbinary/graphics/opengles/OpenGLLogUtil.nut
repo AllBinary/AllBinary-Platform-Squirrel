@@ -5,6 +5,7 @@ class OpenGLLogUtil extends ::JObject {
     static jclassname = "OpenGLLogUtil";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLLogUtil"];
     MAX_TEXTURE = null;
     LOG_ERROR = null;
     IMAGE = null;
@@ -16,21 +17,30 @@ class OpenGLLogUtil extends ::JObject {
     }
 
     function jinit_OpenGLLogUtil_0() {
+        if (::OpenGLLogUtil.jclinitstate[0] != 3) jclinit(::OpenGLLogUtil);
         base.jinit_JObject_0();
         this.initFields_OpenGLLogUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLLogUtil.instance" in ::jstatic)) {
-            ::jstatic["OpenGLLogUtil.instance"] <- null;
-            ::jstatic["OpenGLLogUtil.instance"] <- ::OpenGLLogUtil().jinit_OpenGLLogUtil_0();
+        if (::OpenGLLogUtil.jclinitstate[0] != 3) {
+            jclinit(::OpenGLLogUtil);
+            if (!("OpenGLLogUtil.instance" in ::jstatic)) {
+                ::jstatic["OpenGLLogUtil.instance"] <- null;
+                ::jstatic["OpenGLLogUtil.instance"] <- ::OpenGLLogUtil().jinit_OpenGLLogUtil_0();
+            }
         }
         return ::jstatic["OpenGLLogUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLLogUtil.jclinitstate[0] != 3) jclinit(::OpenGLLogUtil);
         ::jstatic["OpenGLLogUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLLogUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

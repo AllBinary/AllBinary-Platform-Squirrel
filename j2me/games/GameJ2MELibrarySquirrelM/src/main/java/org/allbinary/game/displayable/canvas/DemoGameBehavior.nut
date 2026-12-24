@@ -19,6 +19,7 @@ class DemoGameBehavior extends ::JObject {
     static jclassname = "DemoGameBehavior";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DemoGameBehavior"];
     logUtil = null;
 
     function initFields_DemoGameBehavior() {
@@ -26,21 +27,30 @@ class DemoGameBehavior extends ::JObject {
     }
 
     function jinit_DemoGameBehavior_0() {
+        if (::DemoGameBehavior.jclinitstate[0] != 3) jclinit(::DemoGameBehavior);
         base.jinit_JObject_0();
         this.initFields_DemoGameBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("DemoGameBehavior.instance" in ::jstatic)) {
-            ::jstatic["DemoGameBehavior.instance"] <- null;
-            ::jstatic["DemoGameBehavior.instance"] <- ::DemoGameBehavior().jinit_DemoGameBehavior_0();
+        if (::DemoGameBehavior.jclinitstate[0] != 3) {
+            jclinit(::DemoGameBehavior);
+            if (!("DemoGameBehavior.instance" in ::jstatic)) {
+                ::jstatic["DemoGameBehavior.instance"] <- null;
+                ::jstatic["DemoGameBehavior.instance"] <- ::DemoGameBehavior().jinit_DemoGameBehavior_0();
+            }
         }
         return ::jstatic["DemoGameBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::DemoGameBehavior.jclinitstate[0] != 3) jclinit(::DemoGameBehavior);
         ::jstatic["DemoGameBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DemoGameBehavior, ["instance"]);
+    }
     
 
     function getInstance_0() {

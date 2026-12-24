@@ -5,6 +5,7 @@ class ScreenInfo extends ::JObject {
     static jclassname = "ScreenInfo";
     static jpackage = "org.allbinary.graphics.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScreenInfo"];
     SMALL_WIDTH = 0;
     SMALL_HEIGHT = 0;
     MEDIUM_WIDTH = 0;
@@ -18,21 +19,30 @@ class ScreenInfo extends ::JObject {
     }
 
     function jinit_ScreenInfo_0() {
+        if (::ScreenInfo.jclinitstate[0] != 3) jclinit(::ScreenInfo);
         base.jinit_JObject_0();
         this.initFields_ScreenInfo();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScreenInfo.instance" in ::jstatic)) {
-            ::jstatic["ScreenInfo.instance"] <- null;
-            ::jstatic["ScreenInfo.instance"] <- ::ScreenInfo().jinit_ScreenInfo_0();
+        if (::ScreenInfo.jclinitstate[0] != 3) {
+            jclinit(::ScreenInfo);
+            if (!("ScreenInfo.instance" in ::jstatic)) {
+                ::jstatic["ScreenInfo.instance"] <- null;
+                ::jstatic["ScreenInfo.instance"] <- ::ScreenInfo().jinit_ScreenInfo_0();
+            }
         }
         return ::jstatic["ScreenInfo.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScreenInfo.jclinitstate[0] != 3) jclinit(::ScreenInfo);
         ::jstatic["ScreenInfo.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ScreenInfo, ["instance"]);
+    }
     
 
     function getInstance_0() {

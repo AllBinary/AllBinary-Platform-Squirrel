@@ -19,6 +19,7 @@ class OpenGLImageSpecificFactory extends ::JObject {
     static jclassname = "OpenGLImageSpecificFactory";
     static jpackage = "org.allbinary.image.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLImageSpecificFactory"];
     imageFactory = null;
     updating = false;
 
@@ -28,21 +29,30 @@ class OpenGLImageSpecificFactory extends ::JObject {
     }
 
     function jinit_OpenGLImageSpecificFactory_0() {
+        if (::OpenGLImageSpecificFactory.jclinitstate[0] != 3) jclinit(::OpenGLImageSpecificFactory);
         base.jinit_JObject_0();
         this.initFields_OpenGLImageSpecificFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLImageSpecificFactory.instance" in ::jstatic)) {
-            ::jstatic["OpenGLImageSpecificFactory.instance"] <- null;
-            ::jstatic["OpenGLImageSpecificFactory.instance"] <- ::OpenGLImageSpecificFactory().jinit_OpenGLImageSpecificFactory_0();
+        if (::OpenGLImageSpecificFactory.jclinitstate[0] != 3) {
+            jclinit(::OpenGLImageSpecificFactory);
+            if (!("OpenGLImageSpecificFactory.instance" in ::jstatic)) {
+                ::jstatic["OpenGLImageSpecificFactory.instance"] <- null;
+                ::jstatic["OpenGLImageSpecificFactory.instance"] <- ::OpenGLImageSpecificFactory().jinit_OpenGLImageSpecificFactory_0();
+            }
         }
         return ::jstatic["OpenGLImageSpecificFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLImageSpecificFactory.jclinitstate[0] != 3) jclinit(::OpenGLImageSpecificFactory);
         ::jstatic["OpenGLImageSpecificFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLImageSpecificFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

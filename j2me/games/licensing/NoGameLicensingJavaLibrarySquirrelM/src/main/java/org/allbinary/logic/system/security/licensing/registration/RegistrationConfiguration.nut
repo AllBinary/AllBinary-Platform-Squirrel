@@ -19,6 +19,7 @@ class RegistrationConfiguration extends ::JObject {
     static jclassname = "RegistrationConfiguration";
     static jpackage = "org.allbinary.logic.system.security.licensing.registration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RegistrationConfiguration"];
     registrationCode = null;
     NAME = null;
 
@@ -27,19 +28,28 @@ class RegistrationConfiguration extends ::JObject {
         this.NAME = "registrationid";
     }
     function staticGet_SINGLETON() {
-        if (!("RegistrationConfiguration.SINGLETON" in ::jstatic)) {
-            ::jstatic["RegistrationConfiguration.SINGLETON"] <- null;
-            ::jstatic["RegistrationConfiguration.SINGLETON"] <- ::RegistrationConfiguration().jinit_RegistrationConfiguration_0();
+        if (::RegistrationConfiguration.jclinitstate[0] != 3) {
+            jclinit(::RegistrationConfiguration);
+            if (!("RegistrationConfiguration.SINGLETON" in ::jstatic)) {
+                ::jstatic["RegistrationConfiguration.SINGLETON"] <- null;
+                ::jstatic["RegistrationConfiguration.SINGLETON"] <- ::RegistrationConfiguration().jinit_RegistrationConfiguration_0();
+            }
         }
         return ::jstatic["RegistrationConfiguration.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RegistrationConfiguration.jclinitstate[0] != 3) jclinit(::RegistrationConfiguration);
         ::jstatic["RegistrationConfiguration.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RegistrationConfiguration, ["SINGLETON"]);
+    }
     
 
     function jinit_RegistrationConfiguration_0() {
+        if (::RegistrationConfiguration.jclinitstate[0] != 3) jclinit(::RegistrationConfiguration);
         base.jinit_JObject_0();
         this.initFields_RegistrationConfiguration();
         return this;

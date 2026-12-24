@@ -19,6 +19,7 @@ class OpenGLFeatureFactory extends ::JObject {
     static jclassname = "OpenGLFeatureFactory";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLFeatureFactory"];
     OPENGL_OPTIONS = null;
     OPENGL = null;
     OPENGL_SURFACE_VIEW = null;
@@ -67,16 +68,24 @@ class OpenGLFeatureFactory extends ::JObject {
         this.OPENGL_COMPLEX_TEXTURE_PROCESSOR = ::OpenGLFeature().jinit_OpenGLFeature_1("Complex Texture Processor");
     }
     function staticGet_instance() {
-        if (!("OpenGLFeatureFactory.instance" in ::jstatic)) {
-            ::jstatic["OpenGLFeatureFactory.instance"] <- null;
-            ::jstatic["OpenGLFeatureFactory.instance"] <- ::OpenGLFeatureFactory().jinit_OpenGLFeatureFactory_0();
+        if (::OpenGLFeatureFactory.jclinitstate[0] != 3) {
+            jclinit(::OpenGLFeatureFactory);
+            if (!("OpenGLFeatureFactory.instance" in ::jstatic)) {
+                ::jstatic["OpenGLFeatureFactory.instance"] <- null;
+                ::jstatic["OpenGLFeatureFactory.instance"] <- ::OpenGLFeatureFactory().jinit_OpenGLFeatureFactory_0();
+            }
         }
         return ::jstatic["OpenGLFeatureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLFeatureFactory.jclinitstate[0] != 3) jclinit(::OpenGLFeatureFactory);
         ::jstatic["OpenGLFeatureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLFeatureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -85,6 +94,7 @@ class OpenGLFeatureFactory extends ::JObject {
     
 
     function jinit_OpenGLFeatureFactory_0() {
+        if (::OpenGLFeatureFactory.jclinitstate[0] != 3) jclinit(::OpenGLFeatureFactory);
         base.jinit_JObject_0();
         this.initFields_OpenGLFeatureFactory();
         return this;

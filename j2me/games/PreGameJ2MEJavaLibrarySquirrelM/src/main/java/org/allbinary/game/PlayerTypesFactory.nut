@@ -19,6 +19,7 @@ class PlayerTypesFactory extends ::JObject {
     static jclassname = "PlayerTypesFactory";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlayerTypesFactory"];
     PLAYER_TYPE_ONE = null;
     PLAYER_TYPE_TWO = null;
     PLAYER_TYPE_THREE = null;
@@ -30,21 +31,30 @@ class PlayerTypesFactory extends ::JObject {
     }
 
     function jinit_PlayerTypesFactory_0() {
+        if (::PlayerTypesFactory.jclinitstate[0] != 3) jclinit(::PlayerTypesFactory);
         base.jinit_JObject_0();
         this.initFields_PlayerTypesFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("PlayerTypesFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["PlayerTypesFactory.SINGLETON"] <- null;
-            ::jstatic["PlayerTypesFactory.SINGLETON"] <- ::PlayerTypesFactory().jinit_PlayerTypesFactory_0();
+        if (::PlayerTypesFactory.jclinitstate[0] != 3) {
+            jclinit(::PlayerTypesFactory);
+            if (!("PlayerTypesFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["PlayerTypesFactory.SINGLETON"] <- null;
+                ::jstatic["PlayerTypesFactory.SINGLETON"] <- ::PlayerTypesFactory().jinit_PlayerTypesFactory_0();
+            }
         }
         return ::jstatic["PlayerTypesFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::PlayerTypesFactory.jclinitstate[0] != 3) jclinit(::PlayerTypesFactory);
         ::jstatic["PlayerTypesFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PlayerTypesFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

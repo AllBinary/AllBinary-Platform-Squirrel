@@ -19,23 +19,33 @@ class AllBinaryCollisionManager extends ::JObject {
     static jclassname = "AllBinaryCollisionManager";
     static jpackage = "org.allbinary.game.collision.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryCollisionManager"];
 
     function initFields_AllBinaryCollisionManager() {
     }
     function staticGet_allBinaryCollisionManager() {
-        if (!("AllBinaryCollisionManager.allBinaryCollisionManager" in ::jstatic)) {
-            ::jstatic["AllBinaryCollisionManager.allBinaryCollisionManager"] <- null;
-            ::jstatic["AllBinaryCollisionManager.allBinaryCollisionManager"] <- ::AllBinaryCollisionManager().jinit_AllBinaryCollisionManager_0();
+        if (::AllBinaryCollisionManager.jclinitstate[0] != 3) {
+            jclinit(::AllBinaryCollisionManager);
+            if (!("AllBinaryCollisionManager.allBinaryCollisionManager" in ::jstatic)) {
+                ::jstatic["AllBinaryCollisionManager.allBinaryCollisionManager"] <- null;
+                ::jstatic["AllBinaryCollisionManager.allBinaryCollisionManager"] <- ::AllBinaryCollisionManager().jinit_AllBinaryCollisionManager_0();
+            }
         }
         return ::jstatic["AllBinaryCollisionManager.allBinaryCollisionManager"];
     }
     function staticSet_allBinaryCollisionManager(value) {
+        if (::AllBinaryCollisionManager.jclinitstate[0] != 3) jclinit(::AllBinaryCollisionManager);
         ::jstatic["AllBinaryCollisionManager.allBinaryCollisionManager"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AllBinaryCollisionManager, ["allBinaryCollisionManager"]);
+    }
     
 
     function jinit_AllBinaryCollisionManager_0() {
+        if (::AllBinaryCollisionManager.jclinitstate[0] != 3) jclinit(::AllBinaryCollisionManager);
         base.jinit_JObject_0();
         this.initFields_AllBinaryCollisionManager();
         return this;

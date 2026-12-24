@@ -51,7 +51,7 @@ class RTSLayerTextAnimation extends ::Animation {
     function paintXY_3(graphics, x, y) {
         this.myFontProcessor.process_1(graphics);
         base.paintXY_3(graphics, x, y);
-        local adjustedCostY = (this.image.getHeight_0() - this.fontHeight);
+        local adjustedCostY = jint(this.image.getHeight_0() - this.fontHeight);
         graphics.drawString_4(this.text, x, jint(y + adjustedCostY), 0);
     }
 }

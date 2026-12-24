@@ -5,6 +5,7 @@ class MathUtil extends ::JObject {
     static jclassname = "MathUtil";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MathUtil"];
     ACCURACY = 0;
 
     function initFields_MathUtil() {
@@ -12,21 +13,30 @@ class MathUtil extends ::JObject {
     }
 
     function jinit_MathUtil_0() {
+        if (::MathUtil.jclinitstate[0] != 3) jclinit(::MathUtil);
         base.jinit_JObject_0();
         this.initFields_MathUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("MathUtil.instance" in ::jstatic)) {
-            ::jstatic["MathUtil.instance"] <- null;
-            ::jstatic["MathUtil.instance"] <- ::MathUtil().jinit_MathUtil_0();
+        if (::MathUtil.jclinitstate[0] != 3) {
+            jclinit(::MathUtil);
+            if (!("MathUtil.instance" in ::jstatic)) {
+                ::jstatic["MathUtil.instance"] <- null;
+                ::jstatic["MathUtil.instance"] <- ::MathUtil().jinit_MathUtil_0();
+            }
         }
         return ::jstatic["MathUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MathUtil.jclinitstate[0] != 3) jclinit(::MathUtil);
         ::jstatic["MathUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::MathUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -37,8 +47,8 @@ class MathUtil extends ::JObject {
     function getTotalDigits_1(digits) {
         local total = 0;
         while ((digits > 0)) {
-            digits = jint(digits / 10);
-            total++;
+            digits = (digits / 10);
+            total += (total != 2147483647 ? 1 : -4294967295);
         }
         return total;
     }

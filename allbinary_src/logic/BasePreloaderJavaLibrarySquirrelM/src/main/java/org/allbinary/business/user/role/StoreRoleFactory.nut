@@ -19,6 +19,7 @@ class StoreRoleFactory extends ::JObject {
     static jclassname = "StoreRoleFactory";
     static jpackage = "org.allbinary.business.user.role";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreRoleFactory"];
     roles = null;
     subscriberRoles = null;
     wholesaleRoles = null;
@@ -29,16 +30,24 @@ class StoreRoleFactory extends ::JObject {
         this.wholesaleRoles = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("StoreRoleFactory.instance" in ::jstatic)) {
-            ::jstatic["StoreRoleFactory.instance"] <- null;
-            ::jstatic["StoreRoleFactory.instance"] <- ::StoreRoleFactory().jinit_StoreRoleFactory_0();
+        if (::StoreRoleFactory.jclinitstate[0] != 3) {
+            jclinit(::StoreRoleFactory);
+            if (!("StoreRoleFactory.instance" in ::jstatic)) {
+                ::jstatic["StoreRoleFactory.instance"] <- null;
+                ::jstatic["StoreRoleFactory.instance"] <- ::StoreRoleFactory().jinit_StoreRoleFactory_0();
+            }
         }
         return ::jstatic["StoreRoleFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreRoleFactory.jclinitstate[0] != 3) jclinit(::StoreRoleFactory);
         ::jstatic["StoreRoleFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::StoreRoleFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@ class StoreRoleFactory extends ::JObject {
     
 
     function jinit_StoreRoleFactory_0() {
+        if (::StoreRoleFactory.jclinitstate[0] != 3) jclinit(::StoreRoleFactory);
         base.jinit_JObject_0();
         this.initFields_StoreRoleFactory();
         local basicUserRoleFactory = ::BasicUserRoleFactory.getInstance_0();

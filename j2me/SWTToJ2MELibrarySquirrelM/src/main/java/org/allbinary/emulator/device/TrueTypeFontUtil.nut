@@ -20,6 +20,7 @@ class TrueTypeFontUtil extends ::TrueTypeFontUtilBase {
     static jclassname = "TrueTypeFontUtil";
     static jpackage = "org.allbinary.emulator.device";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TrueTypeFontUtil"];
     preResourceImageUtil = null;
     widthFloatArray = null;
     fontImage = null;
@@ -27,21 +28,29 @@ class TrueTypeFontUtil extends ::TrueTypeFontUtilBase {
 
     function initFields_TrueTypeFontUtil() {
         this.preResourceImageUtil = ::PreResourceImageUtil.getInstance_0();
-        this.widthFloatArray = null;
+        ;
         this.fontImage = ::OpenGLESImage.staticGet_NULL_OPENGL_IMAGE();
         ;
     }
     function staticGet_instance() {
-        if (!("TrueTypeFontUtil.instance" in ::jstatic)) {
-            ::jstatic["TrueTypeFontUtil.instance"] <- null;
-            ::jstatic["TrueTypeFontUtil.instance"] <- ::TrueTypeFontUtil().jinit_TrueTypeFontUtil_0();
+        if (::TrueTypeFontUtil.jclinitstate[0] != 3) {
+            jclinit(::TrueTypeFontUtil);
+            if (!("TrueTypeFontUtil.instance" in ::jstatic)) {
+                ::jstatic["TrueTypeFontUtil.instance"] <- null;
+                ::jstatic["TrueTypeFontUtil.instance"] <- ::TrueTypeFontUtil().jinit_TrueTypeFontUtil_0();
+            }
         }
         return ::jstatic["TrueTypeFontUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TrueTypeFontUtil.jclinitstate[0] != 3) jclinit(::TrueTypeFontUtil);
         ::jstatic["TrueTypeFontUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TrueTypeFontUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -50,6 +59,7 @@ class TrueTypeFontUtil extends ::TrueTypeFontUtilBase {
     
 
     function jinit_TrueTypeFontUtil_0() {
+        if (::TrueTypeFontUtil.jclinitstate[0] != 3) jclinit(::TrueTypeFontUtil);
         base.jinit_TrueTypeFontUtilBase_1(2);
         this.initFields_TrueTypeFontUtil();
         if (::AvianUtil.isAvian_0()) {
@@ -138,10 +148,10 @@ class TrueTypeFontUtil extends ::TrueTypeFontUtilBase {
         for (local index = 0; (index < this.size); index++) {
             this.characterArray[0] = this.pattern.charAt_1(index);
             this._characterWidth[index] = bounds.getMaxX_0();
-            if (((bounds.getMaxY_0() - bounds.getPoint_0().getX_0()) > biggestHeight)) {
-                biggestHeight = (bounds.getMaxY_0() - bounds.getPoint_0().getX_0());
+            if ((jint(bounds.getMaxY_0() - bounds.getPoint_0().getX_0()) > biggestHeight)) {
+                biggestHeight = jint(bounds.getMaxY_0() - bounds.getPoint_0().getX_0());
             }
-            x = (((index % this.CELLS_PER_ROW)) * cellSize);
+            x = (((this.CELLS_PER_ROW != 0 ? index % this.CELLS_PER_ROW : ::jrem(index, this.CELLS_PER_ROW))) * cellSize);
             x = jint(x + ((cellSize >> (1 & 31))));
             x = jint(x - ((this._characterWidth[index] >> 1)));
             y = jint(-((cellSize >> (1 & 31))));
@@ -179,7 +189,7 @@ class TrueTypeFontUtil extends ::TrueTypeFontUtilBase {
         for (local index = 0; (index < this.size); index++) {
             this.characterArray[0] = this.pattern.charAt_1(index);
             if ((this.characterArray[0] == ' ')) {
-                this._characterWidth[index] = (jint(fontSize / 4));
+                this._characterWidth[index] = ((fontSize / 4));
             } else {
                 local shortPatternIndex = this.shortPattern.indexOf_1(this.characterArray[0]);
                 local w = jint(jd2i((jtofloat(this.widthFloatArray[shortPatternIndex] / 75.0))) + 19);

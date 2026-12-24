@@ -19,6 +19,7 @@ class AlwaysRepaintBehavior extends ::RepaintBehavior {
     static jclassname = "AlwaysRepaintBehavior";
     static jpackage = "org.allbinary.game.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AlwaysRepaintBehavior"];
     NAME = null;
 
     function initFields_AlwaysRepaintBehavior() {
@@ -26,21 +27,30 @@ class AlwaysRepaintBehavior extends ::RepaintBehavior {
     }
 
     function jinit_AlwaysRepaintBehavior_0() {
+        if (::AlwaysRepaintBehavior.jclinitstate[0] != 3) jclinit(::AlwaysRepaintBehavior);
         base.jinit_RepaintBehavior_0();
         this.initFields_AlwaysRepaintBehavior();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("AlwaysRepaintBehavior.instanceC" in ::jstatic)) {
-            ::jstatic["AlwaysRepaintBehavior.instanceC"] <- null;
-            ::jstatic["AlwaysRepaintBehavior.instanceC"] <- ::AlwaysRepaintBehavior().jinit_AlwaysRepaintBehavior_0();
+        if (::AlwaysRepaintBehavior.jclinitstate[0] != 3) {
+            jclinit(::AlwaysRepaintBehavior);
+            if (!("AlwaysRepaintBehavior.instanceC" in ::jstatic)) {
+                ::jstatic["AlwaysRepaintBehavior.instanceC"] <- null;
+                ::jstatic["AlwaysRepaintBehavior.instanceC"] <- ::AlwaysRepaintBehavior().jinit_AlwaysRepaintBehavior_0();
+            }
         }
         return ::jstatic["AlwaysRepaintBehavior.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::AlwaysRepaintBehavior.jclinitstate[0] != 3) jclinit(::AlwaysRepaintBehavior);
         ::jstatic["AlwaysRepaintBehavior.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AlwaysRepaintBehavior, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

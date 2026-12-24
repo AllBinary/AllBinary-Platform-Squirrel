@@ -19,6 +19,7 @@ class HudResources extends ::JObject {
     static jclassname = "HudResources";
     static jpackage = "org.allbinary.game.ag.layer.hud.basic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HudResources"];
     RESOURCE_LIFE = null;
     RESOURCE_HEALTH = null;
 
@@ -27,16 +28,24 @@ class HudResources extends ::JObject {
         this.RESOURCE_HEALTH = "/hud_health_10_by_10.png";
     }
     function staticGet_instance() {
-        if (!("HudResources.instance" in ::jstatic)) {
-            ::jstatic["HudResources.instance"] <- null;
-            ::jstatic["HudResources.instance"] <- ::HudResources().jinit_HudResources_0();
+        if (::HudResources.jclinitstate[0] != 3) {
+            jclinit(::HudResources);
+            if (!("HudResources.instance" in ::jstatic)) {
+                ::jstatic["HudResources.instance"] <- null;
+                ::jstatic["HudResources.instance"] <- ::HudResources().jinit_HudResources_0();
+            }
         }
         return ::jstatic["HudResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::HudResources.jclinitstate[0] != 3) jclinit(::HudResources);
         ::jstatic["HudResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::HudResources, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@ class HudResources extends ::JObject {
     
 
     function jinit_HudResources_0() {
+        if (::HudResources.jclinitstate[0] != 3) jclinit(::HudResources);
         base.jinit_JObject_0();
         this.initFields_HudResources();
         return this;

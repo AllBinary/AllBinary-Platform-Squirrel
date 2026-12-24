@@ -19,6 +19,7 @@ class RendererStrings extends ::JObject {
     static jclassname = "RendererStrings";
     static jpackage = "org.allbinary.graphics.opengles.renderer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RendererStrings"];
     ON_SURFACE_CREATED = null;
     ON_SURFACE_CHANGED = null;
     ON_DRAW_FRAME = null;
@@ -34,21 +35,30 @@ class RendererStrings extends ::JObject {
     }
 
     function jinit_RendererStrings_0() {
+        if (::RendererStrings.jclinitstate[0] != 3) jclinit(::RendererStrings);
         base.jinit_JObject_0();
         this.initFields_RendererStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("RendererStrings.instance" in ::jstatic)) {
-            ::jstatic["RendererStrings.instance"] <- null;
-            ::jstatic["RendererStrings.instance"] <- ::RendererStrings().jinit_RendererStrings_0();
+        if (::RendererStrings.jclinitstate[0] != 3) {
+            jclinit(::RendererStrings);
+            if (!("RendererStrings.instance" in ::jstatic)) {
+                ::jstatic["RendererStrings.instance"] <- null;
+                ::jstatic["RendererStrings.instance"] <- ::RendererStrings().jinit_RendererStrings_0();
+            }
         }
         return ::jstatic["RendererStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::RendererStrings.jclinitstate[0] != 3) jclinit(::RendererStrings);
         ::jstatic["RendererStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RendererStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

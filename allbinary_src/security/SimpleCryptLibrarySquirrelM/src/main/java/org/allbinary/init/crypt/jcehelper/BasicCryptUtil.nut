@@ -19,6 +19,7 @@ class BasicCryptUtil extends ::JObject {
     static jclassname = "BasicCryptUtil";
     static jpackage = "org.allbinary.init.crypt.jcehelper";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicCryptUtil"];
     logUtil = null;
     tsUtil = null;
     XML_START = null;
@@ -30,21 +31,30 @@ class BasicCryptUtil extends ::JObject {
     }
 
     function jinit_BasicCryptUtil_0() {
+        if (::BasicCryptUtil.jclinitstate[0] != 3) jclinit(::BasicCryptUtil);
         base.jinit_JObject_0();
         this.initFields_BasicCryptUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicCryptUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicCryptUtil.instance"] <- null;
-            ::jstatic["BasicCryptUtil.instance"] <- ::BasicCryptUtil().jinit_BasicCryptUtil_0();
+        if (::BasicCryptUtil.jclinitstate[0] != 3) {
+            jclinit(::BasicCryptUtil);
+            if (!("BasicCryptUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicCryptUtil.instance"] <- null;
+                ::jstatic["BasicCryptUtil.instance"] <- ::BasicCryptUtil().jinit_BasicCryptUtil_0();
+            }
         }
         return ::jstatic["BasicCryptUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicCryptUtil.jclinitstate[0] != 3) jclinit(::BasicCryptUtil);
         ::jstatic["BasicCryptUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicCryptUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

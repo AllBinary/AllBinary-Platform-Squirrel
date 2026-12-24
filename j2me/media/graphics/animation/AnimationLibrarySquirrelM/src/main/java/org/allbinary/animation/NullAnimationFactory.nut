@@ -19,43 +19,52 @@ class NullAnimationFactory extends ::JObject {
     static jclassname = "NullAnimationFactory";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface ";
+    static jclinitstate = [0, "NullAnimationFactory"];
     NULL_ANIMATION = null;
     EMPTY_ARRAY = null;
 
     function initFields_NullAnimationFactory() {
-        this.NULL_ANIMATION = (class extends ::Animation {
-        
-
-        function paintXY_3(graphics, x, y) {
-        }
-    })().jinit_Animation_0();
+        this.NULL_ANIMATION = ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1().jinit_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1_0();
         this.EMPTY_ARRAY = jnewarray(0, null);
     }
     function staticGet_NULL_NOT_FOR_USE_ANIMATION_FACTORY() {
-        if (!("NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY" in ::jstatic)) {
-            ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- null;
-            ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- ::NullAnimationFactory().jinit_NullAnimationFactory_0();
+        if (::NullAnimationFactory.jclinitstate[0] != 3) {
+            jclinit(::NullAnimationFactory);
+            if (!("NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY" in ::jstatic)) {
+                ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- null;
+                ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- ::NullAnimationFactory().jinit_NullAnimationFactory_0();
+            }
         }
         return ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"];
     }
     function staticSet_NULL_NOT_FOR_USE_ANIMATION_FACTORY(value) {
+        if (::NullAnimationFactory.jclinitstate[0] != 3) jclinit(::NullAnimationFactory);
         ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- value;
         return value;
     };
     function staticGet_NULL_ANIMATION_FACTORY() {
-        if (!("NullAnimationFactory.NULL_ANIMATION_FACTORY" in ::jstatic)) {
-            ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- null;
-            ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- ::NullAnimationFactory().jinit_NullAnimationFactory_0();
+        if (::NullAnimationFactory.jclinitstate[0] != 3) {
+            jclinit(::NullAnimationFactory);
+            if (!("NullAnimationFactory.NULL_ANIMATION_FACTORY" in ::jstatic)) {
+                ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- null;
+                ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- ::NullAnimationFactory().jinit_NullAnimationFactory_0();
+            }
         }
         return ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"];
     }
     function staticSet_NULL_ANIMATION_FACTORY(value) {
+        if (::NullAnimationFactory.jclinitstate[0] != 3) jclinit(::NullAnimationFactory);
         ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullAnimationFactory, ["NULL_NOT_FOR_USE_ANIMATION_FACTORY", "NULL_ANIMATION_FACTORY"]);
+    }
     
 
     function jinit_NullAnimationFactory_0() {
+        if (::NullAnimationFactory.jclinitstate[0] != 3) jclinit(::NullAnimationFactory);
         base.jinit_JObject_0();
         this.initFields_NullAnimationFactory();
         return this;
@@ -79,6 +88,26 @@ class NullAnimationFactory extends ::JObject {
 
     function setInitialScale_1(scaleProperties) {
     }
+}
+
+class NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 extends ::Animation {
+    static jclassname = "NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1";
+    static jpackage = "org.allbinary.animation";
+    static jinterfaces = " ";
+
+    function initFields_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1() {
+    }
+        
+
+        function jinit_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1_0() {
+            base.jinit_Animation_0();
+            this.initFields_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1();
+            return this;
+        }
+        
+
+        function paintXY_3(graphics, x, y) {
+        }
 }
 
 

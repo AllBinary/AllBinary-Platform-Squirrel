@@ -19,6 +19,7 @@ class BufferedWriterUtil extends ::JObject {
     static jclassname = "BufferedWriterUtil";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BufferedWriterUtil"];
     logUtil = null;
     commonStrings = null;
     commonLabels = null;
@@ -32,21 +33,30 @@ class BufferedWriterUtil extends ::JObject {
     }
 
     function jinit_BufferedWriterUtil_0() {
+        if (::BufferedWriterUtil.jclinitstate[0] != 3) jclinit(::BufferedWriterUtil);
         base.jinit_JObject_0();
         this.initFields_BufferedWriterUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("BufferedWriterUtil.instance" in ::jstatic)) {
-            ::jstatic["BufferedWriterUtil.instance"] <- null;
-            ::jstatic["BufferedWriterUtil.instance"] <- ::BufferedWriterUtil().jinit_BufferedWriterUtil_0();
+        if (::BufferedWriterUtil.jclinitstate[0] != 3) {
+            jclinit(::BufferedWriterUtil);
+            if (!("BufferedWriterUtil.instance" in ::jstatic)) {
+                ::jstatic["BufferedWriterUtil.instance"] <- null;
+                ::jstatic["BufferedWriterUtil.instance"] <- ::BufferedWriterUtil().jinit_BufferedWriterUtil_0();
+            }
         }
         return ::jstatic["BufferedWriterUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BufferedWriterUtil.jclinitstate[0] != 3) jclinit(::BufferedWriterUtil);
         ::jstatic["BufferedWriterUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BufferedWriterUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@ class UnitTechnologySingletonFactory extends ::JObject {
     static jclassname = "UnitTechnologySingletonFactory";
     static jpackage = "org.allbinary.game.rts.technology";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitTechnologySingletonFactory"];
     damage = 0;
     health = 0;
     reload = 0;
@@ -26,23 +27,31 @@ class UnitTechnologySingletonFactory extends ::JObject {
     speed = 0;
 
     function initFields_UnitTechnologySingletonFactory() {
-        this.damage = 0;
-        this.health = 0;
-        this.reload = 0;
-        this.repair = 0;
-        this.speed = 0;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
-        if (!("UnitTechnologySingletonFactory.instance" in ::jstatic)) {
-            ::jstatic["UnitTechnologySingletonFactory.instance"] <- null;
-            ::jstatic["UnitTechnologySingletonFactory.instance"] <- ::UnitTechnologySingletonFactory().jinit_UnitTechnologySingletonFactory_0();
+        if (::UnitTechnologySingletonFactory.jclinitstate[0] != 3) {
+            jclinit(::UnitTechnologySingletonFactory);
+            if (!("UnitTechnologySingletonFactory.instance" in ::jstatic)) {
+                ::jstatic["UnitTechnologySingletonFactory.instance"] <- null;
+                ::jstatic["UnitTechnologySingletonFactory.instance"] <- ::UnitTechnologySingletonFactory().jinit_UnitTechnologySingletonFactory_0();
+            }
         }
         return ::jstatic["UnitTechnologySingletonFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::UnitTechnologySingletonFactory.jclinitstate[0] != 3) jclinit(::UnitTechnologySingletonFactory);
         ::jstatic["UnitTechnologySingletonFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UnitTechnologySingletonFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@ class UnitTechnologySingletonFactory extends ::JObject {
     
 
     function jinit_UnitTechnologySingletonFactory_0() {
+        if (::UnitTechnologySingletonFactory.jclinitstate[0] != 3) jclinit(::UnitTechnologySingletonFactory);
         base.jinit_JObject_0();
         this.initFields_UnitTechnologySingletonFactory();
         return this;

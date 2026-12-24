@@ -19,6 +19,7 @@ class HorizontalScreenPatrolAI extends ::BasicAI {
     static jclassname = "HorizontalScreenPatrolAI";
     static jpackage = "org.allbinary.game.ag.ai.scroller";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HorizontalScreenPatrolAI"];
     keyDirection = 0;
     displayInfoSingleton = null;
     firingX = 0;
@@ -39,19 +40,28 @@ class HorizontalScreenPatrolAI extends ::BasicAI {
         ;
     }
     function staticGet_SOUND() {
-        if (!("HorizontalScreenPatrolAI.SOUND" in ::jstatic)) {
-            ::jstatic["HorizontalScreenPatrolAI.SOUND"] <- null;
-            ::jstatic["HorizontalScreenPatrolAI.SOUND"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(433);
+        if (::HorizontalScreenPatrolAI.jclinitstate[0] != 3) {
+            jclinit(::HorizontalScreenPatrolAI);
+            if (!("HorizontalScreenPatrolAI.SOUND" in ::jstatic)) {
+                ::jstatic["HorizontalScreenPatrolAI.SOUND"] <- null;
+                ::jstatic["HorizontalScreenPatrolAI.SOUND"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(433);
+            }
         }
         return ::jstatic["HorizontalScreenPatrolAI.SOUND"];
     }
     function staticSet_SOUND(value) {
+        if (::HorizontalScreenPatrolAI.jclinitstate[0] != 3) jclinit(::HorizontalScreenPatrolAI);
         ::jstatic["HorizontalScreenPatrolAI.SOUND"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::HorizontalScreenPatrolAI, ["SOUND"]);
+    }
     
 
     function jinit_HorizontalScreenPatrolAI_3(hashtable, ownerLayerInterface, gameInput) {
+        if (::HorizontalScreenPatrolAI.jclinitstate[0] != 3) jclinit(::HorizontalScreenPatrolAI);
         base.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.initFields_HorizontalScreenPatrolAI();
         this.sound = hashtable.get_1(::HorizontalScreenPatrolAI.staticGet_SOUND());
@@ -85,7 +95,7 @@ class HorizontalScreenPatrolAI extends ::BasicAI {
                     this.firedIndex = 0;
                     this.firingX = ::Integer.staticGet_MIN_VALUE();
                 }
-                this.firedIndex++;
+                this.firedIndex += (this.firedIndex != 2147483647 ? 1 : -4294967295);
             }
         }
     }

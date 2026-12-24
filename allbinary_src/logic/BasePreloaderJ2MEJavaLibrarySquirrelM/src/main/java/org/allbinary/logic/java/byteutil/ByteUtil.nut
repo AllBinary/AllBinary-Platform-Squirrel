@@ -19,20 +19,29 @@ class ByteUtil extends ::JObject {
     static jclassname = "ByteUtil";
     static jpackage = "org.allbinary.logic.java.byteutil";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ByteUtil"];
 
     function initFields_ByteUtil() {
     }
     function staticGet_instance() {
-        if (!("ByteUtil.instance" in ::jstatic)) {
-            ::jstatic["ByteUtil.instance"] <- null;
-            ::jstatic["ByteUtil.instance"] <- ::ByteUtil().jinit_ByteUtil_0();
+        if (::ByteUtil.jclinitstate[0] != 3) {
+            jclinit(::ByteUtil);
+            if (!("ByteUtil.instance" in ::jstatic)) {
+                ::jstatic["ByteUtil.instance"] <- null;
+                ::jstatic["ByteUtil.instance"] <- ::ByteUtil().jinit_ByteUtil_0();
+            }
         }
         return ::jstatic["ByteUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ByteUtil.jclinitstate[0] != 3) jclinit(::ByteUtil);
         ::jstatic["ByteUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ByteUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ByteUtil extends ::JObject {
     
 
     function jinit_ByteUtil_0() {
+        if (::ByteUtil.jclinitstate[0] != 3) jclinit(::ByteUtil);
         base.jinit_JObject_0();
         this.initFields_ByteUtil();
         return this;
@@ -55,7 +65,7 @@ class ByteUtil extends ::JObject {
         while ((index < size)) {
             currentByte = array[index];
             bytes[index] = jbyte(((currentByte ^ mask)));
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return bytes;
     }
@@ -67,7 +77,7 @@ class ByteUtil extends ::JObject {
         local index = 0;
         while ((index < size)) {
             bytes[index] = jbyte(~array[index]);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return bytes;
     }
@@ -133,7 +143,7 @@ class ByteUtil extends ::JObject {
             if ((newByteArray[index] != oldByteArray[index])) {
                 return false;
             }
-            stats[1]++;
+            stats[1] += (stats[1] != 2147483647 ? 1 : -4294967295);
         }
         return true;
     }

@@ -23,7 +23,7 @@ class SpeedTechnology extends ::JObject {
     maxLevel = 0;
 
     function initFields_SpeedTechnology() {
-        this.level = 0;
+        ;
         ;
     }
     
@@ -90,7 +90,7 @@ class SpeedTechnology extends ::JObject {
     
 
     function upgrade_0() {
-        this.level++;
+        this.level += (this.level != 2147483647 ? 1 : -4294967295);
         local unitTechnologySingletonFactory = ::UnitTechnologySingletonFactory.getInstance_0();
         unitTechnologySingletonFactory.setSpeed_1(jint(unitTechnologySingletonFactory.getSpeed_0() + (jint(this.getLevel_0() * 100))));
     }

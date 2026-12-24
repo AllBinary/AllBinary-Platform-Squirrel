@@ -19,6 +19,7 @@ class TouchMotionGestureFactory extends ::JObject {
     static jclassname = "TouchMotionGestureFactory";
     static jpackage = "org.allbinary.input.motion.gesture";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchMotionGestureFactory"];
     LEFT = null;
     RIGHT = null;
     UP = null;
@@ -51,19 +52,28 @@ class TouchMotionGestureFactory extends ::JObject {
         ;
     }
     function staticGet_instance() {
-        if (!("TouchMotionGestureFactory.instance" in ::jstatic)) {
-            ::jstatic["TouchMotionGestureFactory.instance"] <- null;
-            ::jstatic["TouchMotionGestureFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::TouchMotionGestureFactory.jclinitstate[0] != 3) {
+            jclinit(::TouchMotionGestureFactory);
+            if (!("TouchMotionGestureFactory.instance" in ::jstatic)) {
+                ::jstatic["TouchMotionGestureFactory.instance"] <- null;
+                ::jstatic["TouchMotionGestureFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["TouchMotionGestureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchMotionGestureFactory.jclinitstate[0] != 3) jclinit(::TouchMotionGestureFactory);
         ::jstatic["TouchMotionGestureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TouchMotionGestureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::TouchMotionGestureFactory.jclinitstate[0] != 3) jclinit(::TouchMotionGestureFactory);
         if ((::TouchMotionGestureFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::TouchMotionGestureFactory.staticSet_instance(::TouchMotionGestureFactory().jinit_TouchMotionGestureFactory_0());
         }
@@ -72,6 +82,7 @@ class TouchMotionGestureFactory extends ::JObject {
     
 
     function jinit_TouchMotionGestureFactory_0() {
+        if (::TouchMotionGestureFactory.jclinitstate[0] != 3) jclinit(::TouchMotionGestureFactory);
         base.jinit_JObject_0();
         this.initFields_TouchMotionGestureFactory();
         local MAX = ::InputFactory.getInstance_0().MAX;

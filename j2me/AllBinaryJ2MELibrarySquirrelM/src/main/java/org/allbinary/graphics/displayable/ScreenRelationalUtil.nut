@@ -5,26 +5,36 @@ class ScreenRelationalUtil extends ::JObject {
     static jclassname = "ScreenRelationalUtil";
     static jpackage = "org.allbinary.graphics.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScreenRelationalUtil"];
 
     function initFields_ScreenRelationalUtil() {
     }
 
     function jinit_ScreenRelationalUtil_0() {
+        if (::ScreenRelationalUtil.jclinitstate[0] != 3) jclinit(::ScreenRelationalUtil);
         base.jinit_JObject_0();
         this.initFields_ScreenRelationalUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScreenRelationalUtil.instance" in ::jstatic)) {
-            ::jstatic["ScreenRelationalUtil.instance"] <- null;
-            ::jstatic["ScreenRelationalUtil.instance"] <- ::ScreenRelationalUtil().jinit_ScreenRelationalUtil_0();
+        if (::ScreenRelationalUtil.jclinitstate[0] != 3) {
+            jclinit(::ScreenRelationalUtil);
+            if (!("ScreenRelationalUtil.instance" in ::jstatic)) {
+                ::jstatic["ScreenRelationalUtil.instance"] <- null;
+                ::jstatic["ScreenRelationalUtil.instance"] <- ::ScreenRelationalUtil().jinit_ScreenRelationalUtil_0();
+            }
         }
         return ::jstatic["ScreenRelationalUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScreenRelationalUtil.jclinitstate[0] != 3) jclinit(::ScreenRelationalUtil);
         ::jstatic["ScreenRelationalUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ScreenRelationalUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

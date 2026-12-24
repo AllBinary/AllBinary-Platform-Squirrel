@@ -19,6 +19,7 @@ class GeographicMapCellType extends ::JObject {
     static jclassname = "GeographicMapCellType";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapCellType"];
     logUtil = null;
     type = 0;
 
@@ -27,30 +28,43 @@ class GeographicMapCellType extends ::JObject {
         ;
     }
     function staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY() {
-        if (!("GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY" in ::jstatic)) {
-            ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY"] <- null;
-            ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY"] <- jnewarray(0, null);
+        if (::GeographicMapCellType.jclinitstate[0] != 3) {
+            jclinit(::GeographicMapCellType);
+            if (!("GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY" in ::jstatic)) {
+                ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY"] <- null;
+                ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY"] <- jnewarray(0, null);
+            }
         }
         return ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY"];
     }
     function staticSet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(value) {
+        if (::GeographicMapCellType.jclinitstate[0] != 3) jclinit(::GeographicMapCellType);
         ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY"] <- value;
         return value;
     };
     function staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE() {
-        if (!("GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE" in ::jstatic)) {
-            ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE"] <- null;
-            ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE"] <- ::GeographicMapCellType().jinit_GeographicMapCellType_2(::Integer.staticGet_MIN_VALUE(), 0);
+        if (::GeographicMapCellType.jclinitstate[0] != 3) {
+            jclinit(::GeographicMapCellType);
+            if (!("GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE" in ::jstatic)) {
+                ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE"] <- null;
+                ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE"] <- ::GeographicMapCellType().jinit_GeographicMapCellType_2(::Integer.staticGet_MIN_VALUE(), 0);
+            }
         }
         return ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE"];
     }
     function staticSet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(value) {
+        if (::GeographicMapCellType.jclinitstate[0] != 3) jclinit(::GeographicMapCellType);
         ::jstatic["GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GeographicMapCellType, ["NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY", "NULL_GEOGRAPHIC_MAP_CELL_TYPE"]);
+    }
     
 
     function jinit_GeographicMapCellType_2(type, reset) {
+        if (::GeographicMapCellType.jclinitstate[0] != 3) jclinit(::GeographicMapCellType);
         base.jinit_JObject_0();
         this.initFields_GeographicMapCellType();
         this.type = type;

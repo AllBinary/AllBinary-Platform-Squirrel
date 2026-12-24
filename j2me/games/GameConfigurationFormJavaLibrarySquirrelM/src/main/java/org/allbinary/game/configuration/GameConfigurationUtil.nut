@@ -19,6 +19,7 @@ class GameConfigurationUtil extends ::JObject {
     static jclassname = "GameConfigurationUtil";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameConfigurationUtil"];
     logUtil = null;
     commonStrings = null;
     GAUGE_UPDATE = null;
@@ -36,21 +37,30 @@ class GameConfigurationUtil extends ::JObject {
     }
 
     function jinit_GameConfigurationUtil_0() {
+        if (::GameConfigurationUtil.jclinitstate[0] != 3) jclinit(::GameConfigurationUtil);
         base.jinit_JObject_0();
         this.initFields_GameConfigurationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameConfigurationUtil.instance" in ::jstatic)) {
-            ::jstatic["GameConfigurationUtil.instance"] <- null;
-            ::jstatic["GameConfigurationUtil.instance"] <- ::GameConfigurationUtil().jinit_GameConfigurationUtil_0();
+        if (::GameConfigurationUtil.jclinitstate[0] != 3) {
+            jclinit(::GameConfigurationUtil);
+            if (!("GameConfigurationUtil.instance" in ::jstatic)) {
+                ::jstatic["GameConfigurationUtil.instance"] <- null;
+                ::jstatic["GameConfigurationUtil.instance"] <- ::GameConfigurationUtil().jinit_GameConfigurationUtil_0();
+            }
         }
         return ::jstatic["GameConfigurationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameConfigurationUtil.jclinitstate[0] != 3) jclinit(::GameConfigurationUtil);
         ::jstatic["GameConfigurationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameConfigurationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -75,9 +85,9 @@ class GameConfigurationUtil extends ::JObject {
         stringBuffer.append_1(this.GAUGE_UPDATE);
         stringBuffer.append_1(gameConfiguration.getName_0());
         stringBuffer.append_1(this.FROM);
-        stringBuffer.appendint_1(jint(gameConfiguration.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(gameConfiguration.getValue_0().intValue_0());
         stringBuffer.append_1(this.TO);
-        stringBuffer.appendint_1(jint(value.intValue_0()));
+        stringBuffer.appendint_1(value.intValue_0());
         this.logUtil.putF_3(stringBuffer.toString_0(), this, this.commonStrings.UPDATE);
         gameConfiguration.setValue_1(value);
     }
@@ -90,9 +100,9 @@ class GameConfigurationUtil extends ::JObject {
         stringBuffer.append_1("Gauge Default: ");
         stringBuffer.append_1(gameConfiguration.getName_0());
         stringBuffer.append_1(this.TO);
-        stringBuffer.appendint_1(jint(gameConfiguration.getDefaultValue_0().intValue_0()));
+        stringBuffer.appendint_1(gameConfiguration.getDefaultValue_0().intValue_0());
         this.logUtil.putF_3(stringBuffer.toString_0(), this, "setDefault");
-        gauge.setValue_1((gameConfiguration.getDefaultValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
+        gauge.setValue_1(jint(gameConfiguration.getDefaultValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
         gameConfiguration.setValue_1(gameConfiguration.getDefaultValue_0());
     }
     
@@ -114,13 +124,13 @@ class GameConfigurationUtil extends ::JObject {
                     local name = item.getLabel_0();
                     local nextGameConfiguration = gameConfigurationSingleton.getInstanceByName_1(name);
                     if ((nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE)) {
-                        gauge.setValue_1((gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
+                        gauge.setValue_1(jint(gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
                     } else if ((nextGameConfiguration == gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL)) {
-                        gauge.setValue_1((gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
+                        gauge.setValue_1(jint(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
                     } else if ((nextGameConfiguration == gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL)) {
-                        gauge.setValue_1((gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
+                        gauge.setValue_1(jint(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
                     } else if ((nextGameConfiguration == gameConfigurationCentral.SPEED_CHALLENGE_LEVEL)) {
-                        gauge.setValue_1((gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
+                        gauge.setValue_1(jint(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0().intValue_0() - gameConfiguration.getMinValue_0().intValue_0()));
                     }
                 }
             }
@@ -131,7 +141,7 @@ class GameConfigurationUtil extends ::JObject {
     function updateCompetitionValue_0() {
         this.logUtil.putF_3(this.commonStrings.START, this, "updateCompetitionValue");
         local gameConfigurationCentral = ::GameConfigurationCentral.getInstance_0();
-        this.COMPETITION_VALUE = (((gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0().intValue_0() + gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0().intValue_0()) + gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0().intValue_0()) + gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0().intValue_0());
+        this.COMPETITION_VALUE = jint(jint(jint(gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0().intValue_0() + gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0().intValue_0()) + gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0().intValue_0()) + gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0().intValue_0());
         this.COMPETITION_VALUE = ((this.COMPETITION_VALUE >> (2 & 31)));
     }
     

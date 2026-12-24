@@ -5,26 +5,36 @@ class OpenGLResources extends ::JObject {
     static jclassname = "OpenGLResources";
     static jpackage = "org.platform";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLResources"];
 
     function initFields_OpenGLResources() {
     }
 
     function jinit_OpenGLResources_0() {
+        if (::OpenGLResources.jclinitstate[0] != 3) jclinit(::OpenGLResources);
         base.jinit_JObject_0();
         this.initFields_OpenGLResources();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLResources.instance" in ::jstatic)) {
-            ::jstatic["OpenGLResources.instance"] <- null;
-            ::jstatic["OpenGLResources.instance"] <- ::OpenGLResources().jinit_OpenGLResources_0();
+        if (::OpenGLResources.jclinitstate[0] != 3) {
+            jclinit(::OpenGLResources);
+            if (!("OpenGLResources.instance" in ::jstatic)) {
+                ::jstatic["OpenGLResources.instance"] <- null;
+                ::jstatic["OpenGLResources.instance"] <- ::OpenGLResources().jinit_OpenGLResources_0();
+            }
         }
         return ::jstatic["OpenGLResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLResources.jclinitstate[0] != 3) jclinit(::OpenGLResources);
         ::jstatic["OpenGLResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLResources, ["instance"]);
+    }
     
 
     function getInstance_0() {

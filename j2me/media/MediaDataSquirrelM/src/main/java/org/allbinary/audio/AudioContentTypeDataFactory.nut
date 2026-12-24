@@ -19,6 +19,7 @@ class AudioContentTypeDataFactory extends ::JObject {
     static jclassname = "AudioContentTypeDataFactory";
     static jpackage = "org.allbinary.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AudioContentTypeDataFactory"];
     MIME_AUDIO_TONE = null;
     MIME_AUDIO_AMR = null;
     MIME_AUDIO_AMR_WB = null;
@@ -35,16 +36,24 @@ class AudioContentTypeDataFactory extends ::JObject {
         this.MIME_AUDIO_SP_MIDI = ::AudioContentTypeData().jinit_AudioContentTypeData_1("audio/sp-midi");
     }
     function staticGet_instance() {
-        if (!("AudioContentTypeDataFactory.instance" in ::jstatic)) {
-            ::jstatic["AudioContentTypeDataFactory.instance"] <- null;
-            ::jstatic["AudioContentTypeDataFactory.instance"] <- ::AudioContentTypeDataFactory().jinit_AudioContentTypeDataFactory_0();
+        if (::AudioContentTypeDataFactory.jclinitstate[0] != 3) {
+            jclinit(::AudioContentTypeDataFactory);
+            if (!("AudioContentTypeDataFactory.instance" in ::jstatic)) {
+                ::jstatic["AudioContentTypeDataFactory.instance"] <- null;
+                ::jstatic["AudioContentTypeDataFactory.instance"] <- ::AudioContentTypeDataFactory().jinit_AudioContentTypeDataFactory_0();
+            }
         }
         return ::jstatic["AudioContentTypeDataFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AudioContentTypeDataFactory.jclinitstate[0] != 3) jclinit(::AudioContentTypeDataFactory);
         ::jstatic["AudioContentTypeDataFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AudioContentTypeDataFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@ class AudioContentTypeDataFactory extends ::JObject {
     
 
     function jinit_AudioContentTypeDataFactory_0() {
+        if (::AudioContentTypeDataFactory.jclinitstate[0] != 3) jclinit(::AudioContentTypeDataFactory);
         base.jinit_JObject_0();
         this.initFields_AudioContentTypeDataFactory();
         return this;

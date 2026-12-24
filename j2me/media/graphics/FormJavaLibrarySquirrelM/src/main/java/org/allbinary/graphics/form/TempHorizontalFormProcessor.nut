@@ -36,7 +36,7 @@ class TempHorizontalFormProcessor extends ::Processor {
 
     function process_0() {
         this.scrollCurrentSelectionForm.processTempHorizontalForm_0();
-        this.scrollCurrentSelectionForm.processor = ::Processor.getInstance_0();
+        { local jso1 = this.scrollCurrentSelectionForm; jso1.processor = ::Processor.getInstance_0() };
     }
 }
 

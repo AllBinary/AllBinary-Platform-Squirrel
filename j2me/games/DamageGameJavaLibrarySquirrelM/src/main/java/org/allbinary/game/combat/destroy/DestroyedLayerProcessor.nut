@@ -19,23 +19,33 @@ class DestroyedLayerProcessor extends ::BasicLayerProcessor {
     static jclassname = "DestroyedLayerProcessor";
     static jpackage = "org.allbinary.game.combat.destroy";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DestroyedLayerProcessor"];
 
     function initFields_DestroyedLayerProcessor() {
     }
     function staticGet_DESTROYED_LAYER_PROCESSOR() {
-        if (!("DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR" in ::jstatic)) {
-            ::jstatic["DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR"] <- null;
-            ::jstatic["DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR"] <- ::BasicLayerProcessor.staticGet_NULL_LAYER_PROCESSOR();
+        if (::DestroyedLayerProcessor.jclinitstate[0] != 3) {
+            jclinit(::DestroyedLayerProcessor);
+            if (!("DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR" in ::jstatic)) {
+                ::jstatic["DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR"] <- null;
+                ::jstatic["DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR"] <- ::BasicLayerProcessor.staticGet_NULL_LAYER_PROCESSOR();
+            }
         }
         return ::jstatic["DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR"];
     }
     function staticSet_DESTROYED_LAYER_PROCESSOR(value) {
+        if (::DestroyedLayerProcessor.jclinitstate[0] != 3) jclinit(::DestroyedLayerProcessor);
         ::jstatic["DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DestroyedLayerProcessor, ["DESTROYED_LAYER_PROCESSOR"]);
+    }
     
 
     function jinit_DestroyedLayerProcessor_0() {
+        if (::DestroyedLayerProcessor.jclinitstate[0] != 3) jclinit(::DestroyedLayerProcessor);
         base.jinit_BasicLayerProcessor_0();
         this.initFields_DestroyedLayerProcessor();
         return this;
@@ -43,6 +53,7 @@ class DestroyedLayerProcessor extends ::BasicLayerProcessor {
     
 
     function init_0() {
+        if (::DestroyedLayerProcessor.jclinitstate[0] != 3) jclinit(::DestroyedLayerProcessor);
         ::DestroyedLayerProcessor.staticSet_DESTROYED_LAYER_PROCESSOR(::DestroyedLayerProcessor().jinit_DestroyedLayerProcessor_0());
     }
     
@@ -66,6 +77,7 @@ class DestroyedLayerProcessor extends ::BasicLayerProcessor {
                 allBinaryLayerManager.remove_1(layerInterface);
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer_1(layerInterface);
                 destroyedEventHandler.fireEvent_1(destroyedEvent);
+                layerInterface.release_0();
             } else {
                 local commonStrings = ::CommonStrings.getInstance_0();
             }

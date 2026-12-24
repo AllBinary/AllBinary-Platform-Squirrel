@@ -19,20 +19,29 @@ class ImageToRotationImageArrayUtil extends ::JObject {
     static jclassname = "ImageToRotationImageArrayUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageToRotationImageArrayUtil"];
 
     function initFields_ImageToRotationImageArrayUtil() {
     }
     function staticGet_instance() {
-        if (!("ImageToRotationImageArrayUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageToRotationImageArrayUtil.instance"] <- null;
-            ::jstatic["ImageToRotationImageArrayUtil.instance"] <- ::ImageToRotationImageArrayUtil().jinit_ImageToRotationImageArrayUtil_0();
+        if (::ImageToRotationImageArrayUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageToRotationImageArrayUtil);
+            if (!("ImageToRotationImageArrayUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageToRotationImageArrayUtil.instance"] <- null;
+                ::jstatic["ImageToRotationImageArrayUtil.instance"] <- ::ImageToRotationImageArrayUtil().jinit_ImageToRotationImageArrayUtil_0();
+            }
         }
         return ::jstatic["ImageToRotationImageArrayUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageToRotationImageArrayUtil.jclinitstate[0] != 3) jclinit(::ImageToRotationImageArrayUtil);
         ::jstatic["ImageToRotationImageArrayUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageToRotationImageArrayUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ImageToRotationImageArrayUtil extends ::JObject {
     
 
     function jinit_ImageToRotationImageArrayUtil_0() {
+        if (::ImageToRotationImageArrayUtil.jclinitstate[0] != 3) jclinit(::ImageToRotationImageArrayUtil);
         base.jinit_JObject_0();
         this.initFields_ImageToRotationImageArrayUtil();
         return this;

@@ -5,26 +5,35 @@ class BasicGameInfoFactory extends ::JObject {
     static jclassname = "BasicGameInfoFactory";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGameInfoFactory"];
     currentReleaseIndex = 0;
     currentDestroyIndex = 0;
     total = 0;
 
     function initFields_BasicGameInfoFactory() {
-        this.currentReleaseIndex = 0;
-        this.currentDestroyIndex = 0;
-        this.total = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_SINGLETON() {
-        if (!("BasicGameInfoFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["BasicGameInfoFactory.SINGLETON"] <- null;
-            ::jstatic["BasicGameInfoFactory.SINGLETON"] <- ::BasicGameInfoFactory().jinit_BasicGameInfoFactory_0();
+        if (::BasicGameInfoFactory.jclinitstate[0] != 3) {
+            jclinit(::BasicGameInfoFactory);
+            if (!("BasicGameInfoFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["BasicGameInfoFactory.SINGLETON"] <- null;
+                ::jstatic["BasicGameInfoFactory.SINGLETON"] <- ::BasicGameInfoFactory().jinit_BasicGameInfoFactory_0();
+            }
         }
         return ::jstatic["BasicGameInfoFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::BasicGameInfoFactory.jclinitstate[0] != 3) jclinit(::BasicGameInfoFactory);
         ::jstatic["BasicGameInfoFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicGameInfoFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -33,6 +42,7 @@ class BasicGameInfoFactory extends ::JObject {
     
 
     function jinit_BasicGameInfoFactory_0() {
+        if (::BasicGameInfoFactory.jclinitstate[0] != 3) jclinit(::BasicGameInfoFactory);
         base.jinit_JObject_0();
         this.initFields_BasicGameInfoFactory();
         return this;

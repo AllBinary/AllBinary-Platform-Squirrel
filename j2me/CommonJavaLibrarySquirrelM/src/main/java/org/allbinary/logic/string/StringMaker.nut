@@ -10,7 +10,7 @@ class StringMaker extends ::JObject {
 
     function initFields_StringMaker() {
         ;
-        this.currentLength = 0;
+        ;
     }
     
 
@@ -33,7 +33,7 @@ class StringMaker extends ::JObject {
 
     function appendchar_1(c) {
         this.ensureCapacity_1(jint(this.currentLength + 1));
-        this.charArray[this.currentLength++] = c;
+        { local jix1 = this.currentLength++; this.charArray[jix1] = c };
         return this;
     }
     
@@ -41,7 +41,7 @@ class StringMaker extends ::JObject {
     function appendCharArray_3(charArray, start, end) {
         this.ensureCapacity_1(jint(this.currentLength + (jint(end - start))));
         for (local index = start; (index < end); index++) {
-            this.charArray[this.currentLength++] = charArray[index];
+            { local jix1 = this.currentLength++; this.charArray[jix1] = charArray[index] };
         }
         return this;
     }

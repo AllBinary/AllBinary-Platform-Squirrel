@@ -29,7 +29,7 @@ class KeyValueDrawString extends ::JObject {
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         ;
         ;
-        this.valueX = 0;
+        ;
         this.value = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     
@@ -44,7 +44,7 @@ class KeyValueDrawString extends ::JObject {
     
 
     function updateMeasurement_1(graphics) {
-        local labelWidth = (graphics.getFont_0().stringWidth_1(this.LABEL) - this.LABEL.length_0());
+        local labelWidth = jint(graphics.getFont_0().stringWidth_1(this.LABEL) - this.LABEL.length_0());
         this.valueX = jint(labelWidth + this.labelX);
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

@@ -19,6 +19,7 @@ class VectorExplosionGenerator extends ::JObject {
     static jclassname = "VectorExplosionGenerator";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VectorExplosionGenerator"];
     RANDOM = null;
     ROTATION = null;
     vectorAnimationUtil = null;
@@ -31,16 +32,24 @@ class VectorExplosionGenerator extends ::JObject {
         this.randomRotationFactory = ::RandomRotationFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("VectorExplosionGenerator.instance" in ::jstatic)) {
-            ::jstatic["VectorExplosionGenerator.instance"] <- null;
-            ::jstatic["VectorExplosionGenerator.instance"] <- ::VectorExplosionGenerator().jinit_VectorExplosionGenerator_0();
+        if (::VectorExplosionGenerator.jclinitstate[0] != 3) {
+            jclinit(::VectorExplosionGenerator);
+            if (!("VectorExplosionGenerator.instance" in ::jstatic)) {
+                ::jstatic["VectorExplosionGenerator.instance"] <- null;
+                ::jstatic["VectorExplosionGenerator.instance"] <- ::VectorExplosionGenerator().jinit_VectorExplosionGenerator_0();
+            }
         }
         return ::jstatic["VectorExplosionGenerator.instance"];
     }
     function staticSet_instance(value) {
+        if (::VectorExplosionGenerator.jclinitstate[0] != 3) jclinit(::VectorExplosionGenerator);
         ::jstatic["VectorExplosionGenerator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::VectorExplosionGenerator, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@ class VectorExplosionGenerator extends ::JObject {
     
 
     function jinit_VectorExplosionGenerator_0() {
+        if (::VectorExplosionGenerator.jclinitstate[0] != 3) jclinit(::VectorExplosionGenerator);
         base.jinit_JObject_0();
         this.initFields_VectorExplosionGenerator();
         return this;
@@ -87,7 +97,7 @@ class VectorExplosionGenerator extends ::JObject {
                 tempBasicArrayList = pointsBasicArrayList.objectArray[frameIndex];
                 pointBasicArrayList = this.createListFromPoints_4(tempBasicArrayList, points, howMuch, type);
                 pointsBasicArrayList.add_1(pointBasicArrayList);
-                frameIndex++;
+                frameIndex += (frameIndex != 2147483647 ? 1 : -4294967295);
             }
             if (!startFrame) {
                 pointsBasicArrayList.removeAt_1(0);
@@ -113,7 +123,7 @@ class VectorExplosionGenerator extends ::JObject {
             sectionBasicArrayList = ::BasicArrayListD().jinit_BasicArrayListD_0();
             while ((points[index][0] != 1000)) {
                 sectionBasicArrayList.add_1(tempBasicArrayList.objectArray[index]);
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
                 if ((index >= points.len())) {
                     break;
                 }
@@ -130,7 +140,7 @@ class VectorExplosionGenerator extends ::JObject {
                 break;
             } else if ((points[index][0] == 1000)) {
                 pointBasicArrayList.add_1(tempBasicArrayList.objectArray[index]);
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
         }
         return pointBasicArrayList;

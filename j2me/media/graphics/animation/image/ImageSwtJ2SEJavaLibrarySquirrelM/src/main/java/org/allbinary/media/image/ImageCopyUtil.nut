@@ -19,6 +19,7 @@ class ImageCopyUtil extends ::JObject {
     static jclassname = "ImageCopyUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageCopyUtil"];
     logUtil = null;
     commonStrings = null;
     gameFeatureFactory = null;
@@ -45,16 +46,24 @@ class ImageCopyUtil extends ::JObject {
         this.LEADERBOARD = "leaderboard";
     }
     function staticGet_instance() {
-        if (!("ImageCopyUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageCopyUtil.instance"] <- null;
-            ::jstatic["ImageCopyUtil.instance"] <- ::ImageCopyUtil().jinit_ImageCopyUtil_0();
+        if (::ImageCopyUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageCopyUtil);
+            if (!("ImageCopyUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageCopyUtil.instance"] <- null;
+                ::jstatic["ImageCopyUtil.instance"] <- ::ImageCopyUtil().jinit_ImageCopyUtil_0();
+            }
         }
         return ::jstatic["ImageCopyUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageCopyUtil.jclinitstate[0] != 3) jclinit(::ImageCopyUtil);
         ::jstatic["ImageCopyUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageCopyUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -63,6 +72,7 @@ class ImageCopyUtil extends ::JObject {
     
 
     function jinit_ImageCopyUtil_0() {
+        if (::ImageCopyUtil.jclinitstate[0] != 3) jclinit(::ImageCopyUtil);
         base.jinit_JObject_0();
         this.initFields_ImageCopyUtil();
         return this;
@@ -187,7 +197,7 @@ class ImageCopyUtil extends ::JObject {
                     openGLESImage.openGLESImageTranslate = ::OpenGLESDeviceImageTranslate().jinit_OpenGLESDeviceImageTranslate_0();
                     local openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate;
                     openGLESDeviceImageTranslate.translateX = jtofloat(jtofloat(jtofloat(displayInfoSingleton.getLastWidth_0()) / jtofloat(1.4)) / openGLESImageProperties.scaleX);
-                    openGLESDeviceImageTranslate.translateY = jtofloat(jtofloat(jint(displayInfoSingleton.getLastHeight_0() / 4)) / openGLESImageProperties.scaleY);
+                    openGLESDeviceImageTranslate.translateY = jtofloat(jtofloat((displayInfoSingleton.getLastHeight_0() / 4)) / openGLESImageProperties.scaleY);
                     openGLESImageProperties.scaleX = jtofloat(openGLESImageProperties.scaleX * jtofloat(0.25));
                     openGLESImageProperties.scaleY = jtofloat(openGLESImageProperties.scaleY * jtofloat(0.25));
                 } else {
@@ -196,7 +206,7 @@ class ImageCopyUtil extends ::JObject {
                     if (image.getName_0().startsWith_1(this.LEADERBOARD)) {
                         openGLESImage.openGLESImageTranslate = ::OpenGLESDeviceImageTranslate().jinit_OpenGLESDeviceImageTranslate_0();
                         local openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate;
-                        openGLESDeviceImageTranslate.translateX = jtofloat(jtofloat(jint(jint(-displayInfoSingleton.getLastWidth_0()) / 40)) / openGLESImageProperties.scaleX);
+                        openGLESDeviceImageTranslate.translateX = jtofloat(jtofloat((jint(-displayInfoSingleton.getLastWidth_0()) / 40)) / openGLESImageProperties.scaleX);
                     }
                     if (image.getName_0().startsWith_1(this.LEADERBOARD)) {
                     } else {
@@ -251,8 +261,8 @@ class ImageCopyUtil extends ::JObject {
         if (image.isMutable_0()) {
             local originalImageData = (originalImage.getImage_0()).getImageData_0();
             local mutableImage2 = image;
-            local halfWidthDelta = jint((jint(newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = jint((jint(newHeight - originalImage.getHeight_0())) / 2);
+            local halfWidthDelta = ((jint(newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = ((jint(newHeight - originalImage.getHeight_0())) / 2);
             local originalPixelArray = jnewarray(jint(originalImage.getWidth_0() * originalImage.getHeight_0()), 0);
             local newPixelArray = jnewarray(jint(image.getWidth_0() * image.getHeight_0()), 0);
             local width = originalImage.getWidth_0();
@@ -262,7 +272,7 @@ class ImageCopyUtil extends ::JObject {
             }
             for (local index = halfWidthDelta; (index < width); index++) {
                 for (local index2 = halfHeightDelta; (index2 < height); index2++) {
-                    newPixelArray[jint(index + (jint(index2 * width)))] = originalPixelArray[jint((jint(index - halfWidthDelta)) + (jint((jint(index2 - halfHeightDelta)) * width)))];
+                    { local jix1 = jint(index + (jint(index2 * width))); newPixelArray[jix1] = originalPixelArray[jint((jint(index - halfWidthDelta)) + (jint((jint(index2 - halfHeightDelta)) * width)))] };
                 }
             }
             (mutableImage2.getImage_0()).getImageData_0().setPixels_5(0, 0, image.getWidth_0(), newPixelArray, 0);
@@ -270,8 +280,8 @@ class ImageCopyUtil extends ::JObject {
         } else {
             local originalImmutableImage = image;
             local originalImageData = (originalImage.getImage_0()).getImageData_0();
-            local halfWidthDelta = jint((jint(newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = jint((jint(newHeight - originalImage.getHeight_0())) / 2);
+            local halfWidthDelta = ((jint(newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = ((jint(newHeight - originalImage.getHeight_0())) / 2);
             local originalPixelArray = jnewarray(jint(originalImage.getWidth_0() * originalImage.getHeight_0()), 0);
             local newPixelArray = jnewarray(jint(image.getWidth_0() * image.getHeight_0()), 0);
             local width = originalImage.getWidth_0();
@@ -281,7 +291,7 @@ class ImageCopyUtil extends ::JObject {
             }
             for (local index = halfWidthDelta; (index < width); index++) {
                 for (local index2 = halfHeightDelta; (index2 < height); index2++) {
-                    newPixelArray[jint(index + (jint(index2 * width)))] = originalPixelArray[jint((jint(index - halfWidthDelta)) + (jint((jint(index2 - halfHeightDelta)) * width)))];
+                    { local jix1 = jint(index + (jint(index2 * width))); newPixelArray[jix1] = originalPixelArray[jint((jint(index - halfWidthDelta)) + (jint((jint(index2 - halfHeightDelta)) * width)))] };
                 }
             }
             (originalImmutableImage.getImage_0()).getImageData_0().setPixels_5(0, 0, image.getWidth_0(), newPixelArray, 0);

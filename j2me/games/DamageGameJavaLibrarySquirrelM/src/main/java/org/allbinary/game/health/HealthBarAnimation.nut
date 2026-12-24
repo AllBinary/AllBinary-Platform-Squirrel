@@ -27,8 +27,8 @@ class HealthBarAnimation extends ::Animation {
 
     function initFields_HealthBarAnimation() {
         this.basicColorFactory = ::BasicColorFactory.getInstance_0();
-        this.x2 = 0;
-        this.thickness = 0;
+        ;
+        ;
         ;
         ;
     }

@@ -19,6 +19,7 @@ class RTSLayerUtil extends ::JObject {
     static jclassname = "RTSLayerUtil";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RTSLayerUtil"];
     logUtil = null;
     groupCommonFactory = null;
     MAX_RELOAD_TIME = 0;
@@ -30,21 +31,30 @@ class RTSLayerUtil extends ::JObject {
     }
 
     function jinit_RTSLayerUtil_0() {
+        if (::RTSLayerUtil.jclinitstate[0] != 3) jclinit(::RTSLayerUtil);
         base.jinit_JObject_0();
         this.initFields_RTSLayerUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("RTSLayerUtil.instance" in ::jstatic)) {
-            ::jstatic["RTSLayerUtil.instance"] <- null;
-            ::jstatic["RTSLayerUtil.instance"] <- ::RTSLayerUtil().jinit_RTSLayerUtil_0();
+        if (::RTSLayerUtil.jclinitstate[0] != 3) {
+            jclinit(::RTSLayerUtil);
+            if (!("RTSLayerUtil.instance" in ::jstatic)) {
+                ::jstatic["RTSLayerUtil.instance"] <- null;
+                ::jstatic["RTSLayerUtil.instance"] <- ::RTSLayerUtil().jinit_RTSLayerUtil_0();
+            }
         }
         return ::jstatic["RTSLayerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::RTSLayerUtil.jclinitstate[0] != 3) jclinit(::RTSLayerUtil);
         ::jstatic["RTSLayerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RTSLayerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -59,7 +69,7 @@ class RTSLayerUtil extends ::JObject {
         } else if ((lastLevel < currentLevel)) {
             reloadTime = (reloadTime - 50);
         }
-        local newWeaponProperties = ::WeaponProperties().jinit_WeaponProperties_5(reloadTime, weaponProperties.getTargetingTime_0(), weaponProperties.getSpeed_0().getUnscaled_0(), ((weaponProperties.getDamage_0() / lastLevel) * currentLevel), weaponProperties.getDissipation_0());
+        local newWeaponProperties = ::WeaponProperties().jinit_WeaponProperties_5(reloadTime, weaponProperties.getTargetingTime_0(), weaponProperties.getSpeed_0().getUnscaled_0(), jint(jint(weaponProperties.getDamage_0() / lastLevel) * currentLevel), weaponProperties.getDissipation_0());
         return newWeaponProperties;
     }
     
@@ -69,7 +79,7 @@ class RTSLayerUtil extends ::JObject {
         local partInterfaceArray = rtsLayer.getPartInterfaceArray_0();
         local size = partInterfaceArray.len();
         local partInterface = null;
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             partInterface = partInterfaceArray[index];
             partInterface.setWeaponProperties_1(this.createWeaponProperties_3(partInterface.getWeaponProperties_0(), rtsLayer.getLevel_0(), jint(rtsLayer.getLevel_0() + 1)));
         }
@@ -82,7 +92,7 @@ class RTSLayerUtil extends ::JObject {
         local partInterfaceArray = rtsLayer.getPartInterfaceArray_0();
         local size = partInterfaceArray.len();
         local partInterface = null;
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             partInterface = partInterfaceArray[index];
             partInterface.setWeaponProperties_1(this.createWeaponProperties_3(partInterface.getWeaponProperties_0(), rtsLayer.getLevel_0(), jint(rtsLayer.getLevel_0() - 1)));
         }
@@ -91,12 +101,12 @@ class RTSLayerUtil extends ::JObject {
     
 
     function getCostExponential_1(cost) {
-        return (((((cost * cost) * cost)) / ((cost * 1000))));
+        return (::jldiv((((cost * cost) * cost)), ((cost * 1000))));
     }
     
 
     function getWeaponPropertiesCost_1(weaponProperties) {
-        local cost = (((weaponProperties.getDamage_0() + weaponProperties.getRange_0()) + ((((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime_0())) >> 1))));
+        local cost = ((jint(weaponProperties.getDamage_0() + weaponProperties.getRange_0()) + (((::jldiv(this.MAX_RELOAD_TIME, weaponProperties.getReloadTime_0())) >> (1 & 63)))));
         cost = this.getCostExponential_1(cost);
         return jint(cost);
     }
@@ -132,7 +142,7 @@ class RTSLayerUtil extends ::JObject {
             currentWeaponCost = this.getWeaponPropertiesCost_1(weaponProperties);
             downgradeCost = jint(downgradeCost + (jint(currentWeaponCost - downgradeWeaponCost)));
         }
-        downgradeCost = jint(jint(downgradeCost * 9) / 10);
+        downgradeCost = (jint(downgradeCost * 9) / 10);
         this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1("Total Cost: ").appendint_1(downgradeCost).toString_0(), this, "getDowngradeCost");
         return downgradeCost;
     }

@@ -19,6 +19,7 @@ class SimpleFileUtil extends ::JObject {
     static jclassname = "SimpleFileUtil";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SimpleFileUtil"];
     logUtil = null;
     NULL_WRITER = null;
     NULL_READER = null;
@@ -36,21 +37,30 @@ class SimpleFileUtil extends ::JObject {
     }
 
     function jinit_SimpleFileUtil_0() {
+        if (::SimpleFileUtil.jclinitstate[0] != 3) jclinit(::SimpleFileUtil);
         base.jinit_JObject_0();
         this.initFields_SimpleFileUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("SimpleFileUtil.instance" in ::jstatic)) {
-            ::jstatic["SimpleFileUtil.instance"] <- null;
-            ::jstatic["SimpleFileUtil.instance"] <- ::SimpleFileUtil().jinit_SimpleFileUtil_0();
+        if (::SimpleFileUtil.jclinitstate[0] != 3) {
+            jclinit(::SimpleFileUtil);
+            if (!("SimpleFileUtil.instance" in ::jstatic)) {
+                ::jstatic["SimpleFileUtil.instance"] <- null;
+                ::jstatic["SimpleFileUtil.instance"] <- ::SimpleFileUtil().jinit_SimpleFileUtil_0();
+            }
         }
         return ::jstatic["SimpleFileUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::SimpleFileUtil.jclinitstate[0] != 3) jclinit(::SimpleFileUtil);
         ::jstatic["SimpleFileUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SimpleFileUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -59,16 +69,19 @@ class SimpleFileUtil extends ::JObject {
     
 
     function nullOutputStream_0() {
+        if (::SimpleFileUtil.jclinitstate[0] != 3) jclinit(::SimpleFileUtil);
         return ::NullOutputStream.staticGet_NULL_OUTPUT_STREAM();
     }
     
 
     function nullWriter_0() {
+        if (::SimpleFileUtil.jclinitstate[0] != 3) jclinit(::SimpleFileUtil);
         return ::NullWriter.staticGet_NULL_WRITER();
     }
     
 
     function nullReader_0() {
+        if (::SimpleFileUtil.jclinitstate[0] != 3) jclinit(::SimpleFileUtil);
         return ::NullReader.staticGet_NULL_READER();
     }
     
@@ -108,7 +121,7 @@ class SimpleFileUtil extends ::JObject {
         while ((index < size)) {
             startIndex = index;
             while (((index < jint(size - 1)) && (byteArray[index] != jbyte('\n')))) {
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
             if ((includeReturnLine == 0)) {
                 if (((index > 0) && (byteArray[jint(index - 1)] == jbyte('\r')))) {
@@ -119,7 +132,7 @@ class SimpleFileUtil extends ::JObject {
             }
             local s = jnewstring(byteArray, startIndex, (jint(jint(jint(index + includeReturnLine) - returnLine) - startIndex)));
             stringList.add_1(s);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return stringList;
     }

@@ -19,6 +19,7 @@ class CommonStateStrings extends ::JObject {
     static jclassname = "CommonStateStrings";
     static jpackage = "org.allbinary.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonStateStrings"];
     CONTEXT = null;
     FINISH = null;
     CREATE = null;
@@ -48,21 +49,30 @@ class CommonStateStrings extends ::JObject {
     }
 
     function jinit_CommonStateStrings_0() {
+        if (::CommonStateStrings.jclinitstate[0] != 3) jclinit(::CommonStateStrings);
         base.jinit_JObject_0();
         this.initFields_CommonStateStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommonStateStrings.instance" in ::jstatic)) {
-            ::jstatic["CommonStateStrings.instance"] <- null;
-            ::jstatic["CommonStateStrings.instance"] <- ::CommonStateStrings().jinit_CommonStateStrings_0();
+        if (::CommonStateStrings.jclinitstate[0] != 3) {
+            jclinit(::CommonStateStrings);
+            if (!("CommonStateStrings.instance" in ::jstatic)) {
+                ::jstatic["CommonStateStrings.instance"] <- null;
+                ::jstatic["CommonStateStrings.instance"] <- ::CommonStateStrings().jinit_CommonStateStrings_0();
+            }
         }
         return ::jstatic["CommonStateStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonStateStrings.jclinitstate[0] != 3) jclinit(::CommonStateStrings);
         ::jstatic["CommonStateStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CommonStateStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

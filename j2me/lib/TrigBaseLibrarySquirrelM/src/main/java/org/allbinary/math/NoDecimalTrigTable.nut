@@ -19,6 +19,7 @@ class NoDecimalTrigTable extends ::JObject {
     static jclassname = "NoDecimalTrigTable";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoDecimalTrigTable"];
     mathUtil = null;
     noDecimalSin = null;
     noDecimalCos = null;
@@ -33,16 +34,24 @@ class NoDecimalTrigTable extends ::JObject {
         this.SCALE = 10000;
     }
     function staticGet_instance() {
-        if (!("NoDecimalTrigTable.instance" in ::jstatic)) {
-            ::jstatic["NoDecimalTrigTable.instance"] <- null;
-            ::jstatic["NoDecimalTrigTable.instance"] <- ::NoDecimalTrigTable().jinit_NoDecimalTrigTable_0();
+        if (::NoDecimalTrigTable.jclinitstate[0] != 3) {
+            jclinit(::NoDecimalTrigTable);
+            if (!("NoDecimalTrigTable.instance" in ::jstatic)) {
+                ::jstatic["NoDecimalTrigTable.instance"] <- null;
+                ::jstatic["NoDecimalTrigTable.instance"] <- ::NoDecimalTrigTable().jinit_NoDecimalTrigTable_0();
+            }
         }
         return ::jstatic["NoDecimalTrigTable.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoDecimalTrigTable.jclinitstate[0] != 3) jclinit(::NoDecimalTrigTable);
         ::jstatic["NoDecimalTrigTable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NoDecimalTrigTable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@ class NoDecimalTrigTable extends ::JObject {
     
 
     function jinit_NoDecimalTrigTable_0() {
+        if (::NoDecimalTrigTable.jclinitstate[0] != 3) jclinit(::NoDecimalTrigTable);
         base.jinit_JObject_0();
         this.initFields_NoDecimalTrigTable();
         local TOTAL_ANGLE = jint(::AngleFactory.getInstance_0().TOTAL_ANGLE);
@@ -1164,7 +1174,7 @@ class NoDecimalTrigTable extends ::JObject {
         local ratio = ((MAX_VALUE - 1));
         if ((dy != 0)) {
             local dxl = (dx);
-            ratio = ((this.SCALE * dxl) / dy);
+            ratio = ::jldiv((this.SCALE * dxl), dy);
             if (((dx <= 0) && (dy < 0))) {
                 ratio = this.mathUtil.abslong_1(ratio);
             }

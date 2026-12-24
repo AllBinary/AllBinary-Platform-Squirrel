@@ -20,6 +20,7 @@ class MyRandomFactory extends ::JObject {
     static jclassname = "MyRandomFactory";
     static jpackage = "org.allbinary.game.rand";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MyRandomFactory"];
     mathUtil = null;
     rand = null;
 
@@ -28,16 +29,24 @@ class MyRandomFactory extends ::JObject {
         ;
     }
     function staticGet_instance() {
-        if (!("MyRandomFactory.instance" in ::jstatic)) {
-            ::jstatic["MyRandomFactory.instance"] <- null;
-            ::jstatic["MyRandomFactory.instance"] <- ::MyRandomFactory().jinit_MyRandomFactory_0();
+        if (::MyRandomFactory.jclinitstate[0] != 3) {
+            jclinit(::MyRandomFactory);
+            if (!("MyRandomFactory.instance" in ::jstatic)) {
+                ::jstatic["MyRandomFactory.instance"] <- null;
+                ::jstatic["MyRandomFactory.instance"] <- ::MyRandomFactory().jinit_MyRandomFactory_0();
+            }
         }
         return ::jstatic["MyRandomFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::MyRandomFactory.jclinitstate[0] != 3) jclinit(::MyRandomFactory);
         ::jstatic["MyRandomFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::MyRandomFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -46,6 +55,7 @@ class MyRandomFactory extends ::JObject {
     
 
     function jinit_MyRandomFactory_0() {
+        if (::MyRandomFactory.jclinitstate[0] != 3) jclinit(::MyRandomFactory);
         base.jinit_JObject_0();
         this.initFields_MyRandomFactory();
         this.rand = ::Random().jinit_Random_1(::System.currentTimeMillis_0());
@@ -123,6 +133,7 @@ class MyRandomFactory extends ::JObject {
     
 
     function main_1(args) {
+        if (::MyRandomFactory.jclinitstate[0] != 3) jclinit(::MyRandomFactory);
         local randomFactory = ::MyRandomFactory.getInstance_0();
         local stringBuilder = ::StringMaker().jinit_StringMaker_0();
         local commonSeps = ::CommonSeps.getInstance_0();

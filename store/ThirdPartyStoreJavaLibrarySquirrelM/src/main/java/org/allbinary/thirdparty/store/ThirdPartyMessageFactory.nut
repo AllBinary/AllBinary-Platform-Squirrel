@@ -19,6 +19,7 @@ class ThirdPartyMessageFactory extends ::JObject {
     static jclassname = "ThirdPartyMessageFactory";
     static jpackage = "org.allbinary.thirdparty.store";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThirdPartyMessageFactory"];
     AUTHORIZED = null;
     NOT_AUTHORIZED = null;
     LINKAGE_ERROR = null;
@@ -30,21 +31,30 @@ class ThirdPartyMessageFactory extends ::JObject {
     }
 
     function jinit_ThirdPartyMessageFactory_0() {
+        if (::ThirdPartyMessageFactory.jclinitstate[0] != 3) jclinit(::ThirdPartyMessageFactory);
         base.jinit_JObject_0();
         this.initFields_ThirdPartyMessageFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThirdPartyMessageFactory.instance" in ::jstatic)) {
-            ::jstatic["ThirdPartyMessageFactory.instance"] <- null;
-            ::jstatic["ThirdPartyMessageFactory.instance"] <- ::ThirdPartyMessageFactory().jinit_ThirdPartyMessageFactory_0();
+        if (::ThirdPartyMessageFactory.jclinitstate[0] != 3) {
+            jclinit(::ThirdPartyMessageFactory);
+            if (!("ThirdPartyMessageFactory.instance" in ::jstatic)) {
+                ::jstatic["ThirdPartyMessageFactory.instance"] <- null;
+                ::jstatic["ThirdPartyMessageFactory.instance"] <- ::ThirdPartyMessageFactory().jinit_ThirdPartyMessageFactory_0();
+            }
         }
         return ::jstatic["ThirdPartyMessageFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThirdPartyMessageFactory.jclinitstate[0] != 3) jclinit(::ThirdPartyMessageFactory);
         ::jstatic["ThirdPartyMessageFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ThirdPartyMessageFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

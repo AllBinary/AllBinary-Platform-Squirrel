@@ -19,6 +19,7 @@ class UpgradableRTSLayerHudPaintable extends ::SelectionHudPaintable {
     static jclassname = "UpgradableRTSLayerHudPaintable";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UpgradableRTSLayerHudPaintable"];
     PERCENT = null;
     rtsLayer = null;
     costY = 0;
@@ -35,28 +36,36 @@ class UpgradableRTSLayerHudPaintable extends ::SelectionHudPaintable {
     function initFields_UpgradableRTSLayerHudPaintable() {
         this.PERCENT = "%";
         this.rtsLayer = ::CollidableDestroyableDamageableLayer.getNullInstance_0();
-        this.costY = 0;
-        this.costY1 = 0;
-        this.percentCompleteX2 = 0;
-        this.rtsLayerCompositePaintableLateInit = null;
-        this.charHeight = 0;
-        this.charWidth = 0;
-        this.percentComplete = 0;
-        this.percentCompleteX = 0;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.percentCompleteArray = ::CharArrayFactory.getInstance_0().getZeroCharArray_0();
-        this.currentTotalDigits = 0;
+        ;
     }
     function staticGet_instance() {
-        if (!("UpgradableRTSLayerHudPaintable.instance" in ::jstatic)) {
-            ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- null;
-            ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- ::UpgradableRTSLayerHudPaintable().jinit_UpgradableRTSLayerHudPaintable_0();
+        if (::UpgradableRTSLayerHudPaintable.jclinitstate[0] != 3) {
+            jclinit(::UpgradableRTSLayerHudPaintable);
+            if (!("UpgradableRTSLayerHudPaintable.instance" in ::jstatic)) {
+                ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- null;
+                ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- ::UpgradableRTSLayerHudPaintable().jinit_UpgradableRTSLayerHudPaintable_0();
+            }
         }
         return ::jstatic["UpgradableRTSLayerHudPaintable.instance"];
     }
     function staticSet_instance(value) {
+        if (::UpgradableRTSLayerHudPaintable.jclinitstate[0] != 3) jclinit(::UpgradableRTSLayerHudPaintable);
         ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UpgradableRTSLayerHudPaintable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +74,7 @@ class UpgradableRTSLayerHudPaintable extends ::SelectionHudPaintable {
     
 
     function jinit_UpgradableRTSLayerHudPaintable_0() {
+        if (::UpgradableRTSLayerHudPaintable.jclinitstate[0] != 3) jclinit(::UpgradableRTSLayerHudPaintable);
         base.jinit_SelectionHudPaintable_0();
         this.initFields_UpgradableRTSLayerHudPaintable();
         return this;

@@ -19,6 +19,7 @@ class GameFeatureFormUtil extends ::JObject {
     static jclassname = "GameFeatureFormUtil";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameFeatureFormUtil"];
     logUtil = null;
     meUtil = null;
 
@@ -28,21 +29,30 @@ class GameFeatureFormUtil extends ::JObject {
     }
 
     function jinit_GameFeatureFormUtil_0() {
+        if (::GameFeatureFormUtil.jclinitstate[0] != 3) jclinit(::GameFeatureFormUtil);
         base.jinit_JObject_0();
         this.initFields_GameFeatureFormUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameFeatureFormUtil.instance" in ::jstatic)) {
-            ::jstatic["GameFeatureFormUtil.instance"] <- null;
-            ::jstatic["GameFeatureFormUtil.instance"] <- ::GameFeatureFormUtil().jinit_GameFeatureFormUtil_0();
+        if (::GameFeatureFormUtil.jclinitstate[0] != 3) {
+            jclinit(::GameFeatureFormUtil);
+            if (!("GameFeatureFormUtil.instance" in ::jstatic)) {
+                ::jstatic["GameFeatureFormUtil.instance"] <- null;
+                ::jstatic["GameFeatureFormUtil.instance"] <- ::GameFeatureFormUtil().jinit_GameFeatureFormUtil_0();
+            }
         }
         return ::jstatic["GameFeatureFormUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameFeatureFormUtil.jclinitstate[0] != 3) jclinit(::GameFeatureFormUtil);
         ::jstatic["GameFeatureFormUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameFeatureFormUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

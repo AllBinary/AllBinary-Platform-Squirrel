@@ -35,10 +35,10 @@ class VehicleFrictionProperties extends ::FrictionProperties {
     function jinit_VehicleFrictionProperties_4(tireFriction, brakeFriction, airFriction, crashFriction) {
         base.jinit_FrictionProperties_0();
         this.initFields_VehicleFrictionProperties();
-        this.TIRE_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - tireFriction);
-        this.BRAKE_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - brakeFriction);
-        this.AIR_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - airFriction);
-        this.CRASH_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - crashFriction);
+        this.TIRE_FRICTION_NOMINATOR = jint(::FrictionData.getFrictionDenominator_0() - tireFriction);
+        this.BRAKE_FRICTION_NOMINATOR = jint(::FrictionData.getFrictionDenominator_0() - brakeFriction);
+        this.AIR_FRICTION_NOMINATOR = jint(::FrictionData.getFrictionDenominator_0() - airFriction);
+        this.CRASH_FRICTION_NOMINATOR = jint(::FrictionData.getFrictionDenominator_0() - crashFriction);
         return this;
     }
     

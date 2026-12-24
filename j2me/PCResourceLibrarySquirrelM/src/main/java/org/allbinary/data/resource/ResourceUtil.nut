@@ -20,6 +20,7 @@ class ResourceUtil extends ::JObject {
     static jclassname = "ResourceUtil";
     static jpackage = "org.allbinary.data.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ResourceUtil"];
     logUtil = null;
     path = null;
     ext = null;
@@ -30,16 +31,24 @@ class ResourceUtil extends ::JObject {
         this.ext = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     function staticGet_instance() {
-        if (!("ResourceUtil.instance" in ::jstatic)) {
-            ::jstatic["ResourceUtil.instance"] <- null;
-            ::jstatic["ResourceUtil.instance"] <- ::ResourceUtil().jinit_ResourceUtil_0();
+        if (::ResourceUtil.jclinitstate[0] != 3) {
+            jclinit(::ResourceUtil);
+            if (!("ResourceUtil.instance" in ::jstatic)) {
+                ::jstatic["ResourceUtil.instance"] <- null;
+                ::jstatic["ResourceUtil.instance"] <- ::ResourceUtil().jinit_ResourceUtil_0();
+            }
         }
         return ::jstatic["ResourceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ResourceUtil.jclinitstate[0] != 3) jclinit(::ResourceUtil);
         ::jstatic["ResourceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ResourceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -48,6 +57,7 @@ class ResourceUtil extends ::JObject {
     
 
     function jinit_ResourceUtil_0() {
+        if (::ResourceUtil.jclinitstate[0] != 3) jclinit(::ResourceUtil);
         base.jinit_JObject_0();
         this.initFields_ResourceUtil();
         return this;

@@ -19,6 +19,7 @@ class ImageCopyUtil extends ::JObject {
     static jclassname = "ImageCopyUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageCopyUtil"];
     logUtil = null;
     commonStrings = null;
     imageCreationUtil = null;
@@ -37,16 +38,24 @@ class ImageCopyUtil extends ::JObject {
         this.NO_COPY = "J2ME does not need to copy images after initial loading";
     }
     function staticGet_instance() {
-        if (!("ImageCopyUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageCopyUtil.instance"] <- null;
-            ::jstatic["ImageCopyUtil.instance"] <- ::ImageCopyUtil().jinit_ImageCopyUtil_0();
+        if (::ImageCopyUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageCopyUtil);
+            if (!("ImageCopyUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageCopyUtil.instance"] <- null;
+                ::jstatic["ImageCopyUtil.instance"] <- ::ImageCopyUtil().jinit_ImageCopyUtil_0();
+            }
         }
         return ::jstatic["ImageCopyUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageCopyUtil.jclinitstate[0] != 3) jclinit(::ImageCopyUtil);
         ::jstatic["ImageCopyUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageCopyUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@ class ImageCopyUtil extends ::JObject {
     
 
     function jinit_ImageCopyUtil_0() {
+        if (::ImageCopyUtil.jclinitstate[0] != 3) jclinit(::ImageCopyUtil);
         base.jinit_JObject_0();
         this.initFields_ImageCopyUtil();
         return this;
@@ -86,8 +96,8 @@ class ImageCopyUtil extends ::JObject {
             this.logUtil.put_4(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, ::Exception().jinit_Exception_0());
             return originalImage;
         }
-        local newWidth = jint(((originalImage.getWidth_0() * canvasScale)));
-        local newHeight = jint(((originalImage.getHeight_0() * canvasScale)));
+        local newWidth = jd2i((jtofloat(jtofloat(originalImage.getWidth_0()) * canvasScale)));
+        local newHeight = jd2i((jtofloat(jtofloat(originalImage.getHeight_0()) * canvasScale)));
         if (resize) {
             if ((newWidth < newHeight)) {
                 newWidth = newHeight;
@@ -98,8 +108,8 @@ class ImageCopyUtil extends ::JObject {
         }
         local image = this.imageCreationUtil.createImageWH_2(newWidth, newHeight);
         if (image.isMutable_0()) {
-            local halfWidthDelta = (((newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = (((newHeight - originalImage.getHeight_0())) / 2);
+            local halfWidthDelta = ((jint(newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = ((jint(newHeight - originalImage.getHeight_0())) / 2);
             local graphics = image.getGraphics_0();
             graphics.drawImage_4(originalImage, halfWidthDelta, halfHeightDelta, this.anchor);
             return image;

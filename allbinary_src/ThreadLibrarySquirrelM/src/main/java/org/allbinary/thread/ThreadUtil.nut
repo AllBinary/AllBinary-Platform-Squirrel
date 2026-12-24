@@ -19,6 +19,7 @@ class ThreadUtil extends ::JObject {
     static jclassname = "ThreadUtil";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThreadUtil"];
     logUtil = null;
     JOIN = null;
 
@@ -28,21 +29,30 @@ class ThreadUtil extends ::JObject {
     }
 
     function jinit_ThreadUtil_0() {
+        if (::ThreadUtil.jclinitstate[0] != 3) jclinit(::ThreadUtil);
         base.jinit_JObject_0();
         this.initFields_ThreadUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThreadUtil.instance" in ::jstatic)) {
-            ::jstatic["ThreadUtil.instance"] <- null;
-            ::jstatic["ThreadUtil.instance"] <- ::ThreadUtil().jinit_ThreadUtil_0();
+        if (::ThreadUtil.jclinitstate[0] != 3) {
+            jclinit(::ThreadUtil);
+            if (!("ThreadUtil.instance" in ::jstatic)) {
+                ::jstatic["ThreadUtil.instance"] <- null;
+                ::jstatic["ThreadUtil.instance"] <- ::ThreadUtil().jinit_ThreadUtil_0();
+            }
         }
         return ::jstatic["ThreadUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThreadUtil.jclinitstate[0] != 3) jclinit(::ThreadUtil);
         ::jstatic["ThreadUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ThreadUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@ class WaypointCellPositionHistory extends ::JObject {
     static jclassname = "WaypointCellPositionHistory";
     static jpackage = "org.allbinary.game.layer.waypoint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WaypointCellPositionHistory"];
     positionList = null;
     layerList = null;
 
@@ -28,21 +29,30 @@ class WaypointCellPositionHistory extends ::JObject {
     }
 
     function jinit_WaypointCellPositionHistory_0() {
+        if (::WaypointCellPositionHistory.jclinitstate[0] != 3) jclinit(::WaypointCellPositionHistory);
         base.jinit_JObject_0();
         this.initFields_WaypointCellPositionHistory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("WaypointCellPositionHistory.SINGLETON" in ::jstatic)) {
-            ::jstatic["WaypointCellPositionHistory.SINGLETON"] <- null;
-            ::jstatic["WaypointCellPositionHistory.SINGLETON"] <- ::WaypointCellPositionHistory().jinit_WaypointCellPositionHistory_0();
+        if (::WaypointCellPositionHistory.jclinitstate[0] != 3) {
+            jclinit(::WaypointCellPositionHistory);
+            if (!("WaypointCellPositionHistory.SINGLETON" in ::jstatic)) {
+                ::jstatic["WaypointCellPositionHistory.SINGLETON"] <- null;
+                ::jstatic["WaypointCellPositionHistory.SINGLETON"] <- ::WaypointCellPositionHistory().jinit_WaypointCellPositionHistory_0();
+            }
         }
         return ::jstatic["WaypointCellPositionHistory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::WaypointCellPositionHistory.jclinitstate[0] != 3) jclinit(::WaypointCellPositionHistory);
         ::jstatic["WaypointCellPositionHistory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::WaypointCellPositionHistory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

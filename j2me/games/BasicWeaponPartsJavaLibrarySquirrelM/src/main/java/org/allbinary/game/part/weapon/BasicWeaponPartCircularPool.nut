@@ -19,6 +19,7 @@ class BasicWeaponPartCircularPool extends ::JObject {
     static jclassname = "BasicWeaponPartCircularPool";
     static jpackage = "org.allbinary.game.part.weapon";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicWeaponPartCircularPool"];
     basicWeaponPart = null;
 
     function initFields_BasicWeaponPartCircularPool() {
@@ -26,21 +27,30 @@ class BasicWeaponPartCircularPool extends ::JObject {
     }
 
     function jinit_BasicWeaponPartCircularPool_0() {
+        if (::BasicWeaponPartCircularPool.jclinitstate[0] != 3) jclinit(::BasicWeaponPartCircularPool);
         base.jinit_JObject_0();
         this.initFields_BasicWeaponPartCircularPool();
         return this;
     }
     function staticGet_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL() {
-        if (!("BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL" in ::jstatic)) {
-            ::jstatic["BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"] <- null;
-            ::jstatic["BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"] <- ::BasicWeaponPartCircularPool().jinit_BasicWeaponPartCircularPool_0();
+        if (::BasicWeaponPartCircularPool.jclinitstate[0] != 3) {
+            jclinit(::BasicWeaponPartCircularPool);
+            if (!("BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL" in ::jstatic)) {
+                ::jstatic["BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"] <- null;
+                ::jstatic["BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"] <- ::BasicWeaponPartCircularPool().jinit_BasicWeaponPartCircularPool_0();
+            }
         }
         return ::jstatic["BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"];
     }
     function staticSet_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(value) {
+        if (::BasicWeaponPartCircularPool.jclinitstate[0] != 3) jclinit(::BasicWeaponPartCircularPool);
         ::jstatic["BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicWeaponPartCircularPool, ["NULL_BASIC_WEAPON_PART_CIRCULAR_POOL"]);
+    }
     
 
     function init_1(basicWeaponPartFactoryInterface) {

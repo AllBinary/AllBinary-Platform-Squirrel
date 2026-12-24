@@ -76,7 +76,7 @@ class LicenseServerInitFileUtil extends ::JObject {
                     break;
                 }
                 fileOutputStream.write_1(b);
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
             this.logUtil.putF_3(("Wrote Bytes: " + jstr(index)), this, this.commonStrings.INIT);
             fileOutputStream.flush_0();

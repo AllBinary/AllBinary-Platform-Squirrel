@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
 
-class NullJ2SEControl extends ::Control {
+class NullJ2SEControl extends ::SampledControl {
     static jclassname = "NullJ2SEControl";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
@@ -25,7 +25,7 @@ class NullJ2SEControl extends ::Control {
     
 
     function jinit_NullJ2SEControl_1(type) {
-        base.jinit_Control_1(type);
+        base.jinit_SampledControl_1(type);
         this.initFields_NullJ2SEControl();
         return this;
     }

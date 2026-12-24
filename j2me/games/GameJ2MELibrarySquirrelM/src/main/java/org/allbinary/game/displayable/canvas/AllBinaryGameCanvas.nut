@@ -124,17 +124,17 @@ class AllBinaryGameCanvas extends ::RunnableCanvas {
         this.endLevelIntermissionInterface = ::Intermission().jinit_Intermission_0();
         this.gameLayerManager = ::AllBinaryGameLayerManager.getNullInstance_0();
         this.gameState = this.gameStateFactory.NO_GAME_STATE;
-        this.gameOver = false;
-        this.initialized = false;
+        ;
+        ;
         this.gameStateTimeHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(0);
         ;
-        this.highScoreSubmitted = false;
+        ;
         this.realHighScoresPaintable = ::HighScoresPaintable().jinit_HighScoresPaintable_0();
         this.highScoresPaintable = ::NullPaintable.getInstance_0();
         this.localPlayerGameInputList = ::BasicArrayListD().jinit_BasicArrayListD_0();
-        this.isCheating = false;
+        ;
         this.hashtable = this.stdUtil.NULL_TABLE;
-        this.isSingleKeyRepeatableProcessing = false;
+        ;
         this.gameInitializationInterfaceFactoryInterface = ::BasicBuildGameInitializerFactory.staticGet_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY();
         this.touchButtonsPaintable = ::NullPaintable.getInstance_0();
         this.touchPaintable = ::NullPaintable.getInstance_0();
@@ -152,7 +152,7 @@ class AllBinaryGameCanvas extends ::RunnableCanvas {
         this.mainStateProcessor = ::Processor.getInstance_0();
         this.processGameProcessor = ::Processor.getInstance_0();
         ;
-        this.startLevel = 0;
+        ;
         this.mainMenuInputProcessor = ::NoMenuInputProcessor.getInstance_0();
         this.popupMenuInputProcessor = ::NoMenuInputProcessor.getInstance_0();
         this.menuInputProcessor = ::NoMenuInputProcessor.getInstance_0();
@@ -170,10 +170,10 @@ class AllBinaryGameCanvas extends ::RunnableCanvas {
         this.screenCapture = ::ScreenCaptureFactory.getInstance_0();
         this.basicMotionGesturesHandler = ::BasicMotionGesturesHandler.getInstance_0();
         this.gameKeyEventHandler = ::GameKeyEventHandler.getInstance_0();
-        this.gameBehavior = null;
-        this.menuBehavior = null;
+        ;
+        ;
         this.progressPaintable = ::ProgressCanvasFactory.getLazyInstance_0();
-        this.fontHeightP = 0;
+        ;
         this.gameCanvasStartListener = ::NullDemoPaintable.staticGet_NULL_DEMO_PAINTABLE();
         this.rawGameInputProcessor = ::GameCanvasInputProcessor().jinit_GameCanvasInputProcessor_1(this);
         this.rawInputProcessor = ::FormInputProcessor().jinit_FormInputProcessor_1(this);
@@ -940,7 +940,7 @@ class AllBinaryGameCanvas extends ::RunnableCanvas {
     }
     
 
-    function draw_1(graphics) {
+    function draw_1_jGraphics_(graphics) {
         this.colorFillPaintable.paint_1(graphics);
         this.basicSetColorUtil.setBasicColorP_2(graphics, this.gameLayerManager.getForegroundBasicColor_0());
         this.gameSpecificPaintable.paint_1(graphics);
@@ -955,7 +955,7 @@ class AllBinaryGameCanvas extends ::RunnableCanvas {
     function paint_1(graphics) {
         this.myFontProcessor.process_1(graphics);
         this.baseGameStatistics.nextRefresh_0();
-        this.draw_1(graphics);
+        this.draw_1_jGraphics_(graphics);
         this.menuPaintable.paint_1(graphics);
         this.progressPaintable.paint_1(graphics);
     }

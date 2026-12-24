@@ -19,6 +19,7 @@ class RaceTrackAdjacentDropCellPositionGenerator extends ::RaceTrackDropCellPosi
     static jclassname = "RaceTrackAdjacentDropCellPositionGenerator";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackAdjacentDropCellPositionGenerator"];
     layerCoveringCellPositionsUtil = null;
     groupCommonFactory = null;
     surroundingCellPositions = null;
@@ -33,16 +34,24 @@ class RaceTrackAdjacentDropCellPositionGenerator extends ::RaceTrackDropCellPosi
         this.geographicMapDirectionUtil = ::GeographicMapDirectionUtil.getInstance_0();
     }
     function staticGet_SINGLETON() {
-        if (!("RaceTrackAdjacentDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
-            ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- null;
-            ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackAdjacentDropCellPositionGenerator().jinit_RaceTrackAdjacentDropCellPositionGenerator_0();
+        if (::RaceTrackAdjacentDropCellPositionGenerator.jclinitstate[0] != 3) {
+            jclinit(::RaceTrackAdjacentDropCellPositionGenerator);
+            if (!("RaceTrackAdjacentDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
+                ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- null;
+                ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackAdjacentDropCellPositionGenerator().jinit_RaceTrackAdjacentDropCellPositionGenerator_0();
+            }
         }
         return ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RaceTrackAdjacentDropCellPositionGenerator.jclinitstate[0] != 3) jclinit(::RaceTrackAdjacentDropCellPositionGenerator);
         ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::RaceTrackAdjacentDropCellPositionGenerator, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@ class RaceTrackAdjacentDropCellPositionGenerator extends ::RaceTrackDropCellPosi
     
 
     function jinit_RaceTrackAdjacentDropCellPositionGenerator_0() {
+        if (::RaceTrackAdjacentDropCellPositionGenerator.jclinitstate[0] != 3) jclinit(::RaceTrackAdjacentDropCellPositionGenerator);
         base.jinit_RaceTrackDropCellPositionGenerator_0();
         this.initFields_RaceTrackAdjacentDropCellPositionGenerator();
         return this;
@@ -68,7 +78,7 @@ class RaceTrackAdjacentDropCellPositionGenerator extends ::RaceTrackDropCellPosi
         local raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory_0();
         local geographicMapCellPosition = null;
         local raceTrackGeographicMapCellType = null;
-        for (local index = this.surroundingCellPositions.len(); (--index >= 0); ) {
+        for (local index = this.surroundingCellPositions.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapCellPosition = this.surroundingCellPositions[index];
             raceTrackGeographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt_1(geographicMapCellPosition);
             if (!raceTrackGeographicMapCellTypeFactory.isPath_1(raceTrackGeographicMapCellType)) {
@@ -112,7 +122,7 @@ class RaceTrackAdjacentDropCellPositionGenerator extends ::RaceTrackDropCellPosi
                 return;
             }
             local geographicMapCellType = null;
-            for (local index2 = list.size_0(); (--index2 >= 0); ) {
+            for (local index2 = list.size_0(); ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 geographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt_1(list.get_1(index2));
                 if (this.raceTrackGeographicMapCellTypeFactory.isPath_1(geographicMapCellType)) {
                     return;

@@ -19,29 +19,39 @@ class TouchScreenFactory extends ::JObject {
     static jclassname = "TouchScreenFactory";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchScreenFactory"];
     multiTouch = false;
     touch = false;
     touchScreenType = null;
 
     function initFields_TouchScreenFactory() {
-        this.multiTouch = false;
-        this.touch = false;
+        ;
+        ;
         this.touchScreenType = ::TouchScreenTypesFactory.getInstance_0().NOTOUCH;
     }
     function staticGet_SINGLETON() {
-        if (!("TouchScreenFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["TouchScreenFactory.SINGLETON"] <- null;
-            ::jstatic["TouchScreenFactory.SINGLETON"] <- ::TouchScreenFactory().jinit_TouchScreenFactory_0();
+        if (::TouchScreenFactory.jclinitstate[0] != 3) {
+            jclinit(::TouchScreenFactory);
+            if (!("TouchScreenFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["TouchScreenFactory.SINGLETON"] <- null;
+                ::jstatic["TouchScreenFactory.SINGLETON"] <- ::TouchScreenFactory().jinit_TouchScreenFactory_0();
+            }
         }
         return ::jstatic["TouchScreenFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::TouchScreenFactory.jclinitstate[0] != 3) jclinit(::TouchScreenFactory);
         ::jstatic["TouchScreenFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TouchScreenFactory, ["SINGLETON"]);
+    }
     
 
     function jinit_TouchScreenFactory_0() {
+        if (::TouchScreenFactory.jclinitstate[0] != 3) jclinit(::TouchScreenFactory);
         base.jinit_JObject_0();
         this.initFields_TouchScreenFactory();
         return this;

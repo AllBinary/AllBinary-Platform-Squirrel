@@ -19,6 +19,7 @@ class OpenGLCapabilities extends ::JObject {
     static jclassname = "OpenGLCapabilities";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLCapabilities"];
     logUtil = null;
     CUSTOM_GL_SURFACE_VIEW = false;
     stringUtil = null;
@@ -61,7 +62,7 @@ class OpenGLCapabilities extends ::JObject {
         this.glRenderer = this.stringUtil.EMPTY_STRING;
         this.glVendor = this.stringUtil.EMPTY_STRING;
         this.glExtensions = this.stringUtil.EMPTY_STRING;
-        this.possiblyAccelerated = false;
+        ;
         this.acceleratedString = this.stringUtil.EMPTY_STRING;
         this.maxTextureSize = 64;
         this.VERSION_1_0 = "1.0";
@@ -76,23 +77,31 @@ class OpenGLCapabilities extends ::JObject {
         this.GL_EXT_GPU_SHADER4 = "GL_EXT_gpu_shader4";
         this.glVersion = this.glVersionString;
         this.glInstanceVersion = this.VERSION_UNK;
-        this.glExtensionDrawTexture = false;
-        this.glThreedDrawTexture = false;
-        this.glExtensionGPUShader4 = false;
-        this.glExtensionGPUShader100 = false;
-        this.vertexBufferObjectSupport = false;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
-        if (!("OpenGLCapabilities.instance" in ::jstatic)) {
-            ::jstatic["OpenGLCapabilities.instance"] <- null;
-            ::jstatic["OpenGLCapabilities.instance"] <- ::OpenGLCapabilities().jinit_OpenGLCapabilities_0();
+        if (::OpenGLCapabilities.jclinitstate[0] != 3) {
+            jclinit(::OpenGLCapabilities);
+            if (!("OpenGLCapabilities.instance" in ::jstatic)) {
+                ::jstatic["OpenGLCapabilities.instance"] <- null;
+                ::jstatic["OpenGLCapabilities.instance"] <- ::OpenGLCapabilities().jinit_OpenGLCapabilities_0();
+            }
         }
         return ::jstatic["OpenGLCapabilities.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLCapabilities.jclinitstate[0] != 3) jclinit(::OpenGLCapabilities);
         ::jstatic["OpenGLCapabilities.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLCapabilities, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -101,6 +110,7 @@ class OpenGLCapabilities extends ::JObject {
     
 
     function jinit_OpenGLCapabilities_0() {
+        if (::OpenGLCapabilities.jclinitstate[0] != 3) jclinit(::OpenGLCapabilities);
         base.jinit_JObject_0();
         this.initFields_OpenGLCapabilities();
         return this;
@@ -125,7 +135,8 @@ class OpenGLCapabilities extends ::JObject {
             local stringBuffer = ::StringMaker().jinit_StringMaker_0();
             this.glVersionString = gl.glGetString_1(::GL10.staticGet_GL_VERSION());
             local GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
-            this.glShaderVersionString = gl.glGetString_1(GL_SHADING_LANGUAGE_VERSION);
+            local fixedES = ((this.glVersionString != null) && (((this.glVersionString.startsWith_1("OpenGL ES-CM 1.") || this.glVersionString.startsWith_1("OpenGL ES-CL 1.")) || this.glVersionString.startsWith_1("OpenGL ES 1."))));
+            this.glShaderVersionString = (fixedES ? null : gl.glGetString_1(GL_SHADING_LANGUAGE_VERSION));
             if ((this.glShaderVersionString == null)) {
                 this.glShaderVersionString = this.stringUtil.EMPTY_STRING;
             }
@@ -178,6 +189,14 @@ class OpenGLCapabilities extends ::JObject {
                 this.glVersion = this.VERSION_1_0;
             } else if ((this.glVersionString.indexOf_1(" 1.1") >= 0)) {
                 this.glVersion = this.VERSION_1_1;
+            } else if (this.glVersionString.startsWith_1("OpenGL ES 2.0")) {
+                this.glVersion = this.VERSION_2_0;
+            } else if (this.glVersionString.startsWith_1("OpenGL ES 3.0")) {
+                this.glVersion = this.VERSION_3_0;
+            } else if (this.glVersionString.startsWith_1("OpenGL ES 3.1")) {
+                this.glVersion = this.VERSION_3_1;
+            } else if (this.glVersionString.startsWith_1("OpenGL ES 3.2")) {
+                this.glVersion = this.VERSION_3_2;
             } else {
                 this.glVersion = this.VERSION_UNK;
             }

@@ -19,29 +19,40 @@ class PropertyInitUtil extends ::JObject {
     static jclassname = "PropertyInitUtil";
     static jpackage = "org.allbinary.logic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PropertyInitUtil"];
 
     function initFields_PropertyInitUtil() {
     }
 
     function jinit_PropertyInitUtil_0() {
+        if (::PropertyInitUtil.jclinitstate[0] != 3) jclinit(::PropertyInitUtil);
         base.jinit_JObject_0();
         this.initFields_PropertyInitUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PropertyInitUtil.instance" in ::jstatic)) {
-            ::jstatic["PropertyInitUtil.instance"] <- null;
-            ::jstatic["PropertyInitUtil.instance"] <- ::PropertyInitUtil().jinit_PropertyInitUtil_0();
+        if (::PropertyInitUtil.jclinitstate[0] != 3) {
+            jclinit(::PropertyInitUtil);
+            if (!("PropertyInitUtil.instance" in ::jstatic)) {
+                ::jstatic["PropertyInitUtil.instance"] <- null;
+                ::jstatic["PropertyInitUtil.instance"] <- ::PropertyInitUtil().jinit_PropertyInitUtil_0();
+            }
         }
         return ::jstatic["PropertyInitUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PropertyInitUtil.jclinitstate[0] != 3) jclinit(::PropertyInitUtil);
         ::jstatic["PropertyInitUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PropertyInitUtil, ["instance"]);
+    }
     
 
     function getInstance_1(value) {
+        if (::PropertyInitUtil.jclinitstate[0] != 3) jclinit(::PropertyInitUtil);
         local commonStrings = ::CommonStrings.getInstance_0();
         local logUtil = ::LogUtil.getInstance_0();
         logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1("PropertyInitUtil: ").appendint_1(value).toString_0(), logUtil, commonStrings.CONSTRUCTOR);

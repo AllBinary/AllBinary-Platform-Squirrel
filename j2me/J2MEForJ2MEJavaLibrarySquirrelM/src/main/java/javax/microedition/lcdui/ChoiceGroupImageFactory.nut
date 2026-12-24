@@ -19,6 +19,7 @@ class ChoiceGroupImageFactory extends ::JObject {
     static jclassname = "ChoiceGroupImageFactory";
     static jpackage = "javax.microedition.lcdui";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ChoiceGroupImageFactory"];
     multiOff = null;
     multiOn = null;
     radioOff = null;
@@ -52,21 +53,30 @@ class ChoiceGroupImageFactory extends ::JObject {
     }
 
     function jinit_ChoiceGroupImageFactory_0() {
+        if (::ChoiceGroupImageFactory.jclinitstate[0] != 3) jclinit(::ChoiceGroupImageFactory);
         base.jinit_JObject_0();
         this.initFields_ChoiceGroupImageFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ChoiceGroupImageFactory.instance" in ::jstatic)) {
-            ::jstatic["ChoiceGroupImageFactory.instance"] <- null;
-            ::jstatic["ChoiceGroupImageFactory.instance"] <- ::ChoiceGroupImageFactory().jinit_ChoiceGroupImageFactory_0();
+        if (::ChoiceGroupImageFactory.jclinitstate[0] != 3) {
+            jclinit(::ChoiceGroupImageFactory);
+            if (!("ChoiceGroupImageFactory.instance" in ::jstatic)) {
+                ::jstatic["ChoiceGroupImageFactory.instance"] <- null;
+                ::jstatic["ChoiceGroupImageFactory.instance"] <- ::ChoiceGroupImageFactory().jinit_ChoiceGroupImageFactory_0();
+            }
         }
         return ::jstatic["ChoiceGroupImageFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ChoiceGroupImageFactory.jclinitstate[0] != 3) jclinit(::ChoiceGroupImageFactory);
         ::jstatic["ChoiceGroupImageFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ChoiceGroupImageFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

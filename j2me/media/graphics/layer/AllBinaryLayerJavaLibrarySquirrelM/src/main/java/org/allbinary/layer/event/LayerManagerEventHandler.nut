@@ -19,6 +19,7 @@ class LayerManagerEventHandler extends ::BasicEventHandler {
     static jclassname = "LayerManagerEventHandler";
     static jpackage = "org.allbinary.layer.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerManagerEventHandler"];
     list = null;
     CREATE = null;
     DELETE = null;
@@ -29,16 +30,24 @@ class LayerManagerEventHandler extends ::BasicEventHandler {
         this.DELETE = "Delete";
     }
     function staticGet_instance() {
-        if (!("LayerManagerEventHandler.instance" in ::jstatic)) {
-            ::jstatic["LayerManagerEventHandler.instance"] <- null;
-            ::jstatic["LayerManagerEventHandler.instance"] <- ::LayerManagerEventHandler().jinit_LayerManagerEventHandler_0();
+        if (::LayerManagerEventHandler.jclinitstate[0] != 3) {
+            jclinit(::LayerManagerEventHandler);
+            if (!("LayerManagerEventHandler.instance" in ::jstatic)) {
+                ::jstatic["LayerManagerEventHandler.instance"] <- null;
+                ::jstatic["LayerManagerEventHandler.instance"] <- ::LayerManagerEventHandler().jinit_LayerManagerEventHandler_0();
+            }
         }
         return ::jstatic["LayerManagerEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerManagerEventHandler.jclinitstate[0] != 3) jclinit(::LayerManagerEventHandler);
         ::jstatic["LayerManagerEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LayerManagerEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@ class LayerManagerEventHandler extends ::BasicEventHandler {
     
 
     function jinit_LayerManagerEventHandler_0() {
+        if (::LayerManagerEventHandler.jclinitstate[0] != 3) jclinit(::LayerManagerEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_LayerManagerEventHandler();
         return this;
@@ -73,7 +83,7 @@ class LayerManagerEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local layerManagerEventListener = this.list.objectArray[index];
                 layerManagerEventListener.onCreateLayerManagerEvent_1(eventObject);
@@ -92,7 +102,7 @@ class LayerManagerEventHandler extends ::BasicEventHandler {
     
 
     function fireDeleteEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local layerManagerEventListener = this.list.objectArray[index];
                 layerManagerEventListener.onDeleteLayerManagerEvent_1(eventObject);
@@ -124,7 +134,7 @@ class LayerManagerEventHandler extends ::BasicEventHandler {
                     throw jcaught2;
                 }
             }
-            listenerIndex++;
+            listenerIndex += (listenerIndex != 2147483647 ? 1 : -4294967295);
         }
     }
     

@@ -31,7 +31,7 @@ class ImageArrayBaseRotationAnimation extends ::RotationAnimation {
         ;
         this.imageArray = ::NullImage.staticGet_NULL_IMAGE_ARRAY();
         ;
-        this.totalFrames = 0;
+        ;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
     }
     

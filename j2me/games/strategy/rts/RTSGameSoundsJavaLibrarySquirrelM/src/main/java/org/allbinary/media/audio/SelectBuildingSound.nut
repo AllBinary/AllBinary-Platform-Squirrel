@@ -18,23 +18,33 @@ class SelectBuildingSound extends ::CompositeSound {
     static jclassname = "SelectBuildingSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SelectBuildingSound"];
 
     function initFields_SelectBuildingSound() {
     }
     function staticGet_soundInterface() {
-        if (!("SelectBuildingSound.soundInterface" in ::jstatic)) {
-            ::jstatic["SelectBuildingSound.soundInterface"] <- null;
-            ::jstatic["SelectBuildingSound.soundInterface"] <- ::SelectBuildingSound().jinit_SelectBuildingSound_0();
+        if (::SelectBuildingSound.jclinitstate[0] != 3) {
+            jclinit(::SelectBuildingSound);
+            if (!("SelectBuildingSound.soundInterface" in ::jstatic)) {
+                ::jstatic["SelectBuildingSound.soundInterface"] <- null;
+                ::jstatic["SelectBuildingSound.soundInterface"] <- ::SelectBuildingSound().jinit_SelectBuildingSound_0();
+            }
         }
         return ::jstatic["SelectBuildingSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::SelectBuildingSound.jclinitstate[0] != 3) jclinit(::SelectBuildingSound);
         ::jstatic["SelectBuildingSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SelectBuildingSound, ["soundInterface"]);
+    }
     
 
     function jinit_SelectBuildingSound_0() {
+        if (::SelectBuildingSound.jclinitstate[0] != 3) jclinit(::SelectBuildingSound);
         base.jinit_CompositeSound_1("resource:/wav/select_building.wav");
         this.initFields_SelectBuildingSound();
         return this;

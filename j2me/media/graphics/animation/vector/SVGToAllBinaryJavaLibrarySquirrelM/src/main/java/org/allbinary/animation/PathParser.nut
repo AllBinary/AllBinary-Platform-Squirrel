@@ -31,9 +31,9 @@ class PathParser extends ::JObject {
                     tokens.add_1(sb.toString_0());
                     sb.setLength_1(0);
                 }
-                tokens.add_1(::String.valueOf_1(c));
+                tokens.add_1(::String.valueOf_1(jcharstr(c)));
             } else {
-                sb.append_1(c);
+                sb.append_1(jcharstr(c));
             }
         }
         if ((sb.length_0() > 0)) {
@@ -70,7 +70,7 @@ class PathParser extends ::JObject {
                 startY = y;
                 outX[count[0]] = curX;
                 outY[count[0]] = curY;
-                count[0]++;
+                count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
             } else if (((cmd == 'L') || (cmd == 'l'))) {
                 local x = fixedPoint.toFixed_1(::Double.parseDouble_1(tokens[idx++]));
                 local y = fixedPoint.toFixed_1(::Double.parseDouble_1(tokens[idx++]));
@@ -82,7 +82,7 @@ class PathParser extends ::JObject {
                 curY = y;
                 outX[count[0]] = curX;
                 outY[count[0]] = curY;
-                count[0]++;
+                count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
             } else if (((cmd == 'V') || (cmd == 'v'))) {
                 local y = fixedPoint.toFixed_1(::Double.parseDouble_1(tokens[idx++]));
                 if ((cmd == 'v')) {
@@ -91,7 +91,7 @@ class PathParser extends ::JObject {
                 curY = y;
                 outX[count[0]] = curX;
                 outY[count[0]] = curY;
-                count[0]++;
+                count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
             } else if (((cmd == 'C') || (cmd == 'c'))) {
                 local x1 = fixedPoint.toFixed_1(::Double.parseDouble_1(tokens[idx++]));
                 local y1 = fixedPoint.toFixed_1(::Double.parseDouble_1(tokens[idx++]));
@@ -115,7 +115,7 @@ class PathParser extends ::JObject {
                 curY = startY;
                 outX[count[0]] = curX;
                 outY[count[0]] = curY;
-                count[0]++;
+                count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
             }
             while (((idx < tokens.len()) && !::PathParser.isCommand_1(tokens[idx]))) {
                 if (((((cmd == 'M') || (cmd == 'm')) || (cmd == 'L')) || (cmd == 'l'))) {
@@ -129,7 +129,7 @@ class PathParser extends ::JObject {
                     curY = y;
                     outX[count[0]] = curX;
                     outY[count[0]] = curY;
-                    count[0]++;
+                    count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
                 } else if (((cmd == 'V') || (cmd == 'v'))) {
                     local y = fixedPoint.toFixed_1(::Double.parseDouble_1(tokens[idx++]));
                     if ((cmd == 'v')) {
@@ -138,7 +138,7 @@ class PathParser extends ::JObject {
                     curY = y;
                     outX[count[0]] = curX;
                     outY[count[0]] = curY;
-                    count[0]++;
+                    count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
                 }
             }
         }

@@ -19,20 +19,29 @@ class TouchButtonTurnRightResource extends ::TouchButtonResource {
     static jclassname = "TouchButtonTurnRightResource";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchButtonTurnRightResource"];
 
     function initFields_TouchButtonTurnRightResource() {
     }
     function staticGet_instance() {
-        if (!("TouchButtonTurnRightResource.instance" in ::jstatic)) {
-            ::jstatic["TouchButtonTurnRightResource.instance"] <- null;
-            ::jstatic["TouchButtonTurnRightResource.instance"] <- ::TouchButtonTurnRightResource().jinit_TouchButtonTurnRightResource_0();
+        if (::TouchButtonTurnRightResource.jclinitstate[0] != 3) {
+            jclinit(::TouchButtonTurnRightResource);
+            if (!("TouchButtonTurnRightResource.instance" in ::jstatic)) {
+                ::jstatic["TouchButtonTurnRightResource.instance"] <- null;
+                ::jstatic["TouchButtonTurnRightResource.instance"] <- ::TouchButtonTurnRightResource().jinit_TouchButtonTurnRightResource_0();
+            }
         }
         return ::jstatic["TouchButtonTurnRightResource.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchButtonTurnRightResource.jclinitstate[0] != 3) jclinit(::TouchButtonTurnRightResource);
         ::jstatic["TouchButtonTurnRightResource.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TouchButtonTurnRightResource, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class TouchButtonTurnRightResource extends ::TouchButtonResource {
     
 
     function jinit_TouchButtonTurnRightResource_0() {
+        if (::TouchButtonTurnRightResource.jclinitstate[0] != 3) jclinit(::TouchButtonTurnRightResource);
         base.jinit_TouchButtonResource_2("/touch_button_turn_right_arrow_64_by_64.png", "/touch_button_turn_right_arrow_hint_64_by_64.png");
         this.initFields_TouchButtonTurnRightResource();
         return this;

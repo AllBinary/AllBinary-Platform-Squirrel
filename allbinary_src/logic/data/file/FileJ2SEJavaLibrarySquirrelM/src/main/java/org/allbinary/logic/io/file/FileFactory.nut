@@ -19,26 +19,36 @@ class FileFactory extends ::JObject {
     static jclassname = "FileFactory";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileFactory"];
 
     function initFields_FileFactory() {
     }
 
     function jinit_FileFactory_0() {
+        if (::FileFactory.jclinitstate[0] != 3) jclinit(::FileFactory);
         base.jinit_JObject_0();
         this.initFields_FileFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("FileFactory.instance" in ::jstatic)) {
-            ::jstatic["FileFactory.instance"] <- null;
-            ::jstatic["FileFactory.instance"] <- ::FileFactory().jinit_FileFactory_0();
+        if (::FileFactory.jclinitstate[0] != 3) {
+            jclinit(::FileFactory);
+            if (!("FileFactory.instance" in ::jstatic)) {
+                ::jstatic["FileFactory.instance"] <- null;
+                ::jstatic["FileFactory.instance"] <- ::FileFactory().jinit_FileFactory_0();
+            }
         }
         return ::jstatic["FileFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileFactory.jclinitstate[0] != 3) jclinit(::FileFactory);
         ::jstatic["FileFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::FileFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

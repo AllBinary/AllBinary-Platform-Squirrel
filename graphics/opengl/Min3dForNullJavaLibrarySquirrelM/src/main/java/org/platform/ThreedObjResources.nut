@@ -19,6 +19,7 @@ class ThreedObjResources extends ::JObject {
     static jclassname = "ThreedObjResources";
     static jpackage = "org.platform";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThreedObjResources"];
     hashtable = null;
 
     function initFields_ThreedObjResources() {
@@ -26,21 +27,30 @@ class ThreedObjResources extends ::JObject {
     }
 
     function jinit_ThreedObjResources_0() {
+        if (::ThreedObjResources.jclinitstate[0] != 3) jclinit(::ThreedObjResources);
         base.jinit_JObject_0();
         this.initFields_ThreedObjResources();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThreedObjResources.instance" in ::jstatic)) {
-            ::jstatic["ThreedObjResources.instance"] <- null;
-            ::jstatic["ThreedObjResources.instance"] <- ::ThreedObjResources().jinit_ThreedObjResources_0();
+        if (::ThreedObjResources.jclinitstate[0] != 3) {
+            jclinit(::ThreedObjResources);
+            if (!("ThreedObjResources.instance" in ::jstatic)) {
+                ::jstatic["ThreedObjResources.instance"] <- null;
+                ::jstatic["ThreedObjResources.instance"] <- ::ThreedObjResources().jinit_ThreedObjResources_0();
+            }
         }
         return ::jstatic["ThreedObjResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThreedObjResources.jclinitstate[0] != 3) jclinit(::ThreedObjResources);
         ::jstatic["ThreedObjResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ThreedObjResources, ["instance"]);
+    }
     
 
     function getInstance_0() {

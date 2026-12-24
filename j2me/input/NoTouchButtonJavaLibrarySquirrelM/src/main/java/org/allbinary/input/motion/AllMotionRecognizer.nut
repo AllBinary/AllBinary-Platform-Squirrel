@@ -40,7 +40,7 @@ class AllMotionRecognizer extends ::JObject {
     function jinit_AllMotionRecognizer_0() {
         base.jinit_JObject_0();
         this.initFields_AllMotionRecognizer();
-        this.id = (::AllMotionRecognizer.staticSet_index(jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
+        this.id = jint(::AllMotionRecognizer.staticSet_index(jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
         return this;
     }
     

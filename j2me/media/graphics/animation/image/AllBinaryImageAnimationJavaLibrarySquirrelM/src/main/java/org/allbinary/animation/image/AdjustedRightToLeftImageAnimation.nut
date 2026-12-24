@@ -23,8 +23,8 @@ class AdjustedRightToLeftImageAnimation extends ::RightToLeftImageAnimation {
     dy = 0;
 
     function initFields_AdjustedRightToLeftImageAnimation() {
-        this.dx = 0;
-        this.dy = 0;
+        ;
+        ;
     }
     
 

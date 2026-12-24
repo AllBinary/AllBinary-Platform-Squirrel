@@ -19,6 +19,7 @@ class PlayerStateUtil extends ::JObject {
     static jclassname = "PlayerStateUtil";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlayerStateUtil"];
     commonStrings = null;
     UNREALIZED = null;
     REALIZED = null;
@@ -36,21 +37,30 @@ class PlayerStateUtil extends ::JObject {
     }
 
     function jinit_PlayerStateUtil_0() {
+        if (::PlayerStateUtil.jclinitstate[0] != 3) jclinit(::PlayerStateUtil);
         base.jinit_JObject_0();
         this.initFields_PlayerStateUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PlayerStateUtil.instance" in ::jstatic)) {
-            ::jstatic["PlayerStateUtil.instance"] <- null;
-            ::jstatic["PlayerStateUtil.instance"] <- ::PlayerStateUtil().jinit_PlayerStateUtil_0();
+        if (::PlayerStateUtil.jclinitstate[0] != 3) {
+            jclinit(::PlayerStateUtil);
+            if (!("PlayerStateUtil.instance" in ::jstatic)) {
+                ::jstatic["PlayerStateUtil.instance"] <- null;
+                ::jstatic["PlayerStateUtil.instance"] <- ::PlayerStateUtil().jinit_PlayerStateUtil_0();
+            }
         }
         return ::jstatic["PlayerStateUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PlayerStateUtil.jclinitstate[0] != 3) jclinit(::PlayerStateUtil);
         ::jstatic["PlayerStateUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PlayerStateUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

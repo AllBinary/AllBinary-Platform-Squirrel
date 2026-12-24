@@ -19,6 +19,7 @@ class LayerInterfaceFactory extends ::JObject {
     static jclassname = "LayerInterfaceFactory";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerInterfaceFactory"];
     logUtil = null;
     list = null;
     HASHTABLE_LABEL = null;
@@ -30,21 +31,30 @@ class LayerInterfaceFactory extends ::JObject {
     }
 
     function jinit_LayerInterfaceFactory_0() {
+        if (::LayerInterfaceFactory.jclinitstate[0] != 3) jclinit(::LayerInterfaceFactory);
         base.jinit_JObject_0();
         this.initFields_LayerInterfaceFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("LayerInterfaceFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["LayerInterfaceFactory.SINGLETON"] <- null;
-            ::jstatic["LayerInterfaceFactory.SINGLETON"] <- ::LayerInterfaceFactory().jinit_LayerInterfaceFactory_0();
+        if (::LayerInterfaceFactory.jclinitstate[0] != 3) {
+            jclinit(::LayerInterfaceFactory);
+            if (!("LayerInterfaceFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["LayerInterfaceFactory.SINGLETON"] <- null;
+                ::jstatic["LayerInterfaceFactory.SINGLETON"] <- ::LayerInterfaceFactory().jinit_LayerInterfaceFactory_0();
+            }
         }
         return ::jstatic["LayerInterfaceFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::LayerInterfaceFactory.jclinitstate[0] != 3) jclinit(::LayerInterfaceFactory);
         ::jstatic["LayerInterfaceFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LayerInterfaceFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -61,7 +71,7 @@ class LayerInterfaceFactory extends ::JObject {
         local commonStrings = ::CommonStrings.getInstance_0();
         this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1(this.HASHTABLE_LABEL).append_1(::StringUtil.getInstance_0().toString_1(hashtable)).toString_0(), this, commonStrings.GET_INSTANCE);
         local typeInteger = hashtable.get_1(::Layer.staticGet_ID());
-        local layerInterfaceFactoryInterface = this.list.objectArray[(typeInteger.intValue_0() - 1)];
+        local layerInterfaceFactoryInterface = this.list.objectArray[jint(typeInteger.intValue_0() - 1)];
         return layerInterfaceFactoryInterface.getNextInstance_4(hashtable, x, y, z);
     }
     

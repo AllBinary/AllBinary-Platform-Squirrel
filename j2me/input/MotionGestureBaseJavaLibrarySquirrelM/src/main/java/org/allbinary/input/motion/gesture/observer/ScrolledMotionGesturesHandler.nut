@@ -19,20 +19,29 @@ class ScrolledMotionGesturesHandler extends ::BasicEventHandler {
     static jclassname = "ScrolledMotionGesturesHandler";
     static jpackage = "org.allbinary.input.motion.gesture.observer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScrolledMotionGesturesHandler"];
 
     function initFields_ScrolledMotionGesturesHandler() {
     }
     function staticGet_SINGLETON() {
-        if (!("ScrolledMotionGesturesHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["ScrolledMotionGesturesHandler.SINGLETON"] <- null;
-            ::jstatic["ScrolledMotionGesturesHandler.SINGLETON"] <- ::ScrolledMotionGesturesHandler().jinit_ScrolledMotionGesturesHandler_0();
+        if (::ScrolledMotionGesturesHandler.jclinitstate[0] != 3) {
+            jclinit(::ScrolledMotionGesturesHandler);
+            if (!("ScrolledMotionGesturesHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["ScrolledMotionGesturesHandler.SINGLETON"] <- null;
+                ::jstatic["ScrolledMotionGesturesHandler.SINGLETON"] <- ::ScrolledMotionGesturesHandler().jinit_ScrolledMotionGesturesHandler_0();
+            }
         }
         return ::jstatic["ScrolledMotionGesturesHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::ScrolledMotionGesturesHandler.jclinitstate[0] != 3) jclinit(::ScrolledMotionGesturesHandler);
         ::jstatic["ScrolledMotionGesturesHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ScrolledMotionGesturesHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ScrolledMotionGesturesHandler extends ::BasicEventHandler {
     
 
     function jinit_ScrolledMotionGesturesHandler_0() {
+        if (::ScrolledMotionGesturesHandler.jclinitstate[0] != 3) jclinit(::ScrolledMotionGesturesHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_ScrolledMotionGesturesHandler();
         return this;

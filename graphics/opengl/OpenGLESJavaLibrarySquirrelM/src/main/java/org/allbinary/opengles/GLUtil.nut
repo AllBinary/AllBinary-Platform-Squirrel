@@ -19,6 +19,7 @@ class GLUtil extends ::JObject {
     static jclassname = "GLUtil";
     static jpackage = "org.allbinary.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GLUtil"];
     BYTES_PER_FLOAT = 0;
     NULL_FLOAT_BUFFER = null;
 
@@ -28,21 +29,30 @@ class GLUtil extends ::JObject {
     }
 
     function jinit_GLUtil_0() {
+        if (::GLUtil.jclinitstate[0] != 3) jclinit(::GLUtil);
         base.jinit_JObject_0();
         this.initFields_GLUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GLUtil.instance" in ::jstatic)) {
-            ::jstatic["GLUtil.instance"] <- null;
-            ::jstatic["GLUtil.instance"] <- ::GLUtil().jinit_GLUtil_0();
+        if (::GLUtil.jclinitstate[0] != 3) {
+            jclinit(::GLUtil);
+            if (!("GLUtil.instance" in ::jstatic)) {
+                ::jstatic["GLUtil.instance"] <- null;
+                ::jstatic["GLUtil.instance"] <- ::GLUtil().jinit_GLUtil_0();
+            }
         }
         return ::jstatic["GLUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GLUtil.jclinitstate[0] != 3) jclinit(::GLUtil);
         ::jstatic["GLUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GLUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -100,7 +110,7 @@ class GLUtil extends ::JObject {
         local angleRad = ::Math.toRadians_1(angleDegrees);
         local cosA = ::Math.cos_1(angleRad);
         local sinA = ::Math.sin_1(angleRad);
-        for (local i = 0; (i < uvs.len()); i = jint(i + 2)) {
+        for (local i = 0; (i < uvs.len()); i += (i <= 2147483645 ? 2 : 2 - 4294967296)) {
             local u = uvs[i];
             local v = uvs[jint(i + 1)];
             local du = jtofloat(u - pivotU);

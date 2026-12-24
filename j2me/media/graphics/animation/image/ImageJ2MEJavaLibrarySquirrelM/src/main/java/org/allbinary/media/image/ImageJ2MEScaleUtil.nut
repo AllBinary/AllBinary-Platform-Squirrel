@@ -19,20 +19,29 @@ class ImageJ2MEScaleUtil extends ::JObject {
     static jclassname = "ImageJ2MEScaleUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageJ2MEScaleUtil"];
 
     function initFields_ImageJ2MEScaleUtil() {
     }
     function staticGet_instance() {
-        if (!("ImageJ2MEScaleUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageJ2MEScaleUtil.instance"] <- null;
-            ::jstatic["ImageJ2MEScaleUtil.instance"] <- ::ImageJ2MEScaleUtil().jinit_ImageJ2MEScaleUtil_0();
+        if (::ImageJ2MEScaleUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageJ2MEScaleUtil);
+            if (!("ImageJ2MEScaleUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageJ2MEScaleUtil.instance"] <- null;
+                ::jstatic["ImageJ2MEScaleUtil.instance"] <- ::ImageJ2MEScaleUtil().jinit_ImageJ2MEScaleUtil_0();
+            }
         }
         return ::jstatic["ImageJ2MEScaleUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageJ2MEScaleUtil.jclinitstate[0] != 3) jclinit(::ImageJ2MEScaleUtil);
         ::jstatic["ImageJ2MEScaleUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageJ2MEScaleUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ImageJ2MEScaleUtil extends ::JObject {
     
 
     function jinit_ImageJ2MEScaleUtil_0() {
+        if (::ImageJ2MEScaleUtil.jclinitstate[0] != 3) jclinit(::ImageJ2MEScaleUtil);
         base.jinit_JObject_0();
         this.initFields_ImageJ2MEScaleUtil();
         return this;
@@ -49,7 +59,7 @@ class ImageJ2MEScaleUtil extends ::JObject {
 
     function scaleArray_3(images, width, height) {
         local scaledImages = jnewarray(images.len(), null);
-        for (local index = images.len(); (--index >= 0); ) {
+        for (local index = images.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             scaledImages[index] = this.scale_3(images[index], width, height);
         }
         return scaledImages;
@@ -59,7 +69,7 @@ class ImageJ2MEScaleUtil extends ::JObject {
     function scale_3(image, width, height) {
         local sourceWidth = image.getWidth_0();
         local sourceHeight = image.getHeight_0();
-        local originalData = jnewarray((image.getWidth_0() * image.getHeight_0()), 0);
+        local originalData = jnewarray(jint(image.getWidth_0() * image.getHeight_0()), 0);
         image.getRGB_7(originalData, 0, image.getWidth_0(), 0, 0, image.getWidth_0(), image.getHeight_0());
         local scaledData = jnewarray(jint(width * height), 0);
         local heightRatioFactor = jint((jint(8 * sourceHeight)) / height);
@@ -67,11 +77,11 @@ class ImageJ2MEScaleUtil extends ::JObject {
         local scaledIndex = jint(scaledData.len() - 1);
         local dx = 0;
         local dy = 0;
-        for (local index = height; (--index >= 0); ) {
+        for (local index = height; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             dy = ((jint(index * heightRatioFactor)) >> (3 & 31));
-            for (local index2 = width; (--index2 >= 0); ) {
+            for (local index2 = width; ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 dx = ((jint(index2 * widthRatioFactor)) >> (3 & 31));
-                scaledData[scaledIndex--] = originalData[jint((jint(sourceWidth * dy)) + dx)];
+                { local jix1 = scaledIndex--; scaledData[jix1] = originalData[jint((jint(sourceWidth * dy)) + dx)] };
             }
         }
         local scaledImage = ::Image.createRGBImage_4(scaledData, width, height, true);

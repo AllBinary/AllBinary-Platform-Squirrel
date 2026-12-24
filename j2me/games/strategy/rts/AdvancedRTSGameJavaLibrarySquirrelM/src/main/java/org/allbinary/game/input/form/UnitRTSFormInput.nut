@@ -18,6 +18,7 @@ class UnitRTSFormInput extends ::RTSFormInput {
     static jclassname = "UnitRTSFormInput";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitRTSFormInput"];
     noMoneyGameNotificationEvent = null;
     newUnitGameNotificationEvent = null;
 
@@ -26,19 +27,28 @@ class UnitRTSFormInput extends ::RTSFormInput {
         ;
     }
     function staticGet_DECAL_ID() {
-        if (!("UnitRTSFormInput.DECAL_ID" in ::jstatic)) {
-            ::jstatic["UnitRTSFormInput.DECAL_ID"] <- null;
-            ::jstatic["UnitRTSFormInput.DECAL_ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(23);
+        if (::UnitRTSFormInput.jclinitstate[0] != 3) {
+            jclinit(::UnitRTSFormInput);
+            if (!("UnitRTSFormInput.DECAL_ID" in ::jstatic)) {
+                ::jstatic["UnitRTSFormInput.DECAL_ID"] <- null;
+                ::jstatic["UnitRTSFormInput.DECAL_ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(23);
+            }
         }
         return ::jstatic["UnitRTSFormInput.DECAL_ID"];
     }
     function staticSet_DECAL_ID(value) {
+        if (::UnitRTSFormInput.jclinitstate[0] != 3) jclinit(::UnitRTSFormInput);
         ::jstatic["UnitRTSFormInput.DECAL_ID"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UnitRTSFormInput, ["DECAL_ID"]);
+    }
     
 
     function jinit_UnitRTSFormInput_1(groupInterface) {
+        if (::UnitRTSFormInput.jclinitstate[0] != 3) jclinit(::UnitRTSFormInput);
         base.jinit_RTSFormInput_1(groupInterface);
         this.initFields_UnitRTSFormInput();
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
@@ -78,7 +88,7 @@ class UnitRTSFormInput extends ::RTSFormInput {
         }
         local cellPoint = geographicMapCellPosition.getMidPoint_0();
         local rtsLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex];
-        rtsLayer.setPosition_3(jint(cellPoint.getX_0() - rtsLayer.getHalfWidth_0()), (cellPoint.getY_0() - rtsLayer.getHalfHeight_0()), rtsLayer.getZP_0());
+        rtsLayer.setPosition_3(jint(cellPoint.getX_0() - rtsLayer.getHalfWidth_0()), jint(cellPoint.getY_0() - rtsLayer.getHalfHeight_0()), rtsLayer.getZP_0());
         this.attemptBuild_5(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex);
     }
     

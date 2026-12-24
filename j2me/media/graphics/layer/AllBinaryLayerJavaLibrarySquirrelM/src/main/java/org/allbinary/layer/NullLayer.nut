@@ -19,20 +19,29 @@ class NullLayer extends ::Layer {
     static jclassname = "NullLayer";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullLayer"];
 
     function initFields_NullLayer() {
     }
     function staticGet_instance() {
-        if (!("NullLayer.instance" in ::jstatic)) {
-            ::jstatic["NullLayer.instance"] <- null;
-            ::jstatic["NullLayer.instance"] <- ::NullLayer().jinit_NullLayer_0();
+        if (::NullLayer.jclinitstate[0] != 3) {
+            jclinit(::NullLayer);
+            if (!("NullLayer.instance" in ::jstatic)) {
+                ::jstatic["NullLayer.instance"] <- null;
+                ::jstatic["NullLayer.instance"] <- ::NullLayer().jinit_NullLayer_0();
+            }
         }
         return ::jstatic["NullLayer.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullLayer.jclinitstate[0] != 3) jclinit(::NullLayer);
         ::jstatic["NullLayer.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullLayer, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class NullLayer extends ::Layer {
     
 
     function jinit_NullLayer_0() {
+        if (::NullLayer.jclinitstate[0] != 3) jclinit(::NullLayer);
         base.jinit_Layer_2(0, 0);
         this.initFields_NullLayer();
         return this;

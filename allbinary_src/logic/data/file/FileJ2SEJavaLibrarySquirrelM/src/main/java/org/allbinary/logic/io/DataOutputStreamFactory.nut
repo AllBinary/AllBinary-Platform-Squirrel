@@ -19,26 +19,36 @@ class DataOutputStreamFactory extends ::JObject {
     static jclassname = "DataOutputStreamFactory";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DataOutputStreamFactory"];
 
     function initFields_DataOutputStreamFactory() {
     }
 
     function jinit_DataOutputStreamFactory_0() {
+        if (::DataOutputStreamFactory.jclinitstate[0] != 3) jclinit(::DataOutputStreamFactory);
         base.jinit_JObject_0();
         this.initFields_DataOutputStreamFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("DataOutputStreamFactory.instance" in ::jstatic)) {
-            ::jstatic["DataOutputStreamFactory.instance"] <- null;
-            ::jstatic["DataOutputStreamFactory.instance"] <- ::DataOutputStreamFactory().jinit_DataOutputStreamFactory_0();
+        if (::DataOutputStreamFactory.jclinitstate[0] != 3) {
+            jclinit(::DataOutputStreamFactory);
+            if (!("DataOutputStreamFactory.instance" in ::jstatic)) {
+                ::jstatic["DataOutputStreamFactory.instance"] <- null;
+                ::jstatic["DataOutputStreamFactory.instance"] <- ::DataOutputStreamFactory().jinit_DataOutputStreamFactory_0();
+            }
         }
         return ::jstatic["DataOutputStreamFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::DataOutputStreamFactory.jclinitstate[0] != 3) jclinit(::DataOutputStreamFactory);
         ::jstatic["DataOutputStreamFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DataOutputStreamFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

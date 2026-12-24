@@ -19,6 +19,7 @@ class MathData extends ::JObject {
     static jclassname = "MathData";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MathData"];
     EQUALS = null;
     PLUS = null;
     GREATER_THAN = null;
@@ -35,16 +36,24 @@ class MathData extends ::JObject {
         ;
     }
     function staticGet_instance() {
-        if (!("MathData.instance" in ::jstatic)) {
-            ::jstatic["MathData.instance"] <- null;
-            ::jstatic["MathData.instance"] <- ::MathData().jinit_MathData_0();
+        if (::MathData.jclinitstate[0] != 3) {
+            jclinit(::MathData);
+            if (!("MathData.instance" in ::jstatic)) {
+                ::jstatic["MathData.instance"] <- null;
+                ::jstatic["MathData.instance"] <- ::MathData().jinit_MathData_0();
+            }
         }
         return ::jstatic["MathData.instance"];
     }
     function staticSet_instance(value) {
+        if (::MathData.jclinitstate[0] != 3) jclinit(::MathData);
         ::jstatic["MathData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::MathData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@ class MathData extends ::JObject {
     
 
     function jinit_MathData_0() {
+        if (::MathData.jclinitstate[0] != 3) jclinit(::MathData);
         base.jinit_JObject_0();
         this.initFields_MathData();
         local commonSeps = ::CommonSeps.getInstance_0();

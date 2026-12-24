@@ -19,26 +19,36 @@ class FullScreenUtil extends ::JObject {
     static jclassname = "FullScreenUtil";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FullScreenUtil"];
 
     function initFields_FullScreenUtil() {
     }
 
     function jinit_FullScreenUtil_0() {
+        if (::FullScreenUtil.jclinitstate[0] != 3) jclinit(::FullScreenUtil);
         base.jinit_JObject_0();
         this.initFields_FullScreenUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("FullScreenUtil.instance" in ::jstatic)) {
-            ::jstatic["FullScreenUtil.instance"] <- null;
-            ::jstatic["FullScreenUtil.instance"] <- ::FullScreenUtil().jinit_FullScreenUtil_0();
+        if (::FullScreenUtil.jclinitstate[0] != 3) {
+            jclinit(::FullScreenUtil);
+            if (!("FullScreenUtil.instance" in ::jstatic)) {
+                ::jstatic["FullScreenUtil.instance"] <- null;
+                ::jstatic["FullScreenUtil.instance"] <- ::FullScreenUtil().jinit_FullScreenUtil_0();
+            }
         }
         return ::jstatic["FullScreenUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FullScreenUtil.jclinitstate[0] != 3) jclinit(::FullScreenUtil);
         ::jstatic["FullScreenUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::FullScreenUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

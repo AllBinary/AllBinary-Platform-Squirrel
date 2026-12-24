@@ -19,26 +19,36 @@ class ChoiceGroupImageUtil extends ::JObject {
     static jclassname = "ChoiceGroupImageUtil";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ChoiceGroupImageUtil"];
 
     function initFields_ChoiceGroupImageUtil() {
     }
 
     function jinit_ChoiceGroupImageUtil_0() {
+        if (::ChoiceGroupImageUtil.jclinitstate[0] != 3) jclinit(::ChoiceGroupImageUtil);
         base.jinit_JObject_0();
         this.initFields_ChoiceGroupImageUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ChoiceGroupImageUtil.instance" in ::jstatic)) {
-            ::jstatic["ChoiceGroupImageUtil.instance"] <- null;
-            ::jstatic["ChoiceGroupImageUtil.instance"] <- ::ChoiceGroupImageUtil().jinit_ChoiceGroupImageUtil_0();
+        if (::ChoiceGroupImageUtil.jclinitstate[0] != 3) {
+            jclinit(::ChoiceGroupImageUtil);
+            if (!("ChoiceGroupImageUtil.instance" in ::jstatic)) {
+                ::jstatic["ChoiceGroupImageUtil.instance"] <- null;
+                ::jstatic["ChoiceGroupImageUtil.instance"] <- ::ChoiceGroupImageUtil().jinit_ChoiceGroupImageUtil_0();
+            }
         }
         return ::jstatic["ChoiceGroupImageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ChoiceGroupImageUtil.jclinitstate[0] != 3) jclinit(::ChoiceGroupImageUtil);
         ::jstatic["ChoiceGroupImageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ChoiceGroupImageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

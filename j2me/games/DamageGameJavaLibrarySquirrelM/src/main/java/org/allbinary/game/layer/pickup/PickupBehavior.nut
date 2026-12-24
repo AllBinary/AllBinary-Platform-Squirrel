@@ -19,6 +19,7 @@ class PickupBehavior extends ::JObject {
     static jclassname = "PickupBehavior";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " PickupBehaviorInterface ";
+    static jclinitstate = [0, "PickupBehavior"];
     logUtil = null;
     countedIndex = 0;
     ownerLayerInterface = null;
@@ -29,19 +30,28 @@ class PickupBehavior extends ::JObject {
         ;
     }
     function staticGet_NULL_PICKUP_BEHAVIOR() {
-        if (!("PickupBehavior.NULL_PICKUP_BEHAVIOR" in ::jstatic)) {
-            ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- null;
-            ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::PickupBehavior.jclinitstate[0] != 3) {
+            jclinit(::PickupBehavior);
+            if (!("PickupBehavior.NULL_PICKUP_BEHAVIOR" in ::jstatic)) {
+                ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- null;
+                ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"];
     }
     function staticSet_NULL_PICKUP_BEHAVIOR(value) {
+        if (::PickupBehavior.jclinitstate[0] != 3) jclinit(::PickupBehavior);
         ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PickupBehavior, ["NULL_PICKUP_BEHAVIOR"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::PickupBehavior.jclinitstate[0] != 3) jclinit(::PickupBehavior);
         if ((::PickupBehavior.staticGet_NULL_PICKUP_BEHAVIOR() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::PickupBehavior.staticSet_NULL_PICKUP_BEHAVIOR(::PickupBehavior().jinit_PickupBehavior_2(::CollidableCompositeLayer.getNullInstance_0(), 0));
         }
@@ -50,6 +60,7 @@ class PickupBehavior extends ::JObject {
     
 
     function jinit_PickupBehavior_2(ownerLayerInterface, countedIndex) {
+        if (::PickupBehavior.jclinitstate[0] != 3) jclinit(::PickupBehavior);
         base.jinit_JObject_0();
         this.initFields_PickupBehavior();
         this.ownerLayerInterface = ownerLayerInterface;
@@ -128,7 +139,7 @@ class PickupBehavior extends ::JObject {
         for (local index = this.countedIndex; (index < size); index++) {
             nextCountedLayerInterfaceFactory = collidableDestroyableDamageableLayer.getPartInterfaceArray_0()[index];
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory_0();
-            for (local index2 = pickedUpLayerTypeArray.len(); (--index2 >= 0); ) {
+            for (local index2 = pickedUpLayerTypeArray.len(); ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 if ((countedPickedUpLayerInterfaceFactory.getPickedUpLayerType_0() == pickedUpLayerTypeArray[index2])) {
                     if ((nextCountedLayerInterfaceFactory.getTotal_0() > 0)) {
                         return nextCountedLayerInterfaceFactory;
@@ -152,7 +163,7 @@ class PickupBehavior extends ::JObject {
                 if ((currentSlot == slotIndex)) {
                     return nextCountedLayerInterfaceFactory;
                 } else {
-                    currentSlot++;
+                    currentSlot += (currentSlot != 2147483647 ? 1 : -4294967295);
                 }
             }
         }

@@ -19,22 +19,31 @@ class PressGameKeyEventHandler extends ::BasicEventHandler {
     static jclassname = "PressGameKeyEventHandler";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PressGameKeyEventHandler"];
     list = null;
 
     function initFields_PressGameKeyEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("PressGameKeyEventHandler.instance" in ::jstatic)) {
-            ::jstatic["PressGameKeyEventHandler.instance"] <- null;
-            ::jstatic["PressGameKeyEventHandler.instance"] <- ::PressGameKeyEventHandler().jinit_PressGameKeyEventHandler_0();
+        if (::PressGameKeyEventHandler.jclinitstate[0] != 3) {
+            jclinit(::PressGameKeyEventHandler);
+            if (!("PressGameKeyEventHandler.instance" in ::jstatic)) {
+                ::jstatic["PressGameKeyEventHandler.instance"] <- null;
+                ::jstatic["PressGameKeyEventHandler.instance"] <- ::PressGameKeyEventHandler().jinit_PressGameKeyEventHandler_0();
+            }
         }
         return ::jstatic["PressGameKeyEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::PressGameKeyEventHandler.jclinitstate[0] != 3) jclinit(::PressGameKeyEventHandler);
         ::jstatic["PressGameKeyEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PressGameKeyEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class PressGameKeyEventHandler extends ::BasicEventHandler {
     
 
     function jinit_PressGameKeyEventHandler_0() {
+        if (::PressGameKeyEventHandler.jclinitstate[0] != 3) jclinit(::PressGameKeyEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_PressGameKeyEventHandler();
         return this;
@@ -69,7 +79,7 @@ class PressGameKeyEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local playerGameInput = this.list.objectArray[index];
                 playerGameInput.onPressGameKeyEvent_1(eventObject);

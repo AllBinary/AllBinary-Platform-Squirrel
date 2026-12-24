@@ -33,8 +33,8 @@ class BasePathFindingInfoFactory extends ::JObject {
     
 
     function init_3(geographicMapInterface, pathFindingInfo, mapArray) {
-        local RaceTrackGeographicMapCellPositionFactoryInitVisitor = class extends ::JObject {
-    static jclassname = "RaceTrackGeographicMapCellPositionFactoryInitVisitor";
+        local jlocalouter_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor = this; ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor <- class extends ::JObject {
+    static jclassname = "BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " GeographicMapCellPositionFactoryInitVisitorInterface ";
     startLineId = 0;
@@ -44,7 +44,7 @@ class BasePathFindingInfoFactory extends ::JObject {
     pathFindingInfo = null;
     mapArray = null;
 
-    function initFields_RaceTrackGeographicMapCellPositionFactoryInitVisitor() {
+    function initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor() {
                 ;
                 ;
                 ;
@@ -54,9 +54,9 @@ class BasePathFindingInfoFactory extends ::JObject {
     }
             
 
-            function jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray) {
+            function jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray) {
                 base.jinit_JObject_0();
-                this.initFields_RaceTrackGeographicMapCellPositionFactoryInitVisitor();
+                this.initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor();
                 this.pathFindingInfoFactory = pathFindingInfoFactory;
                 this.geographicMapInterface = geographicMapInterface;
                 this.pathFindingInfo = pathFindingInfo;
@@ -104,7 +104,7 @@ class BasePathFindingInfoFactory extends ::JObject {
             }
 };
 
-        geographicMapInterface.getGeographicMapCellPositionFactory_0().visit_1(::RaceTrackGeographicMapCellPositionFactoryInitVisitor().jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
+        geographicMapInterface.getGeographicMapCellPositionFactory_0().visit_1(::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor().jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
     }
     
 

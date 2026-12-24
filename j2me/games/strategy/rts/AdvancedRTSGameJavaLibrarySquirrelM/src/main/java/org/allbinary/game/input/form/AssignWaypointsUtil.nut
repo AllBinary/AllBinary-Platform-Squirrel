@@ -19,6 +19,7 @@ class AssignWaypointsUtil extends ::JObject {
     static jclassname = "AssignWaypointsUtil";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AssignWaypointsUtil"];
     logUtil = null;
     WAYPOINT_EVENT = null;
 
@@ -28,21 +29,30 @@ class AssignWaypointsUtil extends ::JObject {
     }
 
     function jinit_AssignWaypointsUtil_0() {
+        if (::AssignWaypointsUtil.jclinitstate[0] != 3) jclinit(::AssignWaypointsUtil);
         base.jinit_JObject_0();
         this.initFields_AssignWaypointsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AssignWaypointsUtil.instance" in ::jstatic)) {
-            ::jstatic["AssignWaypointsUtil.instance"] <- null;
-            ::jstatic["AssignWaypointsUtil.instance"] <- ::AssignWaypointsUtil().jinit_AssignWaypointsUtil_0();
+        if (::AssignWaypointsUtil.jclinitstate[0] != 3) {
+            jclinit(::AssignWaypointsUtil);
+            if (!("AssignWaypointsUtil.instance" in ::jstatic)) {
+                ::jstatic["AssignWaypointsUtil.instance"] <- null;
+                ::jstatic["AssignWaypointsUtil.instance"] <- ::AssignWaypointsUtil().jinit_AssignWaypointsUtil_0();
+            }
         }
         return ::jstatic["AssignWaypointsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AssignWaypointsUtil.jclinitstate[0] != 3) jclinit(::AssignWaypointsUtil);
         ::jstatic["AssignWaypointsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AssignWaypointsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

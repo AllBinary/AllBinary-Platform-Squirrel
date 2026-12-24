@@ -19,6 +19,7 @@ class HighScoreUtil extends ::JObject {
     static jclassname = "HighScoreUtil";
     static jpackage = "org.allbinary.game.score.displayable";
     static jinterfaces = " HighScoresResultsListener ";
+    static jclinitstate = [0, "HighScoreUtil"];
     logUtil = null;
     commonStrings = null;
     highScoresFactoryInterface = null;
@@ -41,19 +42,28 @@ class HighScoreUtil extends ::JObject {
         this.firstTime = true;
     }
     function staticGet_SUBMIT_TEXTBOX_COMMAND() {
-        if (!("HighScoreUtil.SUBMIT_TEXTBOX_COMMAND" in ::jstatic)) {
-            ::jstatic["HighScoreUtil.SUBMIT_TEXTBOX_COMMAND"] <- null;
-            ::jstatic["HighScoreUtil.SUBMIT_TEXTBOX_COMMAND"] <- ::Command().jinit_Command_4("Submit", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
+        if (::HighScoreUtil.jclinitstate[0] != 3) {
+            jclinit(::HighScoreUtil);
+            if (!("HighScoreUtil.SUBMIT_TEXTBOX_COMMAND" in ::jstatic)) {
+                ::jstatic["HighScoreUtil.SUBMIT_TEXTBOX_COMMAND"] <- null;
+                ::jstatic["HighScoreUtil.SUBMIT_TEXTBOX_COMMAND"] <- ::Command().jinit_Command_4("Submit", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
+            }
         }
         return ::jstatic["HighScoreUtil.SUBMIT_TEXTBOX_COMMAND"];
     }
     function staticSet_SUBMIT_TEXTBOX_COMMAND(value) {
+        if (::HighScoreUtil.jclinitstate[0] != 3) jclinit(::HighScoreUtil);
         ::jstatic["HighScoreUtil.SUBMIT_TEXTBOX_COMMAND"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::HighScoreUtil, ["SUBMIT_TEXTBOX_COMMAND"]);
+    }
     
 
     function jinit_HighScoreUtil_7(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore) {
+        if (::HighScoreUtil.jclinitstate[0] != 3) jclinit(::HighScoreUtil);
         base.jinit_JObject_0();
         this.initFields_HighScoreUtil();
         this.highScoresFactoryInterface = highScoresFactoryInterface;

@@ -19,26 +19,36 @@ class NullThread extends ::JObject {
     static jclassname = "NullThread";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullThread"];
 
     function initFields_NullThread() {
     }
 
     function jinit_NullThread_0() {
+        if (::NullThread.jclinitstate[0] != 3) jclinit(::NullThread);
         base.jinit_JObject_0();
         this.initFields_NullThread();
         return this;
     }
     function staticGet_NULL_THREAD() {
-        if (!("NullThread.NULL_THREAD" in ::jstatic)) {
-            ::jstatic["NullThread.NULL_THREAD"] <- null;
-            ::jstatic["NullThread.NULL_THREAD"] <- ::Thread().jinit_Thread_0();
+        if (::NullThread.jclinitstate[0] != 3) {
+            jclinit(::NullThread);
+            if (!("NullThread.NULL_THREAD" in ::jstatic)) {
+                ::jstatic["NullThread.NULL_THREAD"] <- null;
+                ::jstatic["NullThread.NULL_THREAD"] <- ::Thread().jinit_Thread_0();
+            }
         }
         return ::jstatic["NullThread.NULL_THREAD"];
     }
     function staticSet_NULL_THREAD(value) {
+        if (::NullThread.jclinitstate[0] != 3) jclinit(::NullThread);
         ::jstatic["NullThread.NULL_THREAD"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullThread, ["NULL_THREAD"]);
+    }
 }
 
 

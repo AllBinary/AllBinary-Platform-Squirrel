@@ -19,6 +19,7 @@ class BaseGameInitialization extends ::JObject {
     static jclassname = "BaseGameInitialization";
     static jpackage = "org.allbinary.game.init";
     static jinterfaces = " GameInitializationInterface ";
+    static jclinitstate = [0, "BaseGameInitialization"];
     resourceInitializationArray = null;
     portion = 0;
     initialized = false;
@@ -32,28 +33,37 @@ class BaseGameInitialization extends ::JObject {
     function initFields_BaseGameInitialization() {
         ;
         ;
-        this.initialized = false;
+        ;
         this.EARLY_RESOURCES = 0;
         this.GAME_RESOURCES = 1;
         this.EARLY_CHANGABLE_RESOURCES = 2;
         this.GAME_CHANGABLE_RESOURCES = 3;
-        this.gameInitialized = false;
-        this.allLoaded = false;
+        ;
+        ;
     }
     function staticGet_NULL_BASE_GAME_INITIALIZATION() {
-        if (!("BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION" in ::jstatic)) {
-            ::jstatic["BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION"] <- null;
-            ::jstatic["BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION"] <- ::BaseGameInitialization().jinit_BaseGameInitialization_2(jnewarray(0, null), 0);
+        if (::BaseGameInitialization.jclinitstate[0] != 3) {
+            jclinit(::BaseGameInitialization);
+            if (!("BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION" in ::jstatic)) {
+                ::jstatic["BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION"] <- null;
+                ::jstatic["BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION"] <- ::BaseGameInitialization().jinit_BaseGameInitialization_2(jnewarray(0, null), 0);
+            }
         }
         return ::jstatic["BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION"];
     }
     function staticSet_NULL_BASE_GAME_INITIALIZATION(value) {
+        if (::BaseGameInitialization.jclinitstate[0] != 3) jclinit(::BaseGameInitialization);
         ::jstatic["BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BaseGameInitialization, ["NULL_BASE_GAME_INITIALIZATION"]);
+    }
     
 
     function jinit_BaseGameInitialization_2(resourceInitializationArray, portion) {
+        if (::BaseGameInitialization.jclinitstate[0] != 3) jclinit(::BaseGameInitialization);
         base.jinit_JObject_0();
         this.initFields_BaseGameInitialization();
         this.resourceInitializationArray = resourceInitializationArray;

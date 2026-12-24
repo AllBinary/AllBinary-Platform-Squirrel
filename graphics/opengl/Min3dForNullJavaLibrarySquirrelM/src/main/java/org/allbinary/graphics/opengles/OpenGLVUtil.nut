@@ -19,26 +19,36 @@ class OpenGLVUtil extends ::OpenGLVUtilBase {
     static jclassname = "OpenGLVUtil";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLVUtil"];
 
     function initFields_OpenGLVUtil() {
     }
 
     function jinit_OpenGLVUtil_0() {
+        if (::OpenGLVUtil.jclinitstate[0] != 3) jclinit(::OpenGLVUtil);
         base.jinit_OpenGLVUtilBase_0();
         this.initFields_OpenGLVUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLVUtil.instance" in ::jstatic)) {
-            ::jstatic["OpenGLVUtil.instance"] <- null;
-            ::jstatic["OpenGLVUtil.instance"] <- ::OpenGLVUtil().jinit_OpenGLVUtil_0();
+        if (::OpenGLVUtil.jclinitstate[0] != 3) {
+            jclinit(::OpenGLVUtil);
+            if (!("OpenGLVUtil.instance" in ::jstatic)) {
+                ::jstatic["OpenGLVUtil.instance"] <- null;
+                ::jstatic["OpenGLVUtil.instance"] <- ::OpenGLVUtil().jinit_OpenGLVUtil_0();
+            }
         }
         return ::jstatic["OpenGLVUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLVUtil.jclinitstate[0] != 3) jclinit(::OpenGLVUtil);
         ::jstatic["OpenGLVUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLVUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

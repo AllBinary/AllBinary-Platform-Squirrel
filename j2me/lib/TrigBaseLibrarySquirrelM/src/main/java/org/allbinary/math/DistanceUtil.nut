@@ -19,6 +19,7 @@ class DistanceUtil extends ::JObject {
     static jclassname = "DistanceUtil";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DistanceUtil"];
     mathUtil = null;
 
     function initFields_DistanceUtil() {
@@ -26,21 +27,30 @@ class DistanceUtil extends ::JObject {
     }
 
     function jinit_DistanceUtil_0() {
+        if (::DistanceUtil.jclinitstate[0] != 3) jclinit(::DistanceUtil);
         base.jinit_JObject_0();
         this.initFields_DistanceUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("DistanceUtil.instance" in ::jstatic)) {
-            ::jstatic["DistanceUtil.instance"] <- null;
-            ::jstatic["DistanceUtil.instance"] <- ::DistanceUtil().jinit_DistanceUtil_0();
+        if (::DistanceUtil.jclinitstate[0] != 3) {
+            jclinit(::DistanceUtil);
+            if (!("DistanceUtil.instance" in ::jstatic)) {
+                ::jstatic["DistanceUtil.instance"] <- null;
+                ::jstatic["DistanceUtil.instance"] <- ::DistanceUtil().jinit_DistanceUtil_0();
+            }
         }
         return ::jstatic["DistanceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DistanceUtil.jclinitstate[0] != 3) jclinit(::DistanceUtil);
         ::jstatic["DistanceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DistanceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -23,7 +23,7 @@ class GeologicalResource extends ::JObject {
     initTotal = 0;
 
     function initFields_GeologicalResource() {
-        this.total = 0;
+        ;
         ;
     }
     

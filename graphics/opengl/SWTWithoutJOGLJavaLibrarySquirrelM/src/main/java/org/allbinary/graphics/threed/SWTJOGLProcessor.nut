@@ -20,33 +20,38 @@ class SWTJOGLProcessor extends ::JObject {
     static jclassname = "SWTJOGLProcessor";
     static jpackage = "org.allbinary.graphics.threed";
     static jinterfaces = " Runnable ";
+    static jclinitstate = [0, "SWTJOGLProcessor"];
     glHolder = null;
 
     function initFields_SWTJOGLProcessor() {
-        this.glHolder = (class extends ::GLHolder {
-        
-
-        function run_1(renderer) {
-        }
-    })().jinit_GLHolder_0();
+        this.glHolder = ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1().jinit_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1_0();
     }
 
     function jinit_SWTJOGLProcessor_0() {
+        if (::SWTJOGLProcessor.jclinitstate[0] != 3) jclinit(::SWTJOGLProcessor);
         base.jinit_JObject_0();
         this.initFields_SWTJOGLProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("SWTJOGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["SWTJOGLProcessor.instance"] <- null;
-            ::jstatic["SWTJOGLProcessor.instance"] <- ::SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
+        if (::SWTJOGLProcessor.jclinitstate[0] != 3) {
+            jclinit(::SWTJOGLProcessor);
+            if (!("SWTJOGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["SWTJOGLProcessor.instance"] <- null;
+                ::jstatic["SWTJOGLProcessor.instance"] <- ::SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
+            }
         }
         return ::jstatic["SWTJOGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::SWTJOGLProcessor.jclinitstate[0] != 3) jclinit(::SWTJOGLProcessor);
         ::jstatic["SWTJOGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SWTJOGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -134,6 +139,26 @@ class SWTJOGLProcessor extends ::JObject {
     function substringWidth_4(font, str, offset, len) {
         throw ::RuntimeException().jinit_RuntimeException_0();
     }
+}
+
+class SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 extends ::GLHolder {
+    static jclassname = "SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1";
+    static jpackage = "org.allbinary.graphics.threed";
+    static jinterfaces = " ";
+
+    function initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1() {
+    }
+        
+
+        function jinit_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1_0() {
+            base.jinit_GLHolder_0();
+            this.initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1();
+            return this;
+        }
+        
+
+        function run_1(renderer) {
+        }
 }
 
 

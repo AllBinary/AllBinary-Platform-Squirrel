@@ -9,8 +9,8 @@ class ARectangleFilledAnimation extends ::RectangleFilledAnimation {
     y = 0;
 
     function initFields_ARectangleFilledAnimation() {
-        this.x = 0;
-        this.y = 0;
+        ;
+        ;
     }
     
 

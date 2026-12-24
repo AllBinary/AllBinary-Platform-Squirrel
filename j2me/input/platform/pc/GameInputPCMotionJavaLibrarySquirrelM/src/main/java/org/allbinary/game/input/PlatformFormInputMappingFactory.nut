@@ -19,6 +19,7 @@ class PlatformFormInputMappingFactory extends ::JObject {
     static jclassname = "PlatformFormInputMappingFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlatformFormInputMappingFactory"];
     logUtil = null;
     inputToGameKeyMapping = null;
 
@@ -28,24 +29,34 @@ class PlatformFormInputMappingFactory extends ::JObject {
     }
 
     function jinit_PlatformFormInputMappingFactory_0() {
+        if (::PlatformFormInputMappingFactory.jclinitstate[0] != 3) jclinit(::PlatformFormInputMappingFactory);
         base.jinit_JObject_0();
         this.initFields_PlatformFormInputMappingFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("PlatformFormInputMappingFactory.instance" in ::jstatic)) {
-            ::jstatic["PlatformFormInputMappingFactory.instance"] <- null;
-            ::jstatic["PlatformFormInputMappingFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::PlatformFormInputMappingFactory.jclinitstate[0] != 3) {
+            jclinit(::PlatformFormInputMappingFactory);
+            if (!("PlatformFormInputMappingFactory.instance" in ::jstatic)) {
+                ::jstatic["PlatformFormInputMappingFactory.instance"] <- null;
+                ::jstatic["PlatformFormInputMappingFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["PlatformFormInputMappingFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PlatformFormInputMappingFactory.jclinitstate[0] != 3) jclinit(::PlatformFormInputMappingFactory);
         ::jstatic["PlatformFormInputMappingFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PlatformFormInputMappingFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::PlatformFormInputMappingFactory.jclinitstate[0] != 3) jclinit(::PlatformFormInputMappingFactory);
         if ((::PlatformFormInputMappingFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::PlatformFormInputMappingFactory.staticSet_instance(::PlatformFormInputMappingFactory().jinit_PlatformFormInputMappingFactory_0());
         }

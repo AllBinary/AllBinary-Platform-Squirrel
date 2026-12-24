@@ -19,33 +19,43 @@ class EarlySoundsFactory extends ::BaseSoundsFactory {
     static jclassname = "EarlySoundsFactory";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "EarlySoundsFactory"];
 
     function initFields_EarlySoundsFactory() {
     }
 
     function jinit_EarlySoundsFactory_0() {
+        if (::EarlySoundsFactory.jclinitstate[0] != 3) jclinit(::EarlySoundsFactory);
         base.jinit_BaseSoundsFactory_0();
         this.initFields_EarlySoundsFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("EarlySoundsFactory.instance" in ::jstatic)) {
-            ::jstatic["EarlySoundsFactory.instance"] <- null;
-            ::jstatic["EarlySoundsFactory.instance"] <- ::EarlySoundsFactory().jinit_EarlySoundsFactory_0();
+        if (::EarlySoundsFactory.jclinitstate[0] != 3) {
+            jclinit(::EarlySoundsFactory);
+            if (!("EarlySoundsFactory.instance" in ::jstatic)) {
+                ::jstatic["EarlySoundsFactory.instance"] <- null;
+                ::jstatic["EarlySoundsFactory.instance"] <- ::EarlySoundsFactory().jinit_EarlySoundsFactory_0();
+            }
         }
         return ::jstatic["EarlySoundsFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::EarlySoundsFactory.jclinitstate[0] != 3) jclinit(::EarlySoundsFactory);
         ::jstatic["EarlySoundsFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::EarlySoundsFactory, ["instance"]);
+    }
     
 
     function getSoundInterfaceArray_0() {
         local soundInterfaceArray = jnewarray(2, null);
         local index = 0;
-        soundInterfaceArray[index++] = ::SelectSound.getInstance_0();
-        soundInterfaceArray[index++] = ::ErrorSound.getInstance_0();
+        { local jix1 = index++; soundInterfaceArray[jix1] = ::SelectSound.getInstance_0() };
+        { local jix1 = index++; soundInterfaceArray[jix1] = ::ErrorSound.getInstance_0() };
         return soundInterfaceArray;
     }
     

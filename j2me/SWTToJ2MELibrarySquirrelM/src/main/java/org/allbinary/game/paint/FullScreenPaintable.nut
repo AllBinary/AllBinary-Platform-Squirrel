@@ -32,8 +32,8 @@ class FullScreenPaintable extends ::Paintable {
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.FULLSCREEN_TEXT = "F11 - Toggle Fullscreen";
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.Y = 0;
-        this.beginWidth = 0;
+        ;
+        ;
     }
     
 
@@ -51,8 +51,8 @@ class FullScreenPaintable extends ::Paintable {
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.Y = (4 * font.getHeight_0());
-        this.beginWidth = ((font.stringWidth_1(this.FULLSCREEN_TEXT) >> 1));
+        this.Y = jint(4 * font.getHeight_0());
+        this.beginWidth = ((font.stringWidth_1(this.FULLSCREEN_TEXT) >> (1 & 31)));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

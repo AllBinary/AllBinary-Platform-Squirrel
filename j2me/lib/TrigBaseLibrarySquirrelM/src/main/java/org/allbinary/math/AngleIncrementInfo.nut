@@ -78,16 +78,16 @@ class AngleIncrementInfo extends ::JObject {
 
     function getClosestGeneralDirection_1(angle) {
         local closestDirection = ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(360);
-        if (((this.UP_FRAME.intValue_0() - angle) < (closestDirection.intValue_0() - angle))) {
+        if ((jint(this.UP_FRAME.intValue_0() - jint(angle)) < jint(closestDirection.intValue_0() - jint(angle)))) {
             closestDirection = this.UP_FRAME;
         }
-        if (((this.DOWN_FRAME.intValue_0() - angle) < (closestDirection.intValue_0() - angle))) {
+        if ((jint(this.DOWN_FRAME.intValue_0() - jint(angle)) < jint(closestDirection.intValue_0() - jint(angle)))) {
             closestDirection = this.DOWN_FRAME;
         }
-        if (((this.LEFT_FRAME.intValue_0() - angle) < (closestDirection.intValue_0() - angle))) {
+        if ((jint(this.LEFT_FRAME.intValue_0() - jint(angle)) < jint(closestDirection.intValue_0() - jint(angle)))) {
             closestDirection = this.LEFT_FRAME;
         }
-        if (((this.RIGHT_FRAME.intValue_0() - angle) < (closestDirection.intValue_0() - angle))) {
+        if ((jint(this.RIGHT_FRAME.intValue_0() - jint(angle)) < jint(closestDirection.intValue_0() - jint(angle)))) {
             closestDirection = this.RIGHT_FRAME;
         }
         return closestDirection.intValue_0();

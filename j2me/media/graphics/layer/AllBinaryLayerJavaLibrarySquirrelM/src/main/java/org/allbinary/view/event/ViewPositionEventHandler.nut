@@ -19,22 +19,31 @@ class ViewPositionEventHandler extends ::BasicEventHandler {
     static jclassname = "ViewPositionEventHandler";
     static jpackage = "org.allbinary.view.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ViewPositionEventHandler"];
     list = null;
 
     function initFields_ViewPositionEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_SINGLETON() {
-        if (!("ViewPositionEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["ViewPositionEventHandler.SINGLETON"] <- null;
-            ::jstatic["ViewPositionEventHandler.SINGLETON"] <- ::ViewPositionEventHandler().jinit_ViewPositionEventHandler_0();
+        if (::ViewPositionEventHandler.jclinitstate[0] != 3) {
+            jclinit(::ViewPositionEventHandler);
+            if (!("ViewPositionEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["ViewPositionEventHandler.SINGLETON"] <- null;
+                ::jstatic["ViewPositionEventHandler.SINGLETON"] <- ::ViewPositionEventHandler().jinit_ViewPositionEventHandler_0();
+            }
         }
         return ::jstatic["ViewPositionEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::ViewPositionEventHandler.jclinitstate[0] != 3) jclinit(::ViewPositionEventHandler);
         ::jstatic["ViewPositionEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ViewPositionEventHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class ViewPositionEventHandler extends ::BasicEventHandler {
     
 
     function jinit_ViewPositionEventHandler_0() {
+        if (::ViewPositionEventHandler.jclinitstate[0] != 3) jclinit(::ViewPositionEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_ViewPositionEventHandler();
         return this;
@@ -69,7 +79,7 @@ class ViewPositionEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local layerInterface = this.list.objectArray[index];
                 layerInterface.onChangeEvent_1(eventObject);

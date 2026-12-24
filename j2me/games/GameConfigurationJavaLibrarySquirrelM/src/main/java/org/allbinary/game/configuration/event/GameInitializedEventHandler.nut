@@ -19,23 +19,33 @@ class GameInitializedEventHandler extends ::BasicEventHandler {
     static jclassname = "GameInitializedEventHandler";
     static jpackage = "org.allbinary.game.configuration.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInitializedEventHandler"];
 
     function initFields_GameInitializedEventHandler() {
     }
     function staticGet_gameKeyEventHandler() {
-        if (!("GameInitializedEventHandler.gameKeyEventHandler" in ::jstatic)) {
-            ::jstatic["GameInitializedEventHandler.gameKeyEventHandler"] <- null;
-            ::jstatic["GameInitializedEventHandler.gameKeyEventHandler"] <- ::GameInitializedEventHandler().jinit_GameInitializedEventHandler_0();
+        if (::GameInitializedEventHandler.jclinitstate[0] != 3) {
+            jclinit(::GameInitializedEventHandler);
+            if (!("GameInitializedEventHandler.gameKeyEventHandler" in ::jstatic)) {
+                ::jstatic["GameInitializedEventHandler.gameKeyEventHandler"] <- null;
+                ::jstatic["GameInitializedEventHandler.gameKeyEventHandler"] <- ::GameInitializedEventHandler().jinit_GameInitializedEventHandler_0();
+            }
         }
         return ::jstatic["GameInitializedEventHandler.gameKeyEventHandler"];
     }
     function staticSet_gameKeyEventHandler(value) {
+        if (::GameInitializedEventHandler.jclinitstate[0] != 3) jclinit(::GameInitializedEventHandler);
         ::jstatic["GameInitializedEventHandler.gameKeyEventHandler"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameInitializedEventHandler, ["gameKeyEventHandler"]);
+    }
     
 
     function jinit_GameInitializedEventHandler_0() {
+        if (::GameInitializedEventHandler.jclinitstate[0] != 3) jclinit(::GameInitializedEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_GameInitializedEventHandler();
         return this;

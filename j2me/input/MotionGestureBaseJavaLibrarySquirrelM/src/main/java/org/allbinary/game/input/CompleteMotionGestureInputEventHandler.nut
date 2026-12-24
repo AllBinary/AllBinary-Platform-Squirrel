@@ -19,22 +19,31 @@ class CompleteMotionGestureInputEventHandler extends ::BasicEventHandler {
     static jclassname = "CompleteMotionGestureInputEventHandler";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CompleteMotionGestureInputEventHandler"];
     list = null;
 
     function initFields_CompleteMotionGestureInputEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_SINGLETON() {
-        if (!("CompleteMotionGestureInputEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- null;
-            ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- ::CompleteMotionGestureInputEventHandler().jinit_CompleteMotionGestureInputEventHandler_0();
+        if (::CompleteMotionGestureInputEventHandler.jclinitstate[0] != 3) {
+            jclinit(::CompleteMotionGestureInputEventHandler);
+            if (!("CompleteMotionGestureInputEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- null;
+                ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- ::CompleteMotionGestureInputEventHandler().jinit_CompleteMotionGestureInputEventHandler_0();
+            }
         }
         return ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::CompleteMotionGestureInputEventHandler.jclinitstate[0] != 3) jclinit(::CompleteMotionGestureInputEventHandler);
         ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CompleteMotionGestureInputEventHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class CompleteMotionGestureInputEventHandler extends ::BasicEventHandler {
     
 
     function jinit_CompleteMotionGestureInputEventHandler_0() {
+        if (::CompleteMotionGestureInputEventHandler.jclinitstate[0] != 3) jclinit(::CompleteMotionGestureInputEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_CompleteMotionGestureInputEventHandler();
         return this;
@@ -69,7 +79,7 @@ class CompleteMotionGestureInputEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local completeMotionGestureInputEventListener = this.list.objectArray[index];
                 completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent_1(eventObject);

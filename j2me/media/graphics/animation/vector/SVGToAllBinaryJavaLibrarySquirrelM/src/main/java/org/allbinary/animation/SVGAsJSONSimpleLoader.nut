@@ -19,6 +19,7 @@ class SVGAsJSONSimpleLoader extends ::JObject {
     static jclassname = "SVGAsJSONSimpleLoader";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SVGAsJSONSimpleLoader"];
     graphicsStrings = null;
     shapeTypeFactory = null;
     KEY_SVG = null;
@@ -62,21 +63,30 @@ class SVGAsJSONSimpleLoader extends ::JObject {
     }
 
     function jinit_SVGAsJSONSimpleLoader_0() {
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) jclinit(::SVGAsJSONSimpleLoader);
         base.jinit_JObject_0();
         this.initFields_SVGAsJSONSimpleLoader();
         return this;
     }
     function staticGet_instance() {
-        if (!("SVGAsJSONSimpleLoader.instance" in ::jstatic)) {
-            ::jstatic["SVGAsJSONSimpleLoader.instance"] <- null;
-            ::jstatic["SVGAsJSONSimpleLoader.instance"] <- ::SVGAsJSONSimpleLoader().jinit_SVGAsJSONSimpleLoader_0();
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) {
+            jclinit(::SVGAsJSONSimpleLoader);
+            if (!("SVGAsJSONSimpleLoader.instance" in ::jstatic)) {
+                ::jstatic["SVGAsJSONSimpleLoader.instance"] <- null;
+                ::jstatic["SVGAsJSONSimpleLoader.instance"] <- ::SVGAsJSONSimpleLoader().jinit_SVGAsJSONSimpleLoader_0();
+            }
         }
         return ::jstatic["SVGAsJSONSimpleLoader.instance"];
     }
     function staticSet_instance(value) {
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) jclinit(::SVGAsJSONSimpleLoader);
         ::jstatic["SVGAsJSONSimpleLoader.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SVGAsJSONSimpleLoader, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -155,8 +165,8 @@ class SVGAsJSONSimpleLoader extends ::JObject {
         local cx = this.readInt_2(circle, this.KEY_CX);
         local cy = this.readInt_2(circle, this.KEY_CY);
         local radius = this.readInt_2(circle, this.KEY_R);
-        for (local index = 0; (index <= this.CIRCLE_SEGMENTS); index++) {
-            local angle = ((((::Math.staticGet_PI() * 2.0) * index)) / this.CIRCLE_SEGMENTS);
+        for (local index = 0; (index <= this.CIRCLE_SEGMENTS); index += (index != 2147483647 ? 1 : -4294967295)) {
+            local angle = ((((::Math.staticGet_PI() * 2.0) * (index).tofloat())) / ((this.CIRCLE_SEGMENTS).tofloat()).tofloat());
             local x = jint(::Math.round_1(((cx).tofloat() + ((::Math.cos_1(angle) * (radius).tofloat())))));
             local y = jint(::Math.round_1(((cy).tofloat() + ((::Math.sin_1(angle) * (radius).tofloat())))));
             this.addPoint_3(pointVector, x, y);
@@ -250,6 +260,7 @@ class SVGAsJSONSimpleLoader extends ::JObject {
     
 
     function main_1(args) {
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) jclinit(::SVGAsJSONSimpleLoader);
         local svgAsJson = ((((((((("{\"svg\": {\n" + "    \"rect\": {\n") + "        \"width\": 20,\n") + "        \"fill\": \"#008c00\",\n") + "        \"height\": 20\n") + "    },\n") + "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n") + "    \"width\": 20,\n") + "    \"height\": 20\n") + "}}\n");
         local points = ::SVGAsJSONSimpleLoader.getInstance_0().load_1(svgAsJson);
         local stringBuilder = ::StringMaker().jinit_StringMaker_0();
@@ -257,7 +268,7 @@ class SVGAsJSONSimpleLoader extends ::JObject {
         for (local index = 0; (index < size); index++) {
             local size2 = points[index].len();
             for (local index2 = 0; (index2 < size2); index2++) {
-                stringBuilder.appendint_1(jint(points[index][index2]));
+                stringBuilder.appendint_1(points[index][index2]);
                 stringBuilder.append_1(::CommonSeps.getInstance_0().COMMA);
             }
         }

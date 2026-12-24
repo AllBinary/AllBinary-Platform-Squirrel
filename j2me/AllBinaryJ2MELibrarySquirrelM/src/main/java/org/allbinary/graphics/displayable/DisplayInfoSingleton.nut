@@ -19,6 +19,7 @@ class DisplayInfoSingleton extends ::JObject {
     static jclassname = "DisplayInfoSingleton";
     static jpackage = "org.allbinary.graphics.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DisplayInfoSingleton"];
     logUtil = null;
     commonLabels = null;
     commonSeps = null;
@@ -69,17 +70,17 @@ class DisplayInfoSingleton extends ::JObject {
         this.last = jnewarray(4, 0);
         this.lastHalf = jnewarray(4, 0);
         this.full = jnewarray(4, 0);
-        this.top = 0;
-        this.left = 0;
-        this.xOffset = 0;
-        this.yOffset = 0;
-        this.scaleLargestTo = 0.0;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.WIDTH = 0;
         this.HEIGHT = 1;
         this.CUSTOM_WIDTH = 2;
         this.CUSTOM_HEIGHT = 3;
         this.scalableListener = ::BaseScalable().jinit_BaseScalable_0();
-        this.displayRatio = 0.0;
+        ;
         this.ratio = jtofloat(1.0);
         this.SET_LAST_SIZE_METHOD_NAME = "setLastSize";
         this.FULL_WIDTH = " FullWidth: ";
@@ -99,16 +100,24 @@ class DisplayInfoSingleton extends ::JObject {
         this.LAST_HALF = "lastHalf";
     }
     function staticGet_SINGLETON() {
-        if (!("DisplayInfoSingleton.SINGLETON" in ::jstatic)) {
-            ::jstatic["DisplayInfoSingleton.SINGLETON"] <- null;
-            ::jstatic["DisplayInfoSingleton.SINGLETON"] <- ::DisplayInfoSingleton().jinit_DisplayInfoSingleton_0();
+        if (::DisplayInfoSingleton.jclinitstate[0] != 3) {
+            jclinit(::DisplayInfoSingleton);
+            if (!("DisplayInfoSingleton.SINGLETON" in ::jstatic)) {
+                ::jstatic["DisplayInfoSingleton.SINGLETON"] <- null;
+                ::jstatic["DisplayInfoSingleton.SINGLETON"] <- ::DisplayInfoSingleton().jinit_DisplayInfoSingleton_0();
+            }
         }
         return ::jstatic["DisplayInfoSingleton.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::DisplayInfoSingleton.jclinitstate[0] != 3) jclinit(::DisplayInfoSingleton);
         ::jstatic["DisplayInfoSingleton.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DisplayInfoSingleton, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -117,6 +126,7 @@ class DisplayInfoSingleton extends ::JObject {
     
 
     function jinit_DisplayInfoSingleton_0() {
+        if (::DisplayInfoSingleton.jclinitstate[0] != 3) jclinit(::DisplayInfoSingleton);
         base.jinit_JObject_0();
         this.initFields_DisplayInfoSingleton();
         local size = this.last.len();
@@ -175,8 +185,8 @@ class DisplayInfoSingleton extends ::JObject {
         this.logUtil.putF_3(stringMaker.append_1(this.FULL_WIDTH).appendint_1(aFullWidth).append_1(this.FULL_HEIGHT).appendint_1(aFullHeight).append_1(this.toString_0()).toString_0(), this, this.SET_LAST_SIZE_METHOD_NAME);
         local operatingSystemInterface = ::OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0();
         if (operatingSystemInterface.isOverScan_0()) {
-            aLastWidth = jint(jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
-            aLastHeight = jint(jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
+            aLastWidth = (jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
+            aLastHeight = (jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
         }
         if (operatingSystemInterface.isScalable_0()) {
             if (this.isPortraitWH_2(aLastWidth, aLastHeight)) {
@@ -216,9 +226,9 @@ class DisplayInfoSingleton extends ::JObject {
         this.full[this.WIDTH] = aFullWidth;
         this.full[this.HEIGHT] = aFullHeight;
         this.last[this.WIDTH] = aLastWidth;
-        this.lastHalf[this.WIDTH] = ((this.last[this.WIDTH] >> (1 & 31)));
+        { local jix1 = this.WIDTH; this.lastHalf[jix1] = ((this.last[this.WIDTH] >> (1 & 31))) };
         this.last[this.HEIGHT] = aLastHeight;
-        this.lastHalf[this.HEIGHT] = ((this.last[this.HEIGHT] >> (1 & 31)));
+        { local jix1 = this.HEIGHT; this.lastHalf[jix1] = ((this.last[this.HEIGHT] >> (1 & 31))) };
         ::SWTJOGLProcessor.getInstance_0().setCustom_3(aLastWidth, aLastHeight, this.ratio);
         this.add_1(this.SET_LAST_SIZE_METHOD_NAME);
     }
@@ -299,8 +309,8 @@ class DisplayInfoSingleton extends ::JObject {
                 this.logUtil.putF_3(stringMaker.append_1(this.UPDATE_FROM_ORIENTATION_CHANGE).toString_0(), this, this.commonStrings.UPDATE);
                 local operatingSystemInterface = ::OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0();
                 if (operatingSystemInterface.isOverScan_0()) {
-                    aLastWidth = jint(jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
-                    aLastHeight = jint(jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
+                    aLastWidth = (jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
+                    aLastHeight = (jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
                 }
                 if (operatingSystemInterface.isScalable_0()) {
                     if (this.isPortraitWH_2(aLastWidth, aLastHeight)) {
@@ -340,9 +350,9 @@ class DisplayInfoSingleton extends ::JObject {
                 this.full[this.WIDTH] = aFullWidth;
                 this.full[this.HEIGHT] = aFullHeight;
                 this.last[this.WIDTH] = aLastWidth;
-                this.lastHalf[this.WIDTH] = ((this.last[this.WIDTH] >> (1 & 31)));
+                { local jix1 = this.WIDTH; this.lastHalf[jix1] = ((this.last[this.WIDTH] >> (1 & 31))) };
                 this.last[this.HEIGHT] = aLastHeight;
-                this.lastHalf[this.HEIGHT] = ((this.last[this.HEIGHT] >> (1 & 31)));
+                { local jix1 = this.HEIGHT; this.lastHalf[jix1] = ((this.last[this.HEIGHT] >> (1 & 31))) };
                 ::SWTJOGLProcessor.getInstance_0().setCustom_3(aLastWidth, aLastHeight, this.ratio);
                 this.add_1(this.commonStrings.UPDATE);
             }
@@ -439,9 +449,9 @@ class DisplayInfoSingleton extends ::JObject {
 
     function setCustom_2(width, height) {
         this.last[this.CUSTOM_WIDTH] = width;
-        this.lastHalf[this.CUSTOM_WIDTH] = ((this.last[this.CUSTOM_WIDTH] >> (1 & 31)));
+        { local jix1 = this.CUSTOM_WIDTH; this.lastHalf[jix1] = ((this.last[this.CUSTOM_WIDTH] >> (1 & 31))) };
         this.last[this.CUSTOM_HEIGHT] = height;
-        this.lastHalf[this.CUSTOM_HEIGHT] = ((this.last[this.CUSTOM_HEIGHT] >> (1 & 31)));
+        { local jix1 = this.CUSTOM_HEIGHT; this.lastHalf[jix1] = ((this.last[this.CUSTOM_HEIGHT] >> (1 & 31))) };
     }
     
 

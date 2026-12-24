@@ -34,7 +34,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory extends ::JObject {
         ;
         ;
         ;
-        this.initialized = false;
+        ;
     }
     
 

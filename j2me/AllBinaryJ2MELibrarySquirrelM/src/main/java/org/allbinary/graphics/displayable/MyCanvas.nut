@@ -41,7 +41,7 @@ class MyCanvas extends ::Canvas {
         ;
         ;
         this.commandListener = ::NullCommandListener.staticGet_NULL_COMMAND_LISTENER();
-        this.paused = false;
+        ;
         this.touchME = ::TouchJ2ME().jinit_TouchJ2ME_0();
     }
     
@@ -157,7 +157,7 @@ class MyCanvas extends ::Canvas {
     }
     
 
-    function draw_1(graphics) {
+    function draw_1_jGraphics_(graphics) {
     }
     
 

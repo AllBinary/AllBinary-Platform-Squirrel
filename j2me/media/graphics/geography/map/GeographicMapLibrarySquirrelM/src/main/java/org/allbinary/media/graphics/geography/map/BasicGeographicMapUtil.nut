@@ -19,6 +19,7 @@ class BasicGeographicMapUtil extends ::JObject {
     static jclassname = "BasicGeographicMapUtil";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGeographicMapUtil"];
     logUtil = null;
 
     function initFields_BasicGeographicMapUtil() {
@@ -26,21 +27,30 @@ class BasicGeographicMapUtil extends ::JObject {
     }
 
     function jinit_BasicGeographicMapUtil_0() {
+        if (::BasicGeographicMapUtil.jclinitstate[0] != 3) jclinit(::BasicGeographicMapUtil);
         base.jinit_JObject_0();
         this.initFields_BasicGeographicMapUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicGeographicMapUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicGeographicMapUtil.instance"] <- null;
-            ::jstatic["BasicGeographicMapUtil.instance"] <- ::BasicGeographicMapUtil().jinit_BasicGeographicMapUtil_0();
+        if (::BasicGeographicMapUtil.jclinitstate[0] != 3) {
+            jclinit(::BasicGeographicMapUtil);
+            if (!("BasicGeographicMapUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicGeographicMapUtil.instance"] <- null;
+                ::jstatic["BasicGeographicMapUtil.instance"] <- ::BasicGeographicMapUtil().jinit_BasicGeographicMapUtil_0();
+            }
         }
         return ::jstatic["BasicGeographicMapUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicGeographicMapUtil.jclinitstate[0] != 3) jclinit(::BasicGeographicMapUtil);
         ::jstatic["BasicGeographicMapUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicGeographicMapUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -56,9 +66,9 @@ class BasicGeographicMapUtil extends ::JObject {
         case 1:
                 return oldGeographicMapCellPosition.getRow_0();
         case 2:
-                return (oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE);
+                return jint(oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE);
         case 3:
-                return (oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE);
+                return jint(oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE);
         default:
                 throw ::Exception().jinit_Exception_1("Only Four Directions");
         }
@@ -69,9 +79,9 @@ class BasicGeographicMapUtil extends ::JObject {
         local LOCATION_CHANGE = 1;
         switch (direction) {
         case 0:
-                return (oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE);
+                return jint(oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE);
         case 1:
-                return (oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE);
+                return jint(oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE);
         case 2:
                 return oldGeographicMapCellPosition.getColumn_0();
         case 3:
@@ -105,9 +115,9 @@ class BasicGeographicMapUtil extends ::JObject {
         local geographicMapInterface = null;
         local size = geographicMapInterfaceArray.len();
         local count = 0;
-        for (local index = jint(size + startIndex); (--index >= startIndex); ) {
+        for (local index = jint(size + startIndex); ((--index == -2147483649 ? (index += 4294967296) : index) >= startIndex); ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            tiledLayerArray[count++] = geographicMapInterface.getAllBinaryTiledLayer_0();
+            { local jix1 = count++; tiledLayerArray[jix1] = geographicMapInterface.getAllBinaryTiledLayer_0() };
         }
         return tiledLayerArray;
     }
@@ -116,7 +126,7 @@ class BasicGeographicMapUtil extends ::JObject {
     function move_3(geographicMapInterfaceArray, dx, dy) {
         local geographicMapInterface = null;
         local size = geographicMapInterfaceArray.len();
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
             geographicMapInterface.getAllBinaryTiledLayer_0().moveDXY_2(dx, dy);
         }
@@ -126,7 +136,7 @@ class BasicGeographicMapUtil extends ::JObject {
     function setPosition_3(geographicMapInterfaceArray, x, y) {
         local geographicMapInterface = null;
         local size = geographicMapInterfaceArray.len();
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
             geographicMapInterface.getAllBinaryTiledLayer_0().setPosition_3(x, y, geographicMapInterface.getAllBinaryTiledLayer_0().getZP_0());
         }

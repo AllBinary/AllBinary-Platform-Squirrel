@@ -19,6 +19,7 @@ class StringUtil extends ::JObject {
     static jclassname = "StringUtil";
     static jpackage = "org.allbinary.logic.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StringUtil"];
     INIT_STRING = null;
     NULL_STRING = null;
     EMPTY_STRING = null;
@@ -35,16 +36,24 @@ class StringUtil extends ::JObject {
         this.stringArray = jnewarray(0, null);
     }
     function staticGet_instance() {
-        if (!("StringUtil.instance" in ::jstatic)) {
-            ::jstatic["StringUtil.instance"] <- null;
-            ::jstatic["StringUtil.instance"] <- ::StringUtil().jinit_StringUtil_0();
+        if (::StringUtil.jclinitstate[0] != 3) {
+            jclinit(::StringUtil);
+            if (!("StringUtil.instance" in ::jstatic)) {
+                ::jstatic["StringUtil.instance"] <- null;
+                ::jstatic["StringUtil.instance"] <- ::StringUtil().jinit_StringUtil_0();
+            }
         }
         return ::jstatic["StringUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::StringUtil.jclinitstate[0] != 3) jclinit(::StringUtil);
         ::jstatic["StringUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::StringUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@ class StringUtil extends ::JObject {
     
 
     function jinit_StringUtil_0() {
+        if (::StringUtil.jclinitstate[0] != 3) jclinit(::StringUtil);
         base.jinit_JObject_0();
         this.initFields_StringUtil();
         return this;
@@ -74,7 +84,7 @@ class StringUtil extends ::JObject {
         local size = string.length_0();
         for (local index = 0; (index < size); index++) {
             if ((string.charAt_1(index) == aChar)) {
-                count++;
+                count += (count != 2147483647 ? 1 : -4294967295);
             }
         }
         return count;

@@ -20,20 +20,29 @@ class SystemProperties extends ::JObject {
     static jclassname = "SystemProperties";
     static jpackage = "org.allbinary.logic.system.os";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SystemProperties"];
 
     function initFields_SystemProperties() {
     }
     function staticGet_instance() {
-        if (!("SystemProperties.instance" in ::jstatic)) {
-            ::jstatic["SystemProperties.instance"] <- null;
-            ::jstatic["SystemProperties.instance"] <- ::SystemProperties().jinit_SystemProperties_0();
+        if (::SystemProperties.jclinitstate[0] != 3) {
+            jclinit(::SystemProperties);
+            if (!("SystemProperties.instance" in ::jstatic)) {
+                ::jstatic["SystemProperties.instance"] <- null;
+                ::jstatic["SystemProperties.instance"] <- ::SystemProperties().jinit_SystemProperties_0();
+            }
         }
         return ::jstatic["SystemProperties.instance"];
     }
     function staticSet_instance(value) {
+        if (::SystemProperties.jclinitstate[0] != 3) jclinit(::SystemProperties);
         ::jstatic["SystemProperties.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SystemProperties, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -42,6 +51,7 @@ class SystemProperties extends ::JObject {
     
 
     function jinit_SystemProperties_0() {
+        if (::SystemProperties.jclinitstate[0] != 3) jclinit(::SystemProperties);
         base.jinit_JObject_0();
         this.initFields_SystemProperties();
         return this;

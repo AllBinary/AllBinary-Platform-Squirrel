@@ -19,6 +19,7 @@ class CollidableDestroyableDamageableLayer extends ::CollidableCompositeLayer {
     static jclassname = "CollidableDestroyableDamageableLayer";
     static jpackage = "org.allbinary.game.layer.special";
     static jinterfaces = " DestroyableInterface DamageableInterface PickupCompositeInterface SpecialGameInputInterface ";
+    static jclinitstate = [0, "CollidableDestroyableDamageableLayer"];
     groupInterface = null;
     readyForExplosion = false;
     initWidth = 0;
@@ -35,12 +36,12 @@ class CollidableDestroyableDamageableLayer extends ::CollidableCompositeLayer {
 
     function initFields_CollidableDestroyableDamageableLayer() {
         ;
-        this.readyForExplosion = false;
         ;
         ;
-        this.initX = 0;
-        this.initY = 0;
-        this.initZ = 0;
+        ;
+        ;
+        ;
+        ;
         this.partInterfaceArrayP = ::PartInterfaceUtil.getZeroArray_0();
         ;
         this.allBinaryGameLayerManagerP = ::AllBinaryGameLayerManager.getNullInstance_0();
@@ -49,30 +50,37 @@ class CollidableDestroyableDamageableLayer extends ::CollidableCompositeLayer {
         this.isDropped = false;
     }
     function staticGet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() {
-        if (!("CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER" in ::jstatic)) {
-            ::jstatic["CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER"] <- null;
-            ::jstatic["CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::CollidableDestroyableDamageableLayer.jclinitstate[0] != 3) {
+            jclinit(::CollidableDestroyableDamageableLayer);
+            if (!("CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER" in ::jstatic)) {
+                ::jstatic["CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER"] <- null;
+                ::jstatic["CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER"];
     }
     function staticSet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(value) {
+        if (::CollidableDestroyableDamageableLayer.jclinitstate[0] != 3) jclinit(::CollidableDestroyableDamageableLayer);
         ::jstatic["CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER"] <- value;
         return value;
     };
     function staticGet_READYFOREXPLOSION() {
-        if (!("CollidableDestroyableDamageableLayer.READYFOREXPLOSION" in ::jstatic)) {
-            ::jstatic["CollidableDestroyableDamageableLayer.READYFOREXPLOSION"] <- null;
-            ::jstatic["CollidableDestroyableDamageableLayer.READYFOREXPLOSION"] <- "ReadyForExplosion: ";
-        }
+        if (!("CollidableDestroyableDamageableLayer.READYFOREXPLOSION" in ::jstatic)) ::jstatic["CollidableDestroyableDamageableLayer.READYFOREXPLOSION"] <- "ReadyForExplosion: ";
         return ::jstatic["CollidableDestroyableDamageableLayer.READYFOREXPLOSION"];
     }
     function staticSet_READYFOREXPLOSION(value) {
+        if (::CollidableDestroyableDamageableLayer.jclinitstate[0] != 3) jclinit(::CollidableDestroyableDamageableLayer);
         ::jstatic["CollidableDestroyableDamageableLayer.READYFOREXPLOSION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CollidableDestroyableDamageableLayer, ["NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER", "READYFOREXPLOSION"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::CollidableDestroyableDamageableLayer.jclinitstate[0] != 3) jclinit(::CollidableDestroyableDamageableLayer);
         if ((::CollidableDestroyableDamageableLayer.staticGet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::CollidableDestroyableDamageableLayer.staticSet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(::CollidableDestroyableDamageableLayer().jinit_CollidableDestroyableDamageableLayer_4(::BasicGroupFactory.getInstance_0().NONE_ARRAY, ::StringUtil.getInstance_0().EMPTY_STRING, ::RectangleFactory.staticGet_SINGLETON(), ::ViewPositionBase.staticGet_NULL_VIEW_POSITION()));
         }
@@ -81,6 +89,7 @@ class CollidableDestroyableDamageableLayer extends ::CollidableCompositeLayer {
     
 
     function jinit_CollidableDestroyableDamageableLayer_4(groupInterface, name, layerInfo, viewPosition) {
+        if (::CollidableDestroyableDamageableLayer.jclinitstate[0] != 3) jclinit(::CollidableDestroyableDamageableLayer);
         base.jinit_CollidableCompositeLayer_4(name, layerInfo, viewPosition, ::CollidableNeverCollideBehaviorFactory.getInstance_0());
         this.initFields_CollidableDestroyableDamageableLayer();
         this.initWidth = layerInfo.getWidth_0();

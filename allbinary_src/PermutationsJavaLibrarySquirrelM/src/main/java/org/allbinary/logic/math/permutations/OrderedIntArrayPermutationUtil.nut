@@ -19,6 +19,7 @@ class OrderedIntArrayPermutationUtil extends ::JObject {
     static jclassname = "OrderedIntArrayPermutationUtil";
     static jpackage = "org.allbinary.logic.math.permutations";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OrderedIntArrayPermutationUtil"];
     TOTAL_ITERATIONS_TABLE = null;
     FINISHED = null;
 
@@ -27,16 +28,24 @@ class OrderedIntArrayPermutationUtil extends ::JObject {
         this.FINISHED = "\nFINISHED";
     }
     function staticGet_instance() {
-        if (!("OrderedIntArrayPermutationUtil.instance" in ::jstatic)) {
-            ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- null;
-            ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- ::OrderedIntArrayPermutationUtil().jinit_OrderedIntArrayPermutationUtil_0();
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) {
+            jclinit(::OrderedIntArrayPermutationUtil);
+            if (!("OrderedIntArrayPermutationUtil.instance" in ::jstatic)) {
+                ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- null;
+                ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- ::OrderedIntArrayPermutationUtil().jinit_OrderedIntArrayPermutationUtil_0();
+            }
         }
         return ::jstatic["OrderedIntArrayPermutationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) jclinit(::OrderedIntArrayPermutationUtil);
         ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OrderedIntArrayPermutationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@ class OrderedIntArrayPermutationUtil extends ::JObject {
     
 
     function jinit_OrderedIntArrayPermutationUtil_0() {
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) jclinit(::OrderedIntArrayPermutationUtil);
         base.jinit_JObject_0();
         this.initFields_OrderedIntArrayPermutationUtil();
         return this;
@@ -62,12 +72,12 @@ class OrderedIntArrayPermutationUtil extends ::JObject {
             j = jint(j - 1);
         }
         this.swap_3(data, jint(i - 1), jint(j - 1));
-        i++;
+        i += (i != 2147483647 ? 1 : -4294967295);
         j = length;
         while ((i < j)) {
             this.swap_3(data, jint(i - 1), jint(j - 1));
-            i++;
-            j--;
+            i += (i != 2147483647 ? 1 : -4294967295);
+            j -= (j != -2147483648 ? 1 : -4294967295);
         }
     }
     
@@ -82,7 +92,7 @@ class OrderedIntArrayPermutationUtil extends ::JObject {
     function factorial_1(dataLength) {
         local temp = 1;
         if ((dataLength > 1)) {
-            for (local i = 1; (i <= dataLength); i++) {
+            for (local i = 1; (i <= dataLength); i += (i != 2147483647 ? 1 : -4294967295)) {
                 temp = (temp * i);
             }
         }
@@ -103,6 +113,7 @@ class OrderedIntArrayPermutationUtil extends ::JObject {
     
 
     function main_1(args) {
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) jclinit(::OrderedIntArrayPermutationUtil);
         local TOTAL = 3;
         local data = jnewarray(TOTAL, 0);
         for (local i = 0; (i < TOTAL); i++) {

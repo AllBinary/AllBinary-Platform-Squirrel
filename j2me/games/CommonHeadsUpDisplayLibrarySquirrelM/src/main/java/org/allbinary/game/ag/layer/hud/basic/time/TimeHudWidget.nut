@@ -29,7 +29,7 @@ class TimeHudWidget extends ::BasicHud {
     function initFields_TimeHudWidget() {
         this.TIME_STRING = "Time ";
         this.TIME_CHAR_ARRAY = ['T', 'i', 'm', 'e', ' '];
-        this.offset = 0;
+        ;
         this.string = ::PrimitiveLongSingleton.getInstance_0().ZERO;
         this.totalDigits = 1;
         ;
@@ -53,8 +53,8 @@ class TimeHudWidget extends ::BasicHud {
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.updateMaxWidth = (font.getSize_0() * 5);
-        this.offset = (font.stringWidth_1(this.TIME_STRING) + ::MyFontProcessor.defaultStringWidth_2(font, 3));
+        this.updateMaxWidth = jint(font.getSize_0() * 5);
+        this.offset = jint(font.stringWidth_1(this.TIME_STRING) + ::MyFontProcessor.defaultStringWidth_2(font, 3));
         base.updateMeasurement_1(graphics);
     }
     

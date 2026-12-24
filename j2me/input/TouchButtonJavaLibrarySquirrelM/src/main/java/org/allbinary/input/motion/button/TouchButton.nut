@@ -44,9 +44,9 @@ class TouchButton extends ::Paintable {
         ;
         this.rectangleP = ::RectangleFactory.staticGet_SINGLETON();
         ;
-        this.animationX = 0;
-        this.animationY = 0;
-        this.hintAnimationY = 0;
+        ;
+        ;
+        ;
     }
     
 

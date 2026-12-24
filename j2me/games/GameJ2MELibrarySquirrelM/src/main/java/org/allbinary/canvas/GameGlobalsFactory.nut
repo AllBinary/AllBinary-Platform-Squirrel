@@ -19,6 +19,7 @@ class GameGlobalsFactory extends ::JObject {
     static jclassname = "GameGlobalsFactory";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameGlobalsFactory"];
     newCanvas = false;
     newDisplaybleTime = 0;
     point = null;
@@ -30,21 +31,30 @@ class GameGlobalsFactory extends ::JObject {
     }
 
     function jinit_GameGlobalsFactory_0() {
+        if (::GameGlobalsFactory.jclinitstate[0] != 3) jclinit(::GameGlobalsFactory);
         base.jinit_JObject_0();
         this.initFields_GameGlobalsFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameGlobalsFactory.instance" in ::jstatic)) {
-            ::jstatic["GameGlobalsFactory.instance"] <- null;
-            ::jstatic["GameGlobalsFactory.instance"] <- ::GameGlobalsFactory().jinit_GameGlobalsFactory_0();
+        if (::GameGlobalsFactory.jclinitstate[0] != 3) {
+            jclinit(::GameGlobalsFactory);
+            if (!("GameGlobalsFactory.instance" in ::jstatic)) {
+                ::jstatic["GameGlobalsFactory.instance"] <- null;
+                ::jstatic["GameGlobalsFactory.instance"] <- ::GameGlobalsFactory().jinit_GameGlobalsFactory_0();
+            }
         }
         return ::jstatic["GameGlobalsFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameGlobalsFactory.jclinitstate[0] != 3) jclinit(::GameGlobalsFactory);
         ::jstatic["GameGlobalsFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameGlobalsFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

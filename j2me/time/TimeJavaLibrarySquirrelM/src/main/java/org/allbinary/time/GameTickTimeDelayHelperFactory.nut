@@ -19,20 +19,29 @@ class GameTickTimeDelayHelperFactory extends ::JObject {
     static jclassname = "GameTickTimeDelayHelperFactory";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameTickTimeDelayHelperFactory"];
 
     function initFields_GameTickTimeDelayHelperFactory() {
     }
     function staticGet_instance() {
-        if (!("GameTickTimeDelayHelperFactory.instance" in ::jstatic)) {
-            ::jstatic["GameTickTimeDelayHelperFactory.instance"] <- null;
-            ::jstatic["GameTickTimeDelayHelperFactory.instance"] <- ::GameTickTimeDelayHelper().jinit_GameTickTimeDelayHelper_1(jint(-1));
+        if (::GameTickTimeDelayHelperFactory.jclinitstate[0] != 3) {
+            jclinit(::GameTickTimeDelayHelperFactory);
+            if (!("GameTickTimeDelayHelperFactory.instance" in ::jstatic)) {
+                ::jstatic["GameTickTimeDelayHelperFactory.instance"] <- null;
+                ::jstatic["GameTickTimeDelayHelperFactory.instance"] <- ::GameTickTimeDelayHelper().jinit_GameTickTimeDelayHelper_1(jint(-1));
+            }
         }
         return ::jstatic["GameTickTimeDelayHelperFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameTickTimeDelayHelperFactory.jclinitstate[0] != 3) jclinit(::GameTickTimeDelayHelperFactory);
         ::jstatic["GameTickTimeDelayHelperFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameTickTimeDelayHelperFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class GameTickTimeDelayHelperFactory extends ::JObject {
     
 
     function jinit_GameTickTimeDelayHelperFactory_0() {
+        if (::GameTickTimeDelayHelperFactory.jclinitstate[0] != 3) jclinit(::GameTickTimeDelayHelperFactory);
         base.jinit_JObject_0();
         this.initFields_GameTickTimeDelayHelperFactory();
         return this;

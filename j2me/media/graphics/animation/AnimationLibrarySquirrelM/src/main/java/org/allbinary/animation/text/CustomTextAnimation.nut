@@ -32,7 +32,7 @@ class CustomTextAnimation extends ::TextAnimation {
         ;
         this.lastText = ::StringUtil.getInstance_0().INIT_STRING;
         this.hasChanged = true;
-        this.textWidth = 0;
+        ;
     }
     
 

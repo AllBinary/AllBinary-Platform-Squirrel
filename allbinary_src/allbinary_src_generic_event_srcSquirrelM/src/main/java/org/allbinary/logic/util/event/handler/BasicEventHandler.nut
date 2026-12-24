@@ -69,7 +69,7 @@ class BasicEventHandler extends ::JObject {
                     throw jcaught0;
                 }
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return stringBuffer.toString_0();
     }
@@ -121,7 +121,7 @@ class BasicEventHandler extends ::JObject {
                     throw jcaught1;
                 }
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
     }
     

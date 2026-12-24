@@ -19,30 +19,40 @@ class WorkWaypoint extends ::Waypoint {
     static jclassname = "WorkWaypoint";
     static jpackage = "org.allbinary.game.layer.waypoint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WorkWaypoint"];
 
     function initFields_WorkWaypoint() {
     }
     function staticGet_ID() {
-        if (!("WorkWaypoint.ID" in ::jstatic)) {
-            ::jstatic["WorkWaypoint.ID"] <- null;
-            ::jstatic["WorkWaypoint.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(25);
+        if (::WorkWaypoint.jclinitstate[0] != 3) {
+            jclinit(::WorkWaypoint);
+            if (!("WorkWaypoint.ID" in ::jstatic)) {
+                ::jstatic["WorkWaypoint.ID"] <- null;
+                ::jstatic["WorkWaypoint.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(25);
+            }
         }
         return ::jstatic["WorkWaypoint.ID"];
     }
     function staticSet_ID(value) {
+        if (::WorkWaypoint.jclinitstate[0] != 3) jclinit(::WorkWaypoint);
         ::jstatic["WorkWaypoint.ID"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::WorkWaypoint, ["ID"]);
+    }
     
 
     function jinit_WorkWaypoint_1(ownerLayer) {
+        if (::WorkWaypoint.jclinitstate[0] != 3) jclinit(::WorkWaypoint);
         base.jinit_Waypoint_2(ownerLayer, ::WorkSound.getInstance_0());
         this.initFields_WorkWaypoint();
         return this;
     }
     
 
-    function visit_1(unitLayer) {
+    function visit_1_jUnitLayer_(unitLayer) {
         if ((unitLayer.getGroupInterface_0()[0] != this.ownerLayer.getGroupInterface_0()[0])) {
             return;
         }
@@ -52,7 +62,7 @@ class WorkWaypoint extends ::Waypoint {
             local outOfResources = true;
             local geologicalGeographicMapCellPosition = null;
             local geologicalResource = null;
-            for (local index = occupyList.size_0(); (--index >= 0); ) {
+            for (local index = occupyList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 geologicalGeographicMapCellPosition = occupyList.get_1(index);
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource_0();
                 if ((geologicalResource.getTotal_0() >= 1)) {

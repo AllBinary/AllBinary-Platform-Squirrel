@@ -19,6 +19,7 @@ class CombatBaseBehavior extends ::JObject {
     static jclassname = "CombatBaseBehavior";
     static jpackage = "org.allbinary.game.combat";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CombatBaseBehavior"];
     damageableBaseBehavior = null;
     destroyableBaseBehavior = null;
     readyForExplosion = false;
@@ -26,22 +27,31 @@ class CombatBaseBehavior extends ::JObject {
     function initFields_CombatBaseBehavior() {
         ;
         ;
-        this.readyForExplosion = false;
+        ;
     }
     function staticGet_NULL_COMBAT_BEHAVIOR() {
-        if (!("CombatBaseBehavior.NULL_COMBAT_BEHAVIOR" in ::jstatic)) {
-            ::jstatic["CombatBaseBehavior.NULL_COMBAT_BEHAVIOR"] <- null;
-            ::jstatic["CombatBaseBehavior.NULL_COMBAT_BEHAVIOR"] <- ::CombatBaseBehavior().jinit_CombatBaseBehavior_2(::DamageableBaseBehavior.getInstance_0(), ::DestroyableBaseBehavior.getInstance_0());
+        if (::CombatBaseBehavior.jclinitstate[0] != 3) {
+            jclinit(::CombatBaseBehavior);
+            if (!("CombatBaseBehavior.NULL_COMBAT_BEHAVIOR" in ::jstatic)) {
+                ::jstatic["CombatBaseBehavior.NULL_COMBAT_BEHAVIOR"] <- null;
+                ::jstatic["CombatBaseBehavior.NULL_COMBAT_BEHAVIOR"] <- ::CombatBaseBehavior().jinit_CombatBaseBehavior_2(::DamageableBaseBehavior.getInstance_0(), ::DestroyableBaseBehavior.getInstance_0());
+            }
         }
         return ::jstatic["CombatBaseBehavior.NULL_COMBAT_BEHAVIOR"];
     }
     function staticSet_NULL_COMBAT_BEHAVIOR(value) {
+        if (::CombatBaseBehavior.jclinitstate[0] != 3) jclinit(::CombatBaseBehavior);
         ::jstatic["CombatBaseBehavior.NULL_COMBAT_BEHAVIOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CombatBaseBehavior, ["NULL_COMBAT_BEHAVIOR"]);
+    }
     
 
     function jinit_CombatBaseBehavior_2(damageableBaseBehavior, destroyableBaseBehavior) {
+        if (::CombatBaseBehavior.jclinitstate[0] != 3) jclinit(::CombatBaseBehavior);
         base.jinit_JObject_0();
         this.initFields_CombatBaseBehavior();
         this.damageableBaseBehavior = damageableBaseBehavior;

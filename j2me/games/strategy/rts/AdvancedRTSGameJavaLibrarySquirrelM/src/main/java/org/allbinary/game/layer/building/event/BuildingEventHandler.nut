@@ -19,23 +19,33 @@ class BuildingEventHandler extends ::BasicEventHandler {
     static jclassname = "BuildingEventHandler";
     static jpackage = "org.allbinary.game.layer.building.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BuildingEventHandler"];
 
     function initFields_BuildingEventHandler() {
     }
     function staticGet_eventHandler() {
-        if (!("BuildingEventHandler.eventHandler" in ::jstatic)) {
-            ::jstatic["BuildingEventHandler.eventHandler"] <- null;
-            ::jstatic["BuildingEventHandler.eventHandler"] <- ::BuildingEventHandler().jinit_BuildingEventHandler_0();
+        if (::BuildingEventHandler.jclinitstate[0] != 3) {
+            jclinit(::BuildingEventHandler);
+            if (!("BuildingEventHandler.eventHandler" in ::jstatic)) {
+                ::jstatic["BuildingEventHandler.eventHandler"] <- null;
+                ::jstatic["BuildingEventHandler.eventHandler"] <- ::BuildingEventHandler().jinit_BuildingEventHandler_0();
+            }
         }
         return ::jstatic["BuildingEventHandler.eventHandler"];
     }
     function staticSet_eventHandler(value) {
+        if (::BuildingEventHandler.jclinitstate[0] != 3) jclinit(::BuildingEventHandler);
         ::jstatic["BuildingEventHandler.eventHandler"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BuildingEventHandler, ["eventHandler"]);
+    }
     
 
     function jinit_BuildingEventHandler_0() {
+        if (::BuildingEventHandler.jclinitstate[0] != 3) jclinit(::BuildingEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_BuildingEventHandler();
         return this;

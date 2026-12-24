@@ -118,10 +118,10 @@ class AbPath extends ::JObject {
         } else {
             local beginIndex = tempPath.indexOf_1(this.commonSeps.COLON);
             if ((beginIndex >= 0)) {
-                beginIndex++;
+                beginIndex += (beginIndex != 2147483647 ? 1 : -4294967295);
                 while (((tempPath.charAt_1(beginIndex) == this.abPathData.SEPARATORCHAR) || (tempPath.charAt_1(beginIndex) == filePathData.SEPARATORCHAR))) {
-                    beginIndex++;
-                    this.numberOfSeps++;
+                    beginIndex += (beginIndex != 2147483647 ? 1 : -4294967295);
+                    this.numberOfSeps += (this.numberOfSeps != 2147483647 ? 1 : -4294967295);
                     if ((this.numberOfSeps > 2)) {
                         throw ::Exception().jinit_Exception_1("Should Not Have More Than Two Seps");
                     }

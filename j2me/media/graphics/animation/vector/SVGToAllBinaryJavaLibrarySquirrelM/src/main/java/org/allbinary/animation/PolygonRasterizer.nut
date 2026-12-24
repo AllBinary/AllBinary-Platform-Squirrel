@@ -5,26 +5,36 @@ class PolygonRasterizer extends ::JObject {
     static jclassname = "PolygonRasterizer";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PolygonRasterizer"];
 
     function initFields_PolygonRasterizer() {
     }
 
     function jinit_PolygonRasterizer_0() {
+        if (::PolygonRasterizer.jclinitstate[0] != 3) jclinit(::PolygonRasterizer);
         base.jinit_JObject_0();
         this.initFields_PolygonRasterizer();
         return this;
     }
     function staticGet_instance() {
-        if (!("PolygonRasterizer.instance" in ::jstatic)) {
-            ::jstatic["PolygonRasterizer.instance"] <- null;
-            ::jstatic["PolygonRasterizer.instance"] <- ::PolygonRasterizer().jinit_PolygonRasterizer_0();
+        if (::PolygonRasterizer.jclinitstate[0] != 3) {
+            jclinit(::PolygonRasterizer);
+            if (!("PolygonRasterizer.instance" in ::jstatic)) {
+                ::jstatic["PolygonRasterizer.instance"] <- null;
+                ::jstatic["PolygonRasterizer.instance"] <- ::PolygonRasterizer().jinit_PolygonRasterizer_0();
+            }
         }
         return ::jstatic["PolygonRasterizer.instance"];
     }
     function staticSet_instance(value) {
+        if (::PolygonRasterizer.jclinitstate[0] != 3) jclinit(::PolygonRasterizer);
         ::jstatic["PolygonRasterizer.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PolygonRasterizer, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -68,10 +78,10 @@ class PolygonRasterizer extends ::JObject {
             maxY = jint(height - 1);
         }
         local scanlineX = jnewarray(numPoints, 0);
-        for (local scanY = minY; (scanY <= maxY); scanY++) {
+        for (local scanY = minY; (scanY <= maxY); scanY += (scanY != 2147483647 ? 1 : -4294967295)) {
             local intersectCount = 0;
             for (local i = 0; (i < numPoints); i++) {
-                local next = ((jint(i + 1)) % numPoints);
+                local next = (numPoints != 0 ? (jint(i + 1)) % numPoints : ::jirem((jint(i + 1)), 0));
                 local x1 = x[i];
                 local y1 = y[i];
                 local x2 = x[next];
@@ -79,7 +89,7 @@ class PolygonRasterizer extends ::JObject {
                 if (((((y1 < scanY) && (y2 >= scanY))) || (((y2 < scanY) && (y1 >= scanY))))) {
                     if ((y2 != y1)) {
                         local interX = jint(x1 + jint(jint((jint(scanY - y1)) * (jint(x2 - x1))) / (jint(y2 - y1))));
-                        scanlineX[intersectCount++] = interX;
+                        { local jix1 = intersectCount++; scanlineX[jix1] = interX };
                     }
                 }
             }
@@ -92,7 +102,7 @@ class PolygonRasterizer extends ::JObject {
                     }
                 }
             }
-            for (local i = 0; (i < intersectCount); i = jint(i + 2)) {
+            for (local i = 0; (i < intersectCount); i += (i <= 2147483645 ? 2 : 2 - 4294967296)) {
                 if ((jint(i + 1) >= intersectCount)) {
                     break;
                 }
@@ -105,7 +115,7 @@ class PolygonRasterizer extends ::JObject {
                     endX = jint(width - 1);
                 }
                 local rowOffset = jint(scanY * width);
-                for (local pixelX = startX; (pixelX <= endX); pixelX++) {
+                for (local pixelX = startX; (pixelX <= endX); pixelX += (pixelX != 2147483647 ? 1 : -4294967295)) {
                     buffer[jint(rowOffset + pixelX)] = colorRGB;
                 }
             }

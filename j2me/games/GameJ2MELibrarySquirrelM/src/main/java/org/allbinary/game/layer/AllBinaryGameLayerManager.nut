@@ -19,6 +19,7 @@ class AllBinaryGameLayerManager extends ::AllBinaryLayerManager {
     static jclassname = "AllBinaryGameLayerManager";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryGameLayerManager"];
     backgroundBasicColor = null;
     foregroundBasicColor = null;
     gameInfo = null;
@@ -31,30 +32,43 @@ class AllBinaryGameLayerManager extends ::AllBinaryLayerManager {
         this.playerGameInputCompositeInterface = ::NullPlayerGameInputComposite.staticGet_NULL_PLAYER_GAME_INPUT_COMPOSITE();
     }
     function staticGet_NULL_ALLBINARY_LAYER_MANAGER() {
-        if (!("AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER" in ::jstatic)) {
-            ::jstatic["AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER"] <- null;
-            ::jstatic["AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::AllBinaryGameLayerManager.jclinitstate[0] != 3) {
+            jclinit(::AllBinaryGameLayerManager);
+            if (!("AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER" in ::jstatic)) {
+                ::jstatic["AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER"] <- null;
+                ::jstatic["AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER"];
     }
     function staticSet_NULL_ALLBINARY_LAYER_MANAGER(value) {
+        if (::AllBinaryGameLayerManager.jclinitstate[0] != 3) jclinit(::AllBinaryGameLayerManager);
         ::jstatic["AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER"] <- value;
         return value;
     };
     function staticGet_ID() {
-        if (!("AllBinaryGameLayerManager.ID" in ::jstatic)) {
-            ::jstatic["AllBinaryGameLayerManager.ID"] <- null;
-            ::jstatic["AllBinaryGameLayerManager.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(22);
+        if (::AllBinaryGameLayerManager.jclinitstate[0] != 3) {
+            jclinit(::AllBinaryGameLayerManager);
+            if (!("AllBinaryGameLayerManager.ID" in ::jstatic)) {
+                ::jstatic["AllBinaryGameLayerManager.ID"] <- null;
+                ::jstatic["AllBinaryGameLayerManager.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(22);
+            }
         }
         return ::jstatic["AllBinaryGameLayerManager.ID"];
     }
     function staticSet_ID(value) {
+        if (::AllBinaryGameLayerManager.jclinitstate[0] != 3) jclinit(::AllBinaryGameLayerManager);
         ::jstatic["AllBinaryGameLayerManager.ID"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AllBinaryGameLayerManager, ["NULL_ALLBINARY_LAYER_MANAGER", "ID"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::AllBinaryGameLayerManager.jclinitstate[0] != 3) jclinit(::AllBinaryGameLayerManager);
         if ((::AllBinaryGameLayerManager.staticGet_NULL_ALLBINARY_LAYER_MANAGER() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::AllBinaryGameLayerManager.staticSet_NULL_ALLBINARY_LAYER_MANAGER(::AllBinaryGameLayerManager().jinit_AllBinaryGameLayerManager_3(::BasicColorFactory.getInstance_0().BLACK, ::BasicColorFactory.getInstance_0().WHITE, ::GameInfo.staticGet_NONE()));
         }
@@ -63,6 +77,7 @@ class AllBinaryGameLayerManager extends ::AllBinaryLayerManager {
     
 
     function jinit_AllBinaryGameLayerManager_3(backgroundBasicColor, foregroundBasicColor, gameInfo) {
+        if (::AllBinaryGameLayerManager.jclinitstate[0] != 3) jclinit(::AllBinaryGameLayerManager);
         base.jinit_AllBinaryLayerManager_0();
         this.initFields_AllBinaryGameLayerManager();
         this.backgroundBasicColor = backgroundBasicColor;
@@ -91,7 +106,7 @@ class AllBinaryGameLayerManager extends ::AllBinaryLayerManager {
 
     function setBackgroundBasicColor_1(backgroundBasicColor) {
         this.backgroundBasicColor = backgroundBasicColor;
-        ::ItemColorFactory.getInstance_0().INVERT_PAINT = this.backgroundBasicColor.intValue_0();
+        { local jso1 = ::ItemColorFactory.getInstance_0(); jso1.INVERT_PAINT = this.backgroundBasicColor.intValue_0() };
     }
     
 
@@ -102,7 +117,7 @@ class AllBinaryGameLayerManager extends ::AllBinaryLayerManager {
 
     function setForegroundBasicColor_1(foregroundBasicColor) {
         this.foregroundBasicColor = foregroundBasicColor;
-        ::ItemColorFactory.getInstance_0().PAINT = this.foregroundBasicColor.intValue_0();
+        { local jso1 = ::ItemColorFactory.getInstance_0(); jso1.PAINT = this.foregroundBasicColor.intValue_0() };
     }
     
 

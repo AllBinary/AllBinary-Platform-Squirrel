@@ -19,22 +19,31 @@ class GeographicMapCellPositionEventHandler extends ::BasicEventHandler {
     static jclassname = "GeographicMapCellPositionEventHandler";
     static jpackage = "org.allbinary.media.graphics.geography.map.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapCellPositionEventHandler"];
     list = null;
 
     function initFields_GeographicMapCellPositionEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("GeographicMapCellPositionEventHandler.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- null;
-            ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- ::GeographicMapCellPositionEventHandler().jinit_GeographicMapCellPositionEventHandler_0();
+        if (::GeographicMapCellPositionEventHandler.jclinitstate[0] != 3) {
+            jclinit(::GeographicMapCellPositionEventHandler);
+            if (!("GeographicMapCellPositionEventHandler.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- null;
+                ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- ::GeographicMapCellPositionEventHandler().jinit_GeographicMapCellPositionEventHandler_0();
+            }
         }
         return ::jstatic["GeographicMapCellPositionEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapCellPositionEventHandler.jclinitstate[0] != 3) jclinit(::GeographicMapCellPositionEventHandler);
         ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GeographicMapCellPositionEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class GeographicMapCellPositionEventHandler extends ::BasicEventHandler {
     
 
     function jinit_GeographicMapCellPositionEventHandler_0() {
+        if (::GeographicMapCellPositionEventHandler.jclinitstate[0] != 3) jclinit(::GeographicMapCellPositionEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_GeographicMapCellPositionEventHandler();
         return this;
@@ -69,7 +79,7 @@ class GeographicMapCellPositionEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local miniMapLayer = this.list.get_1(index);
                 miniMapLayer.onGeographicMapCellPositionEvent_1(eventObject);
@@ -89,7 +99,7 @@ class GeographicMapCellPositionEventHandler extends ::BasicEventHandler {
 
     function fireRemoveEvent_1(eventObject) {
         local list = this.eventListenerInterfaceList;
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local miniMapLayer = this.list.get_1(index);
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent_1(eventObject);

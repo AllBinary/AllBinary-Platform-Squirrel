@@ -19,6 +19,7 @@ class ImageSwtRotationUtil extends ::JObject {
     static jclassname = "ImageSwtRotationUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageSwtRotationUtil"];
     logUtil = null;
     commonStrings = null;
     imageUtil = null;
@@ -35,16 +36,24 @@ class ImageSwtRotationUtil extends ::JObject {
         this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
     }
     function staticGet_instance() {
-        if (!("ImageSwtRotationUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageSwtRotationUtil.instance"] <- null;
-            ::jstatic["ImageSwtRotationUtil.instance"] <- ::ImageSwtRotationUtil().jinit_ImageSwtRotationUtil_0();
+        if (::ImageSwtRotationUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageSwtRotationUtil);
+            if (!("ImageSwtRotationUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageSwtRotationUtil.instance"] <- null;
+                ::jstatic["ImageSwtRotationUtil.instance"] <- ::ImageSwtRotationUtil().jinit_ImageSwtRotationUtil_0();
+            }
         }
         return ::jstatic["ImageSwtRotationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageSwtRotationUtil.jclinitstate[0] != 3) jclinit(::ImageSwtRotationUtil);
         ::jstatic["ImageSwtRotationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageSwtRotationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@ class ImageSwtRotationUtil extends ::JObject {
     
 
     function jinit_ImageSwtRotationUtil_0() {
+        if (::ImageSwtRotationUtil.jclinitstate[0] != 3) jclinit(::ImageSwtRotationUtil);
         base.jinit_JObject_0();
         this.initFields_ImageSwtRotationUtil();
         return this;
@@ -107,8 +117,8 @@ class ImageSwtRotationUtil extends ::JObject {
             columns = size;
         }
         rows = (jint(size / columns));
-        if (((size % columns) != 0)) {
-            rows++;
+        if (((columns != 0 ? size % columns : ::jirem(size, 0)) != 0)) {
+            rows += (rows != 2147483647 ? 1 : -4294967295);
         }
         local firstBufferedImage = bufferedImageArray[0];
         local imageData = firstBufferedImage.getImageData_0();
@@ -120,14 +130,14 @@ class ImageSwtRotationUtil extends ::JObject {
         local rowIndex = 0;
         local nextBufferedImage = null;
         for (local index = 0; (index < size); index++) {
-            if (((jint(index / 9) != 0) && ((index % 9) == 0))) {
-                rowIndex++;
+            if ((((index / 9) != 0) && ((index % 9) == 0))) {
+                rowIndex += (rowIndex != 2147483647 ? 1 : -4294967295);
                 columnIndex = 0;
             }
             nextBufferedImage = bufferedImageArray[index];
             imageData = nextBufferedImage.getImageData_0();
             gc.drawImage_9(bufferedImage, 0, 0, bufferedImage.getBounds_0().width, bufferedImage.getBounds_0().height, jint(imageData.width * columnIndex), jint(imageData.height * rowIndex), imageData.width, imageData.height);
-            columnIndex++;
+            columnIndex += (columnIndex != 2147483647 ? 1 : -4294967295);
         }
         gc.dispose_0();
         return bufferedImage;

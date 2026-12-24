@@ -36,7 +36,7 @@ class PreGameSelectionGameInputProcessor extends ::Processor {
         ;
         ;
         ;
-        this.abRunnable = ::PreGameSelectionRunnable().jinit_PreGameSelectionRunnable_1(this);
+        this.abRunnable = ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable().jinit_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable_2(this, this);
     }
     
 
@@ -108,20 +108,23 @@ class PreGameSelectionGameInputProcessor extends ::Processor {
     }
 }
 
-class PreGameSelectionRunnable extends ::ABRunnable {
-    static jclassname = "PreGameSelectionRunnable";
+class PreGameSelectionGameInputProcessor_PreGameSelectionRunnable extends ::ABRunnable {
+    static jclassname = "PreGameSelectionGameInputProcessor_PreGameSelectionRunnable";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    jouter = null;
     inputProcessor = null;
 
-    function initFields_PreGameSelectionRunnable() {
+    function initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_PreGameSelectionRunnable_1(inputProcessor) {
+        function jinit_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable_2(jouter, inputProcessor) {
             base.jinit_ABRunnable_0();
-            this.initFields_PreGameSelectionRunnable();
+            this.initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable();
+            this.jouter = jouter;
             this.inputProcessor = inputProcessor;
             return this;
         }

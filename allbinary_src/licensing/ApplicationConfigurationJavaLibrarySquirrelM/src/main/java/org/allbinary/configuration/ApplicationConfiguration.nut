@@ -5,6 +5,7 @@ class ApplicationConfiguration extends ::JObject {
     static jclassname = "ApplicationConfiguration";
     static jpackage = "org.allbinary.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ApplicationConfiguration"];
     logUtil = null;
     fullscreen = false;
     showTitleBar = false;
@@ -19,19 +20,28 @@ class ApplicationConfiguration extends ::JObject {
         this.FILE = "ReloadConfiguration.dat";
     }
     function staticGet_instance() {
-        if (!("ApplicationConfiguration.instance" in ::jstatic)) {
-            ::jstatic["ApplicationConfiguration.instance"] <- null;
-            ::jstatic["ApplicationConfiguration.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) {
+            jclinit(::ApplicationConfiguration);
+            if (!("ApplicationConfiguration.instance" in ::jstatic)) {
+                ::jstatic["ApplicationConfiguration.instance"] <- null;
+                ::jstatic["ApplicationConfiguration.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ApplicationConfiguration.instance"];
     }
     function staticSet_instance(value) {
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) jclinit(::ApplicationConfiguration);
         ::jstatic["ApplicationConfiguration.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ApplicationConfiguration, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) jclinit(::ApplicationConfiguration);
         if ((::ApplicationConfiguration.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::ApplicationConfiguration.staticSet_instance(::ApplicationConfiguration().jinit_ApplicationConfiguration_0());
         }
@@ -40,6 +50,7 @@ class ApplicationConfiguration extends ::JObject {
     
 
     function jinit_ApplicationConfiguration_0() {
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) jclinit(::ApplicationConfiguration);
         base.jinit_JObject_0();
         this.initFields_ApplicationConfiguration();
         try {

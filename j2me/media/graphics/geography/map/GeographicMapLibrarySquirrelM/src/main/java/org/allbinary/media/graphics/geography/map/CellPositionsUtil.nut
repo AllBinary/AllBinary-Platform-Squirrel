@@ -19,6 +19,7 @@ class CellPositionsUtil extends ::JObject {
     static jclassname = "CellPositionsUtil";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CellPositionsUtil"];
     reusableSingleThreadedSurroundingList = null;
     surroundArray = null;
 
@@ -28,21 +29,30 @@ class CellPositionsUtil extends ::JObject {
     }
 
     function jinit_CellPositionsUtil_0() {
+        if (::CellPositionsUtil.jclinitstate[0] != 3) jclinit(::CellPositionsUtil);
         base.jinit_JObject_0();
         this.initFields_CellPositionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CellPositionsUtil.instance" in ::jstatic)) {
-            ::jstatic["CellPositionsUtil.instance"] <- null;
-            ::jstatic["CellPositionsUtil.instance"] <- ::CellPositionsUtil().jinit_CellPositionsUtil_0();
+        if (::CellPositionsUtil.jclinitstate[0] != 3) {
+            jclinit(::CellPositionsUtil);
+            if (!("CellPositionsUtil.instance" in ::jstatic)) {
+                ::jstatic["CellPositionsUtil.instance"] <- null;
+                ::jstatic["CellPositionsUtil.instance"] <- ::CellPositionsUtil().jinit_CellPositionsUtil_0();
+            }
         }
         return ::jstatic["CellPositionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CellPositionsUtil.jclinitstate[0] != 3) jclinit(::CellPositionsUtil);
         ::jstatic["CellPositionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CellPositionsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,14 +63,14 @@ class CellPositionsUtil extends ::JObject {
     function getAll_5(geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList) {
         reusableList.clear_0();
         local geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0();
-        local lastColumn = (topRightGeographicMapCellPosition.getColumn_0() + columns);
-        local lastRow = (topRightGeographicMapCellPosition.getRow_0() + rows);
+        local lastColumn = jint(topRightGeographicMapCellPosition.getColumn_0() + columns);
+        local lastRow = jint(topRightGeographicMapCellPosition.getRow_0() + rows);
         if (((((columns > 1) && (lastColumn > geographicMapInterface.getAllBinaryTiledLayer_0().getColumns_0()))) || (((rows > 1) && (lastRow > geographicMapInterface.getAllBinaryTiledLayer_0().getRows_0()))))) {
             return reusableList;
         }
         for (local rowIndex = 0; (rowIndex < rows); rowIndex++) {
             for (local columnIndex = 0; (columnIndex < columns); columnIndex++) {
-                local geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2((topRightGeographicMapCellPosition.getColumn_0() + columnIndex), (topRightGeographicMapCellPosition.getRow_0() + rowIndex));
+                local geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(jint(topRightGeographicMapCellPosition.getColumn_0() + columnIndex), jint(topRightGeographicMapCellPosition.getRow_0() + rowIndex));
                 reusableList.add_1(geographicMapCellPosition);
             }
         }
@@ -91,8 +101,8 @@ class CellPositionsUtil extends ::JObject {
         local row = 0;
         local column = 0;
         for (local index = 0; (index < 8); index++) {
-            column = (layerGeographicMapCellPosition.getColumn_0() + this.surroundArray[index][0]);
-            row = (layerGeographicMapCellPosition.getRow_0() + this.surroundArray[index][1]);
+            column = jint(layerGeographicMapCellPosition.getColumn_0() + this.surroundArray[index][0]);
+            row = jint(layerGeographicMapCellPosition.getRow_0() + this.surroundArray[index][1]);
             if (tiledLayer.isOnTileLayer_2(column, row)) {
                 local geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(column, row);
                 reusableSurroundingList.add_1(geographicMapCellPosition);

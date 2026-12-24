@@ -19,6 +19,7 @@ class GameConfigurationCentral extends ::JObject {
     static jclassname = "GameConfigurationCentral";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameConfigurationCentral"];
     logUtil = null;
     SCALE = null;
     ORIENTATION = null;
@@ -57,19 +58,28 @@ class GameConfigurationCentral extends ::JObject {
         this.gameControlFidelity = 36;
     }
     function staticGet_SINGLETON() {
-        if (!("GameConfigurationCentral.SINGLETON" in ::jstatic)) {
-            ::jstatic["GameConfigurationCentral.SINGLETON"] <- null;
-            ::jstatic["GameConfigurationCentral.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) {
+            jclinit(::GameConfigurationCentral);
+            if (!("GameConfigurationCentral.SINGLETON" in ::jstatic)) {
+                ::jstatic["GameConfigurationCentral.SINGLETON"] <- null;
+                ::jstatic["GameConfigurationCentral.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameConfigurationCentral.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) jclinit(::GameConfigurationCentral);
         ::jstatic["GameConfigurationCentral.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GameConfigurationCentral, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) jclinit(::GameConfigurationCentral);
         if ((::GameConfigurationCentral.staticGet_SINGLETON() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameConfigurationCentral.staticSet_SINGLETON(::GameConfigurationCentral().jinit_GameConfigurationCentral_0());
         }
@@ -78,6 +88,7 @@ class GameConfigurationCentral extends ::JObject {
     
 
     function jinit_GameConfigurationCentral_0() {
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) jclinit(::GameConfigurationCentral);
         base.jinit_JObject_0();
         this.initFields_GameConfigurationCentral();
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
@@ -144,55 +155,55 @@ class GameConfigurationCentral extends ::JObject {
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.SCALE.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.SCALE.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.SCALE.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.ORIENTATION.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.ORIENTATION.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.ORIENTATION.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.SENSOR_UPDATE_RATE.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.SENSOR_UPDATE_RATE.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.SENSOR_UPDATE_RATE.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.VIBRATION.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.VIBRATION.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.VIBRATION.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.CHALLENGE_LEVEL.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.CHALLENGE_LEVEL.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.CHALLENGE_LEVEL.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.COLLIDE_DAMAGE.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.COLLIDE_DAMAGE.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.COLLIDE_DAMAGE.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.DURABILITY_CHALLENGE_LEVEL.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.DURABILITY_CHALLENGE_LEVEL.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.DURABILITY_CHALLENGE_LEVEL.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.SPEED_CHALLENGE_LEVEL.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.SPEED_CHALLENGE_LEVEL.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.SPEED_CHALLENGE_LEVEL.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.ATTACK_CHALLENGE_LEVEL.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.ATTACK_CHALLENGE_LEVEL.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.ATTACK_CHALLENGE_LEVEL.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.CONTROL_LEVEL.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.CONTROL_LEVEL.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.CONTROL_LEVEL.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.SPEED.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.SPEED.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.SPEED.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.MAX_GAME_OBJECTS.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.MAX_GAME_OBJECTS.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.MAX_GAME_OBJECTS.getValue_0().intValue_0());
         stringBuffer.append_1(commonStrings.COMMA_SEP);
         stringBuffer.append_1(this.MAX_LAYERS.getName_0());
         stringBuffer.append_1(commonStrings.EQUALS);
-        stringBuffer.appendint_1(jint(this.MAX_LAYERS.getValue_0().intValue_0()));
+        stringBuffer.appendint_1(this.MAX_LAYERS.getValue_0().intValue_0());
         return stringBuffer.toString_0();
     }
 }

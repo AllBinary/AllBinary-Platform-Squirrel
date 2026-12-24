@@ -19,6 +19,7 @@ class PointsResources extends ::JObject {
     static jclassname = "PointsResources";
     static jpackage = "org.allbinary.game.ag.layer.pickup.points";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PointsResources"];
     RESOURCE = null;
     RESOURCE_2 = null;
     RESOURCE_3 = null;
@@ -31,19 +32,28 @@ class PointsResources extends ::JObject {
         this.RESOURCE_4 = "points_4_drop_20_by_20.png";
     }
     function staticGet_SINGLETON() {
-        if (!("PointsResources.SINGLETON" in ::jstatic)) {
-            ::jstatic["PointsResources.SINGLETON"] <- null;
-            ::jstatic["PointsResources.SINGLETON"] <- ::PointsResources().jinit_PointsResources_0();
+        if (::PointsResources.jclinitstate[0] != 3) {
+            jclinit(::PointsResources);
+            if (!("PointsResources.SINGLETON" in ::jstatic)) {
+                ::jstatic["PointsResources.SINGLETON"] <- null;
+                ::jstatic["PointsResources.SINGLETON"] <- ::PointsResources().jinit_PointsResources_0();
+            }
         }
         return ::jstatic["PointsResources.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::PointsResources.jclinitstate[0] != 3) jclinit(::PointsResources);
         ::jstatic["PointsResources.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PointsResources, ["SINGLETON"]);
+    }
     
 
     function jinit_PointsResources_0() {
+        if (::PointsResources.jclinitstate[0] != 3) jclinit(::PointsResources);
         base.jinit_JObject_0();
         this.initFields_PointsResources();
         return this;

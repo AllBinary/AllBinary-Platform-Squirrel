@@ -19,26 +19,36 @@ class FormUtil extends ::JObject {
     static jclassname = "FormUtil";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FormUtil"];
 
     function initFields_FormUtil() {
     }
 
     function jinit_FormUtil_0() {
+        if (::FormUtil.jclinitstate[0] != 3) jclinit(::FormUtil);
         base.jinit_JObject_0();
         this.initFields_FormUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("FormUtil.instance" in ::jstatic)) {
-            ::jstatic["FormUtil.instance"] <- null;
-            ::jstatic["FormUtil.instance"] <- ::FormUtil().jinit_FormUtil_0();
+        if (::FormUtil.jclinitstate[0] != 3) {
+            jclinit(::FormUtil);
+            if (!("FormUtil.instance" in ::jstatic)) {
+                ::jstatic["FormUtil.instance"] <- null;
+                ::jstatic["FormUtil.instance"] <- ::FormUtil().jinit_FormUtil_0();
+            }
         }
         return ::jstatic["FormUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FormUtil.jclinitstate[0] != 3) jclinit(::FormUtil);
         ::jstatic["FormUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::FormUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

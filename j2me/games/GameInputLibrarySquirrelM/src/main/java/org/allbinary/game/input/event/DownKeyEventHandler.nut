@@ -19,33 +19,46 @@ class DownKeyEventHandler extends ::DownKeyEventHandlerBase {
     static jclassname = "DownKeyEventHandler";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DownKeyEventHandler"];
     playerInputIdFactory = null;
 
     function initFields_DownKeyEventHandler() {
         this.playerInputIdFactory = ::LocalPlayerInputIdFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("DownKeyEventHandler.instance" in ::jstatic)) {
-            ::jstatic["DownKeyEventHandler.instance"] <- null;
-            ::jstatic["DownKeyEventHandler.instance"] <- ::DownKeyEventHandler().jinit_DownKeyEventHandler_0();
+        if (::DownKeyEventHandler.jclinitstate[0] != 3) {
+            jclinit(::DownKeyEventHandler);
+            if (!("DownKeyEventHandler.instance" in ::jstatic)) {
+                ::jstatic["DownKeyEventHandler.instance"] <- null;
+                ::jstatic["DownKeyEventHandler.instance"] <- ::DownKeyEventHandler().jinit_DownKeyEventHandler_0();
+            }
         }
         return ::jstatic["DownKeyEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::DownKeyEventHandler.jclinitstate[0] != 3) jclinit(::DownKeyEventHandler);
         ::jstatic["DownKeyEventHandler.instance"] <- value;
         return value;
     };
     function staticGet_instanceArray() {
-        if (!("DownKeyEventHandler.instanceArray" in ::jstatic)) {
-            ::jstatic["DownKeyEventHandler.instanceArray"] <- null;
-            ::jstatic["DownKeyEventHandler.instanceArray"] <- [::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0()];
+        if (::DownKeyEventHandler.jclinitstate[0] != 3) {
+            jclinit(::DownKeyEventHandler);
+            if (!("DownKeyEventHandler.instanceArray" in ::jstatic)) {
+                ::jstatic["DownKeyEventHandler.instanceArray"] <- null;
+                ::jstatic["DownKeyEventHandler.instanceArray"] <- [::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0(), ::DownKeyEventHandlerBase().jinit_DownKeyEventHandlerBase_0()];
+            }
         }
         return ::jstatic["DownKeyEventHandler.instanceArray"];
     }
     function staticSet_instanceArray(value) {
+        if (::DownKeyEventHandler.jclinitstate[0] != 3) jclinit(::DownKeyEventHandler);
         ::jstatic["DownKeyEventHandler.instanceArray"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DownKeyEventHandler, ["instance", "instanceArray"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +78,7 @@ class DownKeyEventHandler extends ::DownKeyEventHandlerBase {
     
 
     function jinit_DownKeyEventHandler_0() {
+        if (::DownKeyEventHandler.jclinitstate[0] != 3) jclinit(::DownKeyEventHandler);
         base.jinit_DownKeyEventHandlerBase_0();
         this.initFields_DownKeyEventHandler();
         return this;

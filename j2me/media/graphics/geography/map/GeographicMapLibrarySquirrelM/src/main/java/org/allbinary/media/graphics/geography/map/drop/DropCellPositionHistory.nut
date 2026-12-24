@@ -19,6 +19,7 @@ class DropCellPositionHistory extends ::JObject {
     static jclassname = "DropCellPositionHistory";
     static jpackage = "org.allbinary.media.graphics.geography.map.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DropCellPositionHistory"];
     cellPositionFactory = null;
     positionList = null;
     layerList = null;
@@ -30,21 +31,30 @@ class DropCellPositionHistory extends ::JObject {
     }
 
     function jinit_DropCellPositionHistory_0() {
+        if (::DropCellPositionHistory.jclinitstate[0] != 3) jclinit(::DropCellPositionHistory);
         base.jinit_JObject_0();
         this.initFields_DropCellPositionHistory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("DropCellPositionHistory.SINGLETON" in ::jstatic)) {
-            ::jstatic["DropCellPositionHistory.SINGLETON"] <- null;
-            ::jstatic["DropCellPositionHistory.SINGLETON"] <- ::DropCellPositionHistory().jinit_DropCellPositionHistory_0();
+        if (::DropCellPositionHistory.jclinitstate[0] != 3) {
+            jclinit(::DropCellPositionHistory);
+            if (!("DropCellPositionHistory.SINGLETON" in ::jstatic)) {
+                ::jstatic["DropCellPositionHistory.SINGLETON"] <- null;
+                ::jstatic["DropCellPositionHistory.SINGLETON"] <- ::DropCellPositionHistory().jinit_DropCellPositionHistory_0();
+            }
         }
         return ::jstatic["DropCellPositionHistory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::DropCellPositionHistory.jclinitstate[0] != 3) jclinit(::DropCellPositionHistory);
         ::jstatic["DropCellPositionHistory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DropCellPositionHistory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

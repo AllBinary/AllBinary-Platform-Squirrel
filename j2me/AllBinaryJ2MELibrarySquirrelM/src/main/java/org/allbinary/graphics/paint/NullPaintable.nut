@@ -19,23 +19,33 @@ class NullPaintable extends ::Paintable {
     static jclassname = "NullPaintable";
     static jpackage = "org.allbinary.graphics.paint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullPaintable"];
 
     function initFields_NullPaintable() {
     }
     function staticGet_SINGLETON() {
-        if (!("NullPaintable.SINGLETON" in ::jstatic)) {
-            ::jstatic["NullPaintable.SINGLETON"] <- null;
-            ::jstatic["NullPaintable.SINGLETON"] <- ::NullPaintable().jinit_NullPaintable_0();
+        if (::NullPaintable.jclinitstate[0] != 3) {
+            jclinit(::NullPaintable);
+            if (!("NullPaintable.SINGLETON" in ::jstatic)) {
+                ::jstatic["NullPaintable.SINGLETON"] <- null;
+                ::jstatic["NullPaintable.SINGLETON"] <- ::NullPaintable().jinit_NullPaintable_0();
+            }
         }
         return ::jstatic["NullPaintable.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NullPaintable.jclinitstate[0] != 3) jclinit(::NullPaintable);
         ::jstatic["NullPaintable.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullPaintable, ["SINGLETON"]);
+    }
     
 
     function jinit_NullPaintable_0() {
+        if (::NullPaintable.jclinitstate[0] != 3) jclinit(::NullPaintable);
         base.jinit_Paintable_0();
         this.initFields_NullPaintable();
         return this;

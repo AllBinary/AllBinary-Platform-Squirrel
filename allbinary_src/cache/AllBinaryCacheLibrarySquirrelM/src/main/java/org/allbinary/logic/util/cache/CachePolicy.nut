@@ -25,8 +25,8 @@ class CachePolicy extends ::JObject {
 
     function initFields_CachePolicy() {
         ;
-        this.maxTime = 0;
-        this.maxSize = 0;
+        ;
+        ;
     }
     
 

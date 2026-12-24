@@ -19,6 +19,7 @@ class CommonSeps extends ::JObject {
     static jclassname = "CommonSeps";
     static jpackage = "org.allbinary.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonSeps"];
     NEW_LINE = null;
     SEMICOLON = null;
     EQUALS = null;
@@ -76,21 +77,30 @@ class CommonSeps extends ::JObject {
     }
 
     function jinit_CommonSeps_0() {
+        if (::CommonSeps.jclinitstate[0] != 3) jclinit(::CommonSeps);
         base.jinit_JObject_0();
         this.initFields_CommonSeps();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommonSeps.instance" in ::jstatic)) {
-            ::jstatic["CommonSeps.instance"] <- null;
-            ::jstatic["CommonSeps.instance"] <- ::CommonSeps().jinit_CommonSeps_0();
+        if (::CommonSeps.jclinitstate[0] != 3) {
+            jclinit(::CommonSeps);
+            if (!("CommonSeps.instance" in ::jstatic)) {
+                ::jstatic["CommonSeps.instance"] <- null;
+                ::jstatic["CommonSeps.instance"] <- ::CommonSeps().jinit_CommonSeps_0();
+            }
         }
         return ::jstatic["CommonSeps.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonSeps.jclinitstate[0] != 3) jclinit(::CommonSeps);
         ::jstatic["CommonSeps.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CommonSeps, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -24,7 +24,7 @@ class VectorToImageArrayRotationAnimationFactory extends ::BaseImageAnimationFac
 
     function initFields_VectorToImageArrayRotationAnimationFactory() {
         this.imageArray = ::NullImage.staticGet_NULL_IMAGE_ARRAY();
-        this.angleIncrement = 0;
+        ;
     }
     
 

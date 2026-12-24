@@ -24,8 +24,8 @@ class RightToLeftImageAnimation extends ::ImageSegmentAnimation {
     anchor = 0;
 
     function initFields_RightToLeftImageAnimation() {
-        this.startWidth = 0;
-        this.currentWidth = 0;
+        ;
+        ;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
     }
     

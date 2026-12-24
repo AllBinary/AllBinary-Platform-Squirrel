@@ -20,26 +20,36 @@ class MIDPUtil extends ::JObject {
     static jclassname = "MIDPUtil";
     static jpackage = "org.allbinary";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MIDPUtil"];
 
     function initFields_MIDPUtil() {
     }
 
     function jinit_MIDPUtil_0() {
+        if (::MIDPUtil.jclinitstate[0] != 3) jclinit(::MIDPUtil);
         base.jinit_JObject_0();
         this.initFields_MIDPUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("MIDPUtil.instance" in ::jstatic)) {
-            ::jstatic["MIDPUtil.instance"] <- null;
-            ::jstatic["MIDPUtil.instance"] <- ::MIDPUtil().jinit_MIDPUtil_0();
+        if (::MIDPUtil.jclinitstate[0] != 3) {
+            jclinit(::MIDPUtil);
+            if (!("MIDPUtil.instance" in ::jstatic)) {
+                ::jstatic["MIDPUtil.instance"] <- null;
+                ::jstatic["MIDPUtil.instance"] <- ::MIDPUtil().jinit_MIDPUtil_0();
+            }
         }
         return ::jstatic["MIDPUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MIDPUtil.jclinitstate[0] != 3) jclinit(::MIDPUtil);
         ::jstatic["MIDPUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::MIDPUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

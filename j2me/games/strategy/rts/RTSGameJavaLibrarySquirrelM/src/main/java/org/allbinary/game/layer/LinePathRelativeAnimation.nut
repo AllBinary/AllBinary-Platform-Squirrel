@@ -19,26 +19,36 @@ class LinePathRelativeAnimation extends ::LinePathAnimation {
     static jclassname = "LinePathRelativeAnimation";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LinePathRelativeAnimation"];
 
     function initFields_LinePathRelativeAnimation() {
     }
 
     function jinit_LinePathRelativeAnimation_0() {
+        if (::LinePathRelativeAnimation.jclinitstate[0] != 3) jclinit(::LinePathRelativeAnimation);
         base.jinit_LinePathAnimation_0();
         this.initFields_LinePathRelativeAnimation();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("LinePathRelativeAnimation.instanceC" in ::jstatic)) {
-            ::jstatic["LinePathRelativeAnimation.instanceC"] <- null;
-            ::jstatic["LinePathRelativeAnimation.instanceC"] <- ::LinePathRelativeAnimation().jinit_LinePathRelativeAnimation_0();
+        if (::LinePathRelativeAnimation.jclinitstate[0] != 3) {
+            jclinit(::LinePathRelativeAnimation);
+            if (!("LinePathRelativeAnimation.instanceC" in ::jstatic)) {
+                ::jstatic["LinePathRelativeAnimation.instanceC"] <- null;
+                ::jstatic["LinePathRelativeAnimation.instanceC"] <- ::LinePathRelativeAnimation().jinit_LinePathRelativeAnimation_0();
+            }
         }
         return ::jstatic["LinePathRelativeAnimation.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::LinePathRelativeAnimation.jclinitstate[0] != 3) jclinit(::LinePathRelativeAnimation);
         ::jstatic["LinePathRelativeAnimation.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LinePathRelativeAnimation, ["instanceC"]);
+    }
     
 
     function getInstance_0() {
@@ -47,7 +57,7 @@ class LinePathRelativeAnimation extends ::LinePathAnimation {
     
 
     function paint_4(graphics, point, nextPoint, tiledLayer) {
-        graphics.drawLine_4((nextPoint.getX_0() - tiledLayer.getXP_0()), (nextPoint.getY_0() - tiledLayer.getYP_0()), (point.getX_0() - tiledLayer.getXP_0()), (point.getY_0() - tiledLayer.getYP_0()));
+        graphics.drawLine_4(jint(nextPoint.getX_0() - tiledLayer.getXP_0()), jint(nextPoint.getY_0() - tiledLayer.getYP_0()), jint(point.getX_0() - tiledLayer.getXP_0()), jint(point.getY_0() - tiledLayer.getYP_0()));
     }
 }
 

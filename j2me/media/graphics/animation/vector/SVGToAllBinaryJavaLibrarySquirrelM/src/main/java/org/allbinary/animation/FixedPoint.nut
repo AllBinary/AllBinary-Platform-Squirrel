@@ -5,6 +5,7 @@ class FixedPoint extends ::JObject {
     static jclassname = "FixedPoint";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FixedPoint"];
     ONE = 0;
 
     function initFields_FixedPoint() {
@@ -12,21 +13,30 @@ class FixedPoint extends ::JObject {
     }
 
     function jinit_FixedPoint_0() {
+        if (::FixedPoint.jclinitstate[0] != 3) jclinit(::FixedPoint);
         base.jinit_JObject_0();
         this.initFields_FixedPoint();
         return this;
     }
     function staticGet_instance() {
-        if (!("FixedPoint.instance" in ::jstatic)) {
-            ::jstatic["FixedPoint.instance"] <- null;
-            ::jstatic["FixedPoint.instance"] <- ::FixedPoint().jinit_FixedPoint_0();
+        if (::FixedPoint.jclinitstate[0] != 3) {
+            jclinit(::FixedPoint);
+            if (!("FixedPoint.instance" in ::jstatic)) {
+                ::jstatic["FixedPoint.instance"] <- null;
+                ::jstatic["FixedPoint.instance"] <- ::FixedPoint().jinit_FixedPoint_0();
+            }
         }
         return ::jstatic["FixedPoint.instance"];
     }
     function staticSet_instance(value) {
+        if (::FixedPoint.jclinitstate[0] != 3) jclinit(::FixedPoint);
         ::jstatic["FixedPoint.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::FixedPoint, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -34,13 +44,21 @@ class FixedPoint extends ::JObject {
     }
     
 
-    function toFixed_1(val) {
+    // jquirrel overload: double
+    function toFixed_1_jo1(val) {
         return jd2i(((val * 65536.0)));
     }
     
 
-    function toFixed_1(val) {
+    // jquirrel overload: float
+    function toFixed_1_jo2(val) {
         return jd2i((jtofloat(val * jtofloat(65536.0))));
+    }
+
+    // Quirrel: Java overloads of toFixed_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function toFixed_1(jarg0) {
+        if (::jquirreloverload([jarg0], "double")) return this.toFixed_1_jo1(jarg0);
+        return this.toFixed_1_jo2(jarg0);
     }
     
 
@@ -50,7 +68,7 @@ class FixedPoint extends ::JObject {
     
 
     function div_2(a, b) {
-        return jint((((((a) << (16 & 63))) / b)));
+        return jint((::jldiv((((a) << (16 & 63))), b)));
     }
     
 

@@ -19,6 +19,7 @@ class WaypointRunnableSelectedLogHelper extends ::WaypointRunnableLogHelper {
     static jclassname = "WaypointRunnableSelectedLogHelper";
     static jpackage = "org.allbinary.game.layer.waypoint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WaypointRunnableSelectedLogHelper"];
     logUtil = null;
     commonStrings = null;
 
@@ -28,21 +29,30 @@ class WaypointRunnableSelectedLogHelper extends ::WaypointRunnableLogHelper {
     }
 
     function jinit_WaypointRunnableSelectedLogHelper_0() {
+        if (::WaypointRunnableSelectedLogHelper.jclinitstate[0] != 3) jclinit(::WaypointRunnableSelectedLogHelper);
         base.jinit_WaypointRunnableLogHelper_0();
         this.initFields_WaypointRunnableSelectedLogHelper();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("WaypointRunnableSelectedLogHelper.instanceC" in ::jstatic)) {
-            ::jstatic["WaypointRunnableSelectedLogHelper.instanceC"] <- null;
-            ::jstatic["WaypointRunnableSelectedLogHelper.instanceC"] <- ::WaypointRunnableSelectedLogHelper().jinit_WaypointRunnableSelectedLogHelper_0();
+        if (::WaypointRunnableSelectedLogHelper.jclinitstate[0] != 3) {
+            jclinit(::WaypointRunnableSelectedLogHelper);
+            if (!("WaypointRunnableSelectedLogHelper.instanceC" in ::jstatic)) {
+                ::jstatic["WaypointRunnableSelectedLogHelper.instanceC"] <- null;
+                ::jstatic["WaypointRunnableSelectedLogHelper.instanceC"] <- ::WaypointRunnableSelectedLogHelper().jinit_WaypointRunnableSelectedLogHelper_0();
+            }
         }
         return ::jstatic["WaypointRunnableSelectedLogHelper.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::WaypointRunnableSelectedLogHelper.jclinitstate[0] != 3) jclinit(::WaypointRunnableSelectedLogHelper);
         ::jstatic["WaypointRunnableSelectedLogHelper.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::WaypointRunnableSelectedLogHelper, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

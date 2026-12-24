@@ -31,8 +31,8 @@ class RaceTrackFrictionProperties extends ::JObject {
     function jinit_RaceTrackFrictionProperties_2(roadFriction, groundFriction) {
         base.jinit_JObject_0();
         this.initFields_RaceTrackFrictionProperties();
-        this.ROAD_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - roadFriction);
-        this.GROUND_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - groundFriction);
+        this.ROAD_FRICTION_NOMINATOR = jint(::FrictionData.getFrictionDenominator_0() - roadFriction);
+        this.GROUND_FRICTION_NOMINATOR = jint(::FrictionData.getFrictionDenominator_0() - groundFriction);
         return this;
     }
     

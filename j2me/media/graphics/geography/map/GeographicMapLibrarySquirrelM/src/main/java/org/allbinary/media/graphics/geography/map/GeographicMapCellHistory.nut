@@ -19,6 +19,7 @@ class GeographicMapCellHistory extends ::JObject {
     static jclassname = "GeographicMapCellHistory";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " UpdateMyFontInterface ";
+    static jclinitstate = [0, "GeographicMapCellHistory"];
     logUtil = null;
     booleanFactory = null;
     list = null;
@@ -39,25 +40,34 @@ class GeographicMapCellHistory extends ::JObject {
         this.MISSED_INFO = "Missed";
         this.animation = ::TextAnimation().jinit_TextAnimation_2(this.MISSED_INFO, ::AnimationBehavior.getInstance_0());
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-        this.totalVisited = 0;
+        ;
         this.halfWidth = 0;
         this.fontHeight = 0;
         this.RED = ::BasicColorFactory.getInstance_0().RED.intValue_0();
     }
     function staticGet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY() {
-        if (!("GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY" in ::jstatic)) {
-            ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- null;
-            ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- jnewarray(0, null);
+        if (::GeographicMapCellHistory.jclinitstate[0] != 3) {
+            jclinit(::GeographicMapCellHistory);
+            if (!("GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY" in ::jstatic)) {
+                ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- null;
+                ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- jnewarray(0, null);
+            }
         }
         return ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"];
     }
     function staticSet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(value) {
+        if (::GeographicMapCellHistory.jclinitstate[0] != 3) jclinit(::GeographicMapCellHistory);
         ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GeographicMapCellHistory, ["NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"]);
+    }
     
 
     function jinit_GeographicMapCellHistory_0() {
+        if (::GeographicMapCellHistory.jclinitstate[0] != 3) jclinit(::GeographicMapCellHistory);
         base.jinit_JObject_0();
         this.initFields_GeographicMapCellHistory();
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
@@ -194,7 +204,7 @@ class GeographicMapCellHistory extends ::JObject {
             local TRUE = this.booleanFactory.TRUE;
             if ((value != TRUE)) {
                 this.visitedList.set_2(index, TRUE);
-                this.totalVisited++;
+                this.totalVisited += (this.totalVisited != 2147483647 ? 1 : -4294967295);
                 return true;
             }
         } else {
@@ -245,10 +255,10 @@ class GeographicMapCellHistory extends ::JObject {
     
 
     function paintNotVisitedRelativeToPoint_3(graphics, tiledLayer, point) {
-        local x = (point.getX_0() - tiledLayer.getXP_0());
-        local y = (point.getY_0() - tiledLayer.getYP_0());
+        local x = jint(point.getX_0() - tiledLayer.getXP_0());
+        local y = jint(point.getY_0() - tiledLayer.getYP_0());
         if ((this.halfWidth == 0)) {
-            this.halfWidth = ((graphics.getFont_0().stringWidth_1(this.MISSED_INFO) >> 1));
+            this.halfWidth = ((graphics.getFont_0().stringWidth_1(this.MISSED_INFO) >> (1 & 31)));
         }
         local height = jint(2 * this.fontHeight);
         this.animation.paintXY_3(graphics, jint(x + this.halfWidth), jint(y + (height)));
@@ -263,7 +273,7 @@ class GeographicMapCellHistory extends ::JObject {
             local size = localVisitedList.size_0();
             local geographicMapCellPosition = null;
             local isCellVisitedBoolean = null;
-            for (local index = size; (--index >= 0); ) {
+            for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 geographicMapCellPosition = this.list.get_1(index);
                 isCellVisitedBoolean = localVisitedList.get_1(index);
                 if (!isCellVisitedBoolean.booleanValue_0()) {

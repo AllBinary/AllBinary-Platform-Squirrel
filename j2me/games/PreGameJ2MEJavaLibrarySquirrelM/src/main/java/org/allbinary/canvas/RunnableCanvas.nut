@@ -48,7 +48,7 @@ class RunnableCanvas extends ::MyCanvas {
         this.tsUtil = ::TsUtil.getInstance_0();
         this.thread = ::NullThread.staticGet_NULL_THREAD();
         this.currentThread = ::NullThread.staticGet_NULL_THREAD();
-        this.running = false;
+        ;
         this.loopTimeHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(::NullWaitGameRunnable.getInstance_0().WAIT);
         this.runnableCanvasRefreshHelper = ::Processor.getInstance_0();
         this.commonLabels = ::CommonLabels.getInstance_0();
@@ -181,7 +181,7 @@ class RunnableCanvas extends ::MyCanvas {
     }
     
 
-    function waitOnNotify_1(wait) {
+    function waitOnNotify_1_jlong_(wait) {
         if (!this.notified) {
             if ((wait > 0)) {
                 this.threadObjectUtil.waitObjectFor_2(this, wait);

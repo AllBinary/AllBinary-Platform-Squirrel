@@ -19,6 +19,7 @@ class AllMotionRecognizer extends ::MotionRecognizer {
     static jclassname = "AllMotionRecognizer";
     static jpackage = "org.allbinary.input.motion";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllMotionRecognizer"];
     logUtil = null;
     motionGestureRecognizer = null;
     touchButtonProcessing = false;
@@ -33,37 +34,50 @@ class AllMotionRecognizer extends ::MotionRecognizer {
         this.touchButtonProcessing = false;
         ;
         ;
-        this.lastX = 0;
-        this.lastY = 0;
+        ;
+        ;
     }
     function staticGet_index() {
-        if (!("AllMotionRecognizer.index" in ::jstatic)) {
-            ::jstatic["AllMotionRecognizer.index"] <- 0;
-            ::jstatic["AllMotionRecognizer.index"] <- 0;
+        if (::AllMotionRecognizer.jclinitstate[0] != 3) {
+            jclinit(::AllMotionRecognizer);
+            if (!("AllMotionRecognizer.index" in ::jstatic)) {
+                ::jstatic["AllMotionRecognizer.index"] <- 0;
+                ::jstatic["AllMotionRecognizer.index"] <- 0;
+            }
         }
         return ::jstatic["AllMotionRecognizer.index"];
     }
     function staticSet_index(value) {
+        if (::AllMotionRecognizer.jclinitstate[0] != 3) jclinit(::AllMotionRecognizer);
         ::jstatic["AllMotionRecognizer.index"] <- value;
         return value;
     };
     function staticGet_pointCircularPool() {
-        if (!("AllMotionRecognizer.pointCircularPool" in ::jstatic)) {
-            ::jstatic["AllMotionRecognizer.pointCircularPool"] <- null;
-            ::jstatic["AllMotionRecognizer.pointCircularPool"] <- ::GPointCircularPool().jinit_GPointCircularPool_1(40);
+        if (::AllMotionRecognizer.jclinitstate[0] != 3) {
+            jclinit(::AllMotionRecognizer);
+            if (!("AllMotionRecognizer.pointCircularPool" in ::jstatic)) {
+                ::jstatic["AllMotionRecognizer.pointCircularPool"] <- null;
+                ::jstatic["AllMotionRecognizer.pointCircularPool"] <- ::GPointCircularPool().jinit_GPointCircularPool_1(40);
+            }
         }
         return ::jstatic["AllMotionRecognizer.pointCircularPool"];
     }
     function staticSet_pointCircularPool(value) {
+        if (::AllMotionRecognizer.jclinitstate[0] != 3) jclinit(::AllMotionRecognizer);
         ::jstatic["AllMotionRecognizer.pointCircularPool"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AllMotionRecognizer, ["index", "pointCircularPool"]);
+    }
     
 
     function jinit_AllMotionRecognizer_0() {
+        if (::AllMotionRecognizer.jclinitstate[0] != 3) jclinit(::AllMotionRecognizer);
         base.jinit_MotionRecognizer_0();
         this.initFields_AllMotionRecognizer();
-        this.id = (::AllMotionRecognizer.staticSet_index(jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
+        this.id = jint(::AllMotionRecognizer.staticSet_index(jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
         this.motionGestureRecognizer = ::MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id);
         this.touchButtonRecognizer = ::TouchButtonRecognizer().jinit_TouchButtonRecognizer_0();
         return this;

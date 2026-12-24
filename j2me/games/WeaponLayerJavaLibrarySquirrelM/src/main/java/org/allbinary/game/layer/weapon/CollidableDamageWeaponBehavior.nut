@@ -23,7 +23,7 @@ class CollidableDamageWeaponBehavior extends ::CollidableDestroyableDamageableBe
     collisionHelper = null;
 
     function initFields_CollidableDamageWeaponBehavior() {
-        this.collided = false;
+        ;
         ;
     }
     

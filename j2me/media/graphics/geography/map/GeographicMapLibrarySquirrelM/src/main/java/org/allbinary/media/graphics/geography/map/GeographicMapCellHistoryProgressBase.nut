@@ -19,20 +19,29 @@ class GeographicMapCellHistoryProgressBase extends ::JObject {
     static jclassname = "GeographicMapCellHistoryProgressBase";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapCellHistoryProgressBase"];
 
     function initFields_GeographicMapCellHistoryProgressBase() {
     }
     function staticGet_instance() {
-        if (!("GeographicMapCellHistoryProgressBase.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapCellHistoryProgressBase.instance"] <- null;
-            ::jstatic["GeographicMapCellHistoryProgressBase.instance"] <- ::GeographicMapCellHistoryProgressBase().jinit_GeographicMapCellHistoryProgressBase_0();
+        if (::GeographicMapCellHistoryProgressBase.jclinitstate[0] != 3) {
+            jclinit(::GeographicMapCellHistoryProgressBase);
+            if (!("GeographicMapCellHistoryProgressBase.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapCellHistoryProgressBase.instance"] <- null;
+                ::jstatic["GeographicMapCellHistoryProgressBase.instance"] <- ::GeographicMapCellHistoryProgressBase().jinit_GeographicMapCellHistoryProgressBase_0();
+            }
         }
         return ::jstatic["GeographicMapCellHistoryProgressBase.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapCellHistoryProgressBase.jclinitstate[0] != 3) jclinit(::GeographicMapCellHistoryProgressBase);
         ::jstatic["GeographicMapCellHistoryProgressBase.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::GeographicMapCellHistoryProgressBase, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class GeographicMapCellHistoryProgressBase extends ::JObject {
     
 
     function jinit_GeographicMapCellHistoryProgressBase_0() {
+        if (::GeographicMapCellHistoryProgressBase.jclinitstate[0] != 3) jclinit(::GeographicMapCellHistoryProgressBase);
         base.jinit_JObject_0();
         this.initFields_GeographicMapCellHistoryProgressBase();
         return this;

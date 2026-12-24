@@ -20,6 +20,7 @@ class AppUrlGlobals extends ::UrlGlobalsInterface {
     static jclassname = "AppUrlGlobals";
     static jpackage = "org.allbinary.globals";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AppUrlGlobals"];
     path = null;
 
     function initFields_AppUrlGlobals() {
@@ -27,21 +28,30 @@ class AppUrlGlobals extends ::UrlGlobalsInterface {
     }
 
     function jinit_AppUrlGlobals_0() {
+        if (::AppUrlGlobals.jclinitstate[0] != 3) jclinit(::AppUrlGlobals);
         base.jinit_UrlGlobalsInterface_0();
         this.initFields_AppUrlGlobals();
         return this;
     }
     function staticGet_NULL_APP_URL_GLOBALS() {
-        if (!("AppUrlGlobals.NULL_APP_URL_GLOBALS" in ::jstatic)) {
-            ::jstatic["AppUrlGlobals.NULL_APP_URL_GLOBALS"] <- null;
-            ::jstatic["AppUrlGlobals.NULL_APP_URL_GLOBALS"] <- ::AppUrlGlobals().jinit_AppUrlGlobals_0();
+        if (::AppUrlGlobals.jclinitstate[0] != 3) {
+            jclinit(::AppUrlGlobals);
+            if (!("AppUrlGlobals.NULL_APP_URL_GLOBALS" in ::jstatic)) {
+                ::jstatic["AppUrlGlobals.NULL_APP_URL_GLOBALS"] <- null;
+                ::jstatic["AppUrlGlobals.NULL_APP_URL_GLOBALS"] <- ::AppUrlGlobals().jinit_AppUrlGlobals_0();
+            }
         }
         return ::jstatic["AppUrlGlobals.NULL_APP_URL_GLOBALS"];
     }
     function staticSet_NULL_APP_URL_GLOBALS(value) {
+        if (::AppUrlGlobals.jclinitstate[0] != 3) jclinit(::AppUrlGlobals);
         ::jstatic["AppUrlGlobals.NULL_APP_URL_GLOBALS"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AppUrlGlobals, ["NULL_APP_URL_GLOBALS"]);
+    }
     
 
     function isTestingMode_0() {

@@ -19,20 +19,29 @@ class ThirdPartyStoreFactory extends ::JObject {
     static jclassname = "ThirdPartyStoreFactory";
     static jpackage = "org.allbinary.thirdparty.store";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThirdPartyStoreFactory"];
 
     function initFields_ThirdPartyStoreFactory() {
     }
     function staticGet_instance() {
-        if (!("ThirdPartyStoreFactory.instance" in ::jstatic)) {
-            ::jstatic["ThirdPartyStoreFactory.instance"] <- null;
-            ::jstatic["ThirdPartyStoreFactory.instance"] <- ::NoThirdPartyStore().jinit_NoThirdPartyStore_0();
+        if (::ThirdPartyStoreFactory.jclinitstate[0] != 3) {
+            jclinit(::ThirdPartyStoreFactory);
+            if (!("ThirdPartyStoreFactory.instance" in ::jstatic)) {
+                ::jstatic["ThirdPartyStoreFactory.instance"] <- null;
+                ::jstatic["ThirdPartyStoreFactory.instance"] <- ::NoThirdPartyStore().jinit_NoThirdPartyStore_0();
+            }
         }
         return ::jstatic["ThirdPartyStoreFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThirdPartyStoreFactory.jclinitstate[0] != 3) jclinit(::ThirdPartyStoreFactory);
         ::jstatic["ThirdPartyStoreFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ThirdPartyStoreFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ThirdPartyStoreFactory extends ::JObject {
     
 
     function jinit_ThirdPartyStoreFactory_0() {
+        if (::ThirdPartyStoreFactory.jclinitstate[0] != 3) jclinit(::ThirdPartyStoreFactory);
         base.jinit_JObject_0();
         this.initFields_ThirdPartyStoreFactory();
         return this;

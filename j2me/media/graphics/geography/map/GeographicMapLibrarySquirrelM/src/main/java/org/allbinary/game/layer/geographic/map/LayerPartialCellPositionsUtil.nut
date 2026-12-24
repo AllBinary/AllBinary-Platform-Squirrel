@@ -19,34 +19,44 @@ class LayerPartialCellPositionsUtil extends ::JObject {
     static jclassname = "LayerPartialCellPositionsUtil";
     static jpackage = "org.allbinary.game.layer.geographic.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerPartialCellPositionsUtil"];
 
     function initFields_LayerPartialCellPositionsUtil() {
     }
 
     function jinit_LayerPartialCellPositionsUtil_0() {
+        if (::LayerPartialCellPositionsUtil.jclinitstate[0] != 3) jclinit(::LayerPartialCellPositionsUtil);
         base.jinit_JObject_0();
         this.initFields_LayerPartialCellPositionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerPartialCellPositionsUtil.instance" in ::jstatic)) {
-            ::jstatic["LayerPartialCellPositionsUtil.instance"] <- null;
-            ::jstatic["LayerPartialCellPositionsUtil.instance"] <- ::LayerPartialCellPositionsUtil().jinit_LayerPartialCellPositionsUtil_0();
+        if (::LayerPartialCellPositionsUtil.jclinitstate[0] != 3) {
+            jclinit(::LayerPartialCellPositionsUtil);
+            if (!("LayerPartialCellPositionsUtil.instance" in ::jstatic)) {
+                ::jstatic["LayerPartialCellPositionsUtil.instance"] <- null;
+                ::jstatic["LayerPartialCellPositionsUtil.instance"] <- ::LayerPartialCellPositionsUtil().jinit_LayerPartialCellPositionsUtil_0();
+            }
         }
         return ::jstatic["LayerPartialCellPositionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerPartialCellPositionsUtil.jclinitstate[0] != 3) jclinit(::LayerPartialCellPositionsUtil);
         ::jstatic["LayerPartialCellPositionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LayerPartialCellPositionsUtil, ["instance"]);
+    }
     
 
     function getAll_3(geographicMapInterface, layerInterface, reusableList) {
         reusableList.clear_0();
         local topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), layerInterface.getYP_0());
-        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + layerInterface.getWidth_0()), layerInterface.getYP_0());
-        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), (layerInterface.getYP_0() + layerInterface.getHeight_0()));
-        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + layerInterface.getWidth_0()), (layerInterface.getYP_0() + layerInterface.getHeight_0()));
+        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(jint(layerInterface.getXP_0() + layerInterface.getWidth_0()), layerInterface.getYP_0());
+        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), jint(layerInterface.getYP_0() + layerInterface.getHeight_0()));
+        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(jint(layerInterface.getXP_0() + layerInterface.getWidth_0()), jint(layerInterface.getYP_0() + layerInterface.getHeight_0()));
         if ((topLeftGeographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             reusableList.add_1(topLeftGeographicMapCellPosition);
         }
@@ -65,10 +75,10 @@ class LayerPartialCellPositionsUtil extends ::JObject {
 
     function getAllDXY_5(geographicMapInterface, layerInterface, dx, dy, reusableList) {
         reusableList.clear_0();
-        local topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + dx), (layerInterface.getYP_0() + dy));
-        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(((layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), (layerInterface.getYP_0() + dy));
-        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + dx), ((layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
-        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(((layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), ((layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
+        local topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(jint(layerInterface.getXP_0() + dx), jint(layerInterface.getYP_0() + dy));
+        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(jint(jint(layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), jint(layerInterface.getYP_0() + dy));
+        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(jint(layerInterface.getXP_0() + dx), jint(jint(layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
+        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(jint(jint(layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), jint(jint(layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
         if ((topLeftGeographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             reusableList.add_1(topLeftGeographicMapCellPosition);
         }

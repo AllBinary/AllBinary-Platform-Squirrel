@@ -20,6 +20,7 @@ class ExceptionUtil extends ::JObject {
     static jclassname = "ExceptionUtil";
     static jpackage = "org.allbinary.logic.java.exception";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ExceptionUtil"];
     PRETEND_EXCEPTION = null;
     NONE = null;
 
@@ -28,16 +29,24 @@ class ExceptionUtil extends ::JObject {
         this.NONE = "No Stack Trace";
     }
     function staticGet_instance() {
-        if (!("ExceptionUtil.instance" in ::jstatic)) {
-            ::jstatic["ExceptionUtil.instance"] <- null;
-            ::jstatic["ExceptionUtil.instance"] <- ::ExceptionUtil().jinit_ExceptionUtil_0();
+        if (::ExceptionUtil.jclinitstate[0] != 3) {
+            jclinit(::ExceptionUtil);
+            if (!("ExceptionUtil.instance" in ::jstatic)) {
+                ::jstatic["ExceptionUtil.instance"] <- null;
+                ::jstatic["ExceptionUtil.instance"] <- ::ExceptionUtil().jinit_ExceptionUtil_0();
+            }
         }
         return ::jstatic["ExceptionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ExceptionUtil.jclinitstate[0] != 3) jclinit(::ExceptionUtil);
         ::jstatic["ExceptionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ExceptionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -46,6 +55,7 @@ class ExceptionUtil extends ::JObject {
     
 
     function jinit_ExceptionUtil_0() {
+        if (::ExceptionUtil.jclinitstate[0] != 3) jclinit(::ExceptionUtil);
         base.jinit_JObject_0();
         this.initFields_ExceptionUtil();
         return this;
@@ -53,10 +63,13 @@ class ExceptionUtil extends ::JObject {
     
 
     function getStackTrace_1(e) {
-        local bs = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();
-        e.printStackTrace_0();
-        local output = bs.toString_0();
-        return jnewstring(output);
+        if ((e != null)) {
+            local bs = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();
+            e.printStackTrace_0();
+            local output = bs.toString_0();
+            return jnewstring(output);
+        }
+        return this.NONE;
     }
 }
 

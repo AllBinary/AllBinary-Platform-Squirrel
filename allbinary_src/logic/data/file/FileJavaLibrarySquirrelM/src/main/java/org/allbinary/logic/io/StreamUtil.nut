@@ -19,22 +19,31 @@ class StreamUtil extends ::JObject {
     static jclassname = "StreamUtil";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StreamUtil"];
     logUtil = null;
 
     function initFields_StreamUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StreamUtil.instance" in ::jstatic)) {
-            ::jstatic["StreamUtil.instance"] <- null;
-            ::jstatic["StreamUtil.instance"] <- ::StreamUtil().jinit_StreamUtil_0();
+        if (::StreamUtil.jclinitstate[0] != 3) {
+            jclinit(::StreamUtil);
+            if (!("StreamUtil.instance" in ::jstatic)) {
+                ::jstatic["StreamUtil.instance"] <- null;
+                ::jstatic["StreamUtil.instance"] <- ::StreamUtil().jinit_StreamUtil_0();
+            }
         }
         return ::jstatic["StreamUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::StreamUtil.jclinitstate[0] != 3) jclinit(::StreamUtil);
         ::jstatic["StreamUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::StreamUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class StreamUtil extends ::JObject {
     
 
     function jinit_StreamUtil_0() {
+        if (::StreamUtil.jclinitstate[0] != 3) jclinit(::StreamUtil);
         base.jinit_JObject_0();
         this.initFields_StreamUtil();
         return this;
@@ -65,11 +75,11 @@ class StreamUtil extends ::JObject {
 
     function getByteArray_3(inputStream, outputStream2, byteArray) {
         local outputStream = outputStream2;
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
             this.get_3(inputStream, outputStream, byteArray);
-            return outputStream.toByteArray_0();
+            { jret0 = outputStream.toByteArray_0(); jfin0 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught0) {
             jcaught0 = jcatch(jcaught0);
             if (jinstanceof(jcaught0, "Exception")) {
@@ -80,10 +90,13 @@ class StreamUtil extends ::JObject {
             }
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
             this.close_1(outputStream);
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
     }
     
 

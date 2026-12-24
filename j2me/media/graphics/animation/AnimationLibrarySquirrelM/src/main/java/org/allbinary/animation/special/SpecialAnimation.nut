@@ -19,20 +19,29 @@ class SpecialAnimation extends ::IndexedAnimation {
     static jclassname = "SpecialAnimation";
     static jpackage = "org.allbinary.animation.special";
     static jinterfaces = " SpecialAnimationInterface ";
+    static jclinitstate = [0, "SpecialAnimation"];
 
     function initFields_SpecialAnimation() {
     }
     function staticGet_NULL_SPECIAL_ANIMATION() {
-        if (!("SpecialAnimation.NULL_SPECIAL_ANIMATION" in ::jstatic)) {
-            ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- null;
-            ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- ::SpecialAnimation().jinit_SpecialAnimation_1(::IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+        if (::SpecialAnimation.jclinitstate[0] != 3) {
+            jclinit(::SpecialAnimation);
+            if (!("SpecialAnimation.NULL_SPECIAL_ANIMATION" in ::jstatic)) {
+                ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- null;
+                ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- ::SpecialAnimation().jinit_SpecialAnimation_1(::IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+            }
         }
         return ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"];
     }
     function staticSet_NULL_SPECIAL_ANIMATION(value) {
+        if (::SpecialAnimation.jclinitstate[0] != 3) jclinit(::SpecialAnimation);
         ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::SpecialAnimation, ["NULL_SPECIAL_ANIMATION"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class SpecialAnimation extends ::IndexedAnimation {
     
 
     function jinit_SpecialAnimation_1(animationBehavior) {
+        if (::SpecialAnimation.jclinitstate[0] != 3) jclinit(::SpecialAnimation);
         base.jinit_IndexedAnimation_1(animationBehavior);
         this.initFields_SpecialAnimation();
         return this;
@@ -49,7 +59,7 @@ class SpecialAnimation extends ::IndexedAnimation {
 
     function nextFrame_0() {
         local indexedAnimationBehavior = (this.animationBehaviorP);
-        indexedAnimationBehavior.loopIndex++;
+        indexedAnimationBehavior.loopIndex += (indexedAnimationBehavior.loopIndex != 2147483647 ? 1 : -4294967295);
     }
     
 

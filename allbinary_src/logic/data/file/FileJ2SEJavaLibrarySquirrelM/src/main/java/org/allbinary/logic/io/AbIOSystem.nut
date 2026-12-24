@@ -19,6 +19,7 @@ class AbIOSystem extends ::JObject {
     static jclassname = "AbIOSystem";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbIOSystem"];
     type = null;
 
     function initFields_AbIOSystem() {
@@ -26,21 +27,30 @@ class AbIOSystem extends ::JObject {
     }
 
     function jinit_AbIOSystem_0() {
+        if (::AbIOSystem.jclinitstate[0] != 3) jclinit(::AbIOSystem);
         base.jinit_JObject_0();
         this.initFields_AbIOSystem();
         return this;
     }
     function staticGet_instance() {
-        if (!("AbIOSystem.instance" in ::jstatic)) {
-            ::jstatic["AbIOSystem.instance"] <- null;
-            ::jstatic["AbIOSystem.instance"] <- ::AbIOSystem().jinit_AbIOSystem_0();
+        if (::AbIOSystem.jclinitstate[0] != 3) {
+            jclinit(::AbIOSystem);
+            if (!("AbIOSystem.instance" in ::jstatic)) {
+                ::jstatic["AbIOSystem.instance"] <- null;
+                ::jstatic["AbIOSystem.instance"] <- ::AbIOSystem().jinit_AbIOSystem_0();
+            }
         }
         return ::jstatic["AbIOSystem.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbIOSystem.jclinitstate[0] != 3) jclinit(::AbIOSystem);
         ::jstatic["AbIOSystem.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AbIOSystem, ["instance"]);
+    }
     
 
     function getInstance_0() {

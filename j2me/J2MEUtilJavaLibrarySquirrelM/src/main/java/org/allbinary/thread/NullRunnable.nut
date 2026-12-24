@@ -19,20 +19,29 @@ class NullRunnable extends ::ARunnable {
     static jclassname = "NullRunnable";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullRunnable"];
 
     function initFields_NullRunnable() {
     }
     function staticGet_instance() {
-        if (!("NullRunnable.instance" in ::jstatic)) {
-            ::jstatic["NullRunnable.instance"] <- null;
-            ::jstatic["NullRunnable.instance"] <- ::NullRunnable().jinit_NullRunnable_0();
+        if (::NullRunnable.jclinitstate[0] != 3) {
+            jclinit(::NullRunnable);
+            if (!("NullRunnable.instance" in ::jstatic)) {
+                ::jstatic["NullRunnable.instance"] <- null;
+                ::jstatic["NullRunnable.instance"] <- ::NullRunnable().jinit_NullRunnable_0();
+            }
         }
         return ::jstatic["NullRunnable.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullRunnable.jclinitstate[0] != 3) jclinit(::NullRunnable);
         ::jstatic["NullRunnable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::NullRunnable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class NullRunnable extends ::ARunnable {
     
 
     function jinit_NullRunnable_0() {
+        if (::NullRunnable.jclinitstate[0] != 3) jclinit(::NullRunnable);
         base.jinit_ARunnable_0();
         this.initFields_NullRunnable();
         return this;

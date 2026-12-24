@@ -19,26 +19,36 @@ class TiledLayerUtil extends ::JObject {
     static jclassname = "TiledLayerUtil";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TiledLayerUtil"];
 
     function initFields_TiledLayerUtil() {
     }
 
     function jinit_TiledLayerUtil_0() {
+        if (::TiledLayerUtil.jclinitstate[0] != 3) jclinit(::TiledLayerUtil);
         base.jinit_JObject_0();
         this.initFields_TiledLayerUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("TiledLayerUtil.instance" in ::jstatic)) {
-            ::jstatic["TiledLayerUtil.instance"] <- null;
-            ::jstatic["TiledLayerUtil.instance"] <- ::TiledLayerUtil().jinit_TiledLayerUtil_0();
+        if (::TiledLayerUtil.jclinitstate[0] != 3) {
+            jclinit(::TiledLayerUtil);
+            if (!("TiledLayerUtil.instance" in ::jstatic)) {
+                ::jstatic["TiledLayerUtil.instance"] <- null;
+                ::jstatic["TiledLayerUtil.instance"] <- ::TiledLayerUtil().jinit_TiledLayerUtil_0();
+            }
         }
         return ::jstatic["TiledLayerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TiledLayerUtil.jclinitstate[0] != 3) jclinit(::TiledLayerUtil);
         ::jstatic["TiledLayerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::TiledLayerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -48,7 +58,7 @@ class TiledLayerUtil extends ::JObject {
 
     function keepOnBorderdMapX_4(terrainTiledLayer, x, width, mapBorderBufferWidth) {
         local newX = x;
-        local maxRight = ((terrainTiledLayer.getWidth_0() - width) - mapBorderBufferWidth);
+        local maxRight = jint(jint(terrainTiledLayer.getWidth_0() - width) - mapBorderBufferWidth);
         if ((jint(x + width) > maxRight)) {
             newX = maxRight;
         }
@@ -61,7 +71,7 @@ class TiledLayerUtil extends ::JObject {
 
     function keepOnBorderdMapY_4(terrainTiledLayer, y, height, mapBorderBufferHeight) {
         local newY = y;
-        local maxBottom = ((terrainTiledLayer.getHeight_0() - height) - mapBorderBufferHeight);
+        local maxBottom = jint(jint(terrainTiledLayer.getHeight_0() - height) - mapBorderBufferHeight);
         if ((jint(y + height) > maxBottom)) {
             newY = maxBottom;
         }
@@ -74,7 +84,7 @@ class TiledLayerUtil extends ::JObject {
 
     function keepOnMapX_3(terrainTiledLayer, x, width) {
         local newX = x;
-        local maxRight = (terrainTiledLayer.getWidth_0() - width);
+        local maxRight = jint(terrainTiledLayer.getWidth_0() - width);
         if ((x >= maxRight)) {
             newX = maxRight;
         }
@@ -87,7 +97,7 @@ class TiledLayerUtil extends ::JObject {
 
     function keepOnMapY_3(terrainTiledLayer, y, height) {
         local newY = y;
-        local maxBottom = (terrainTiledLayer.getHeight_0() - height);
+        local maxBottom = jint(terrainTiledLayer.getHeight_0() - height);
         if ((y >= maxBottom)) {
             newY = maxBottom;
         }

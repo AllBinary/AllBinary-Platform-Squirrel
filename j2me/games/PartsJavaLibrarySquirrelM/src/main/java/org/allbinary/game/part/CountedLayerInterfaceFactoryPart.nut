@@ -19,6 +19,7 @@ class CountedLayerInterfaceFactoryPart extends ::JObject {
     static jclassname = "CountedLayerInterfaceFactoryPart";
     static jpackage = "org.allbinary.game.part";
     static jinterfaces = " PartInterface UpdateMyFontInterface ";
+    static jclinitstate = [0, "CountedLayerInterfaceFactoryPart"];
     updateMyFontProcessor = null;
     myFontProcessor = null;
     animationInterface = null;
@@ -32,26 +33,35 @@ class CountedLayerInterfaceFactoryPart extends ::JObject {
         this.updateMyFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.myFontProcessor = this.updateMyFontProcessor;
         this.animationInterface = ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0);
-        this.total = 0;
+        ;
         this.totalString = ::NullUtil.getInstance_0().NULL_CHAR_ARRAY;
-        this.xOffset = 0;
+        ;
         this.countedPickedUpLayerInterfaceFactory = ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
         ;
     }
     function staticGet_NULL_COUNTED_LAYER_INTERFACE_FACTORY() {
-        if (!("CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY" in ::jstatic)) {
-            ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- null;
-            ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- ::CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY());
+        if (::CountedLayerInterfaceFactoryPart.jclinitstate[0] != 3) {
+            jclinit(::CountedLayerInterfaceFactoryPart);
+            if (!("CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY" in ::jstatic)) {
+                ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- null;
+                ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- ::CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY());
+            }
         }
         return ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"];
     }
     function staticSet_NULL_COUNTED_LAYER_INTERFACE_FACTORY(value) {
+        if (::CountedLayerInterfaceFactoryPart.jclinitstate[0] != 3) jclinit(::CountedLayerInterfaceFactoryPart);
         ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CountedLayerInterfaceFactoryPart, ["NULL_COUNTED_LAYER_INTERFACE_FACTORY"]);
+    }
     
 
     function jinit_CountedLayerInterfaceFactoryPart_2(total, countedPickedUpLayerInterfaceFactory) {
+        if (::CountedLayerInterfaceFactoryPart.jclinitstate[0] != 3) jclinit(::CountedLayerInterfaceFactoryPart);
         base.jinit_JObject_0();
         this.initFields_CountedLayerInterfaceFactoryPart();
         this.primitiveLongUtil = ::PrimitiveLongUtil.createPowerOfTen_1(1000);
@@ -62,7 +72,7 @@ class CountedLayerInterfaceFactoryPart extends ::JObject {
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.setXOffset_1((font.charsWidth_3(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> 1))));
+        this.setXOffset_1(jint(font.charsWidth_3(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> (1 & 31)))));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

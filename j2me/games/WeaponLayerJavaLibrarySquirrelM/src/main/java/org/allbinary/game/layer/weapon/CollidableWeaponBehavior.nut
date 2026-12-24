@@ -19,27 +19,37 @@ class CollidableWeaponBehavior extends ::CollidableDestroyableDamageableBehavior
     static jclassname = "CollidableWeaponBehavior";
     static jpackage = "org.allbinary.game.layer.weapon";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CollidableWeaponBehavior"];
     collided = false;
     collisionHelper = null;
 
     function initFields_CollidableWeaponBehavior() {
-        this.collided = false;
+        ;
         ;
     }
     function staticGet_NULL_COLLIDABLE_WEAPON_BEHAVIOR() {
-        if (!("CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR" in ::jstatic)) {
-            ::jstatic["CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR"] <- null;
-            ::jstatic["CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::CollidableWeaponBehavior.jclinitstate[0] != 3) {
+            jclinit(::CollidableWeaponBehavior);
+            if (!("CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR" in ::jstatic)) {
+                ::jstatic["CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR"] <- null;
+                ::jstatic["CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR"];
     }
     function staticSet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(value) {
+        if (::CollidableWeaponBehavior.jclinitstate[0] != 3) jclinit(::CollidableWeaponBehavior);
         ::jstatic["CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CollidableWeaponBehavior, ["NULL_COLLIDABLE_WEAPON_BEHAVIOR"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::CollidableWeaponBehavior.jclinitstate[0] != 3) jclinit(::CollidableWeaponBehavior);
         if ((::CollidableWeaponBehavior.staticGet_NULL_COLLIDABLE_WEAPON_BEHAVIOR() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::CollidableWeaponBehavior.staticSet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(::CollidableWeaponBehavior().jinit_CollidableWeaponBehavior_1(false));
         }
@@ -48,6 +58,7 @@ class CollidableWeaponBehavior extends ::CollidableDestroyableDamageableBehavior
     
 
     function jinit_CollidableWeaponBehavior_1(collidable) {
+        if (::CollidableWeaponBehavior.jclinitstate[0] != 3) jclinit(::CollidableWeaponBehavior);
         base.jinit_CollidableDestroyableDamageableBehavior_1(collidable);
         this.initFields_CollidableWeaponBehavior();
         this.setCollided_1(false);

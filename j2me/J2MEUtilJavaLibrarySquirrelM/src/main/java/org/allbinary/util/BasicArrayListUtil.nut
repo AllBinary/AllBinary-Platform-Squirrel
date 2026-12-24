@@ -19,6 +19,7 @@ class BasicArrayListUtil extends ::JObject {
     static jclassname = "BasicArrayListUtil";
     static jpackage = "org.allbinary.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicArrayListUtil"];
     NULL_ARRAY_OF_ARRAY = null;
     myRandomFactory = null;
     immutableInstance = null;
@@ -30,21 +31,30 @@ class BasicArrayListUtil extends ::JObject {
     }
 
     function jinit_BasicArrayListUtil_0() {
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) jclinit(::BasicArrayListUtil);
         base.jinit_JObject_0();
         this.initFields_BasicArrayListUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicArrayListUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicArrayListUtil.instance"] <- null;
-            ::jstatic["BasicArrayListUtil.instance"] <- ::BasicArrayListUtil().jinit_BasicArrayListUtil_0();
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) {
+            jclinit(::BasicArrayListUtil);
+            if (!("BasicArrayListUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicArrayListUtil.instance"] <- null;
+                ::jstatic["BasicArrayListUtil.instance"] <- ::BasicArrayListUtil().jinit_BasicArrayListUtil_0();
+            }
         }
         return ::jstatic["BasicArrayListUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) jclinit(::BasicArrayListUtil);
         ::jstatic["BasicArrayListUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicArrayListUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -66,9 +76,9 @@ class BasicArrayListUtil extends ::JObject {
     function reverse_1(list) {
         local lastMinusOneIndex = jint(list.size_0() - 2);
         local temp = null;
-        local size = jint(lastMinusOneIndex / 2);
+        local size = (lastMinusOneIndex / 2);
         local secondSwapIndex = 0;
-        for (local index = 0; (index <= size); index++) {
+        for (local index = 0; (index <= size); index += (index != 2147483647 ? 1 : -4294967295)) {
             secondSwapIndex = jint(lastMinusOneIndex - index);
             temp = list.removeAt_1(index);
             list.addAt_2(index, list.removeAt_1(secondSwapIndex));
@@ -98,6 +108,7 @@ class BasicArrayListUtil extends ::JObject {
     
 
     function main_1(args) {
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) jclinit(::BasicArrayListUtil);
         local commonPhoneStrings = ::CommonPhoneStrings.getInstance_0();
         local list = ::BasicArrayListD().jinit_BasicArrayListD_0();
         list.add_1(commonPhoneStrings.ONE);

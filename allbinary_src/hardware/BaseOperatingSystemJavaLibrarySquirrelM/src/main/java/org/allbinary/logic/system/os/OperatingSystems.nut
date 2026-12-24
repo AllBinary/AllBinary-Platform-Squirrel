@@ -19,6 +19,7 @@ class OperatingSystems extends ::JObject {
     static jclassname = "OperatingSystems";
     static jpackage = "org.allbinary.logic.system.os";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OperatingSystems"];
     LINUX = null;
     WINDOWS = null;
     SOLARIS = null;
@@ -47,19 +48,28 @@ class OperatingSystems extends ::JObject {
         this.unknownSpecificOSAllowed = true;
     }
     function staticGet_instance() {
-        if (!("OperatingSystems.instance" in ::jstatic)) {
-            ::jstatic["OperatingSystems.instance"] <- null;
-            ::jstatic["OperatingSystems.instance"] <- ::OperatingSystems().jinit_OperatingSystems_0();
+        if (::OperatingSystems.jclinitstate[0] != 3) {
+            jclinit(::OperatingSystems);
+            if (!("OperatingSystems.instance" in ::jstatic)) {
+                ::jstatic["OperatingSystems.instance"] <- null;
+                ::jstatic["OperatingSystems.instance"] <- ::OperatingSystems().jinit_OperatingSystems_0();
+            }
         }
         return ::jstatic["OperatingSystems.instance"];
     }
     function staticSet_instance(value) {
+        if (::OperatingSystems.jclinitstate[0] != 3) jclinit(::OperatingSystems);
         ::jstatic["OperatingSystems.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OperatingSystems, ["instance"]);
+    }
     
 
     function jinit_OperatingSystems_0() {
+        if (::OperatingSystems.jclinitstate[0] != 3) jclinit(::OperatingSystems);
         base.jinit_JObject_0();
         this.initFields_OperatingSystems();
         return this;

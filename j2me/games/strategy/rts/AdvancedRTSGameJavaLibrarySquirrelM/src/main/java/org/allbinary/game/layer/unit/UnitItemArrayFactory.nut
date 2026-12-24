@@ -19,6 +19,7 @@ class UnitItemArrayFactory extends ::JObject {
     static jclassname = "UnitItemArrayFactory";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ItemArraySingletonFactoryInterface ";
+    static jclinitstate = [0, "UnitItemArrayFactory"];
     commonSeps = null;
     basicColor = null;
     resources = null;
@@ -29,19 +30,28 @@ class UnitItemArrayFactory extends ::JObject {
         ;
     }
     function staticGet_ITEMS() {
-        if (!("UnitItemArrayFactory.ITEMS" in ::jstatic)) {
-            ::jstatic["UnitItemArrayFactory.ITEMS"] <- null;
-            ::jstatic["UnitItemArrayFactory.ITEMS"] <- ::CustomItemUtil.getInstance_0().CUSTOM_ITEM_ARRAY;
+        if (::UnitItemArrayFactory.jclinitstate[0] != 3) {
+            jclinit(::UnitItemArrayFactory);
+            if (!("UnitItemArrayFactory.ITEMS" in ::jstatic)) {
+                ::jstatic["UnitItemArrayFactory.ITEMS"] <- null;
+                ::jstatic["UnitItemArrayFactory.ITEMS"] <- ::CustomItemUtil.getInstance_0().CUSTOM_ITEM_ARRAY;
+            }
         }
         return ::jstatic["UnitItemArrayFactory.ITEMS"];
     }
     function staticSet_ITEMS(value) {
+        if (::UnitItemArrayFactory.jclinitstate[0] != 3) jclinit(::UnitItemArrayFactory);
         ::jstatic["UnitItemArrayFactory.ITEMS"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UnitItemArrayFactory, ["ITEMS"]);
+    }
     
 
     function jinit_UnitItemArrayFactory_1(resources) {
+        if (::UnitItemArrayFactory.jclinitstate[0] != 3) jclinit(::UnitItemArrayFactory);
         base.jinit_JObject_0();
         this.initFields_UnitItemArrayFactory();
         this.resources = resources;
@@ -62,7 +72,7 @@ class UnitItemArrayFactory extends ::JObject {
     function createNamedFlagItem_3(flagResources, name, layerInterfaceFactoryInterface) {
         local IMAGE_CACHE = ::GameFeatureImageCacheFactory.getInstance_0();
         local image = IMAGE_CACHE.getWithKey_1(flagResources.RESOURCE_ICON);
-        local item = ::LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, ::ImageItem.staticGet_LAYOUT_DEFAULT(), flagResources.NAME, this.basicColor, [::RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(::RTSGameStrings.getInstance_0().DRAGGABLE, image)], layerInterfaceFactoryInterface);
+        local item = ::LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, ::jinheritedstatic(::LcduiImageItem, "LAYOUT_DEFAULT"), flagResources.NAME, this.basicColor, [::RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(::RTSGameStrings.getInstance_0().DRAGGABLE, image)], layerInterfaceFactoryInterface);
         return item;
     }
     

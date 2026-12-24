@@ -23,8 +23,8 @@ class ScrollMapEvent extends ::AllBinaryEventObject {
     dy = 0;
 
     function initFields_ScrollMapEvent() {
-        this.dx = 0;
-        this.dy = 0;
+        ;
+        ;
     }
     
 

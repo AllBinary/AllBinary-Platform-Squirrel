@@ -5,6 +5,7 @@ class OpenGLUtil extends ::JObject {
     static jclassname = "OpenGLUtil";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLUtil"];
     logUtil = null;
     commonStrings = null;
     renderStrings = null;
@@ -34,21 +35,30 @@ class OpenGLUtil extends ::JObject {
     }
 
     function jinit_OpenGLUtil_0() {
+        if (::OpenGLUtil.jclinitstate[0] != 3) jclinit(::OpenGLUtil);
         base.jinit_JObject_0();
         this.initFields_OpenGLUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLUtil.instance" in ::jstatic)) {
-            ::jstatic["OpenGLUtil.instance"] <- null;
-            ::jstatic["OpenGLUtil.instance"] <- ::OpenGLUtil().jinit_OpenGLUtil_0();
+        if (::OpenGLUtil.jclinitstate[0] != 3) {
+            jclinit(::OpenGLUtil);
+            if (!("OpenGLUtil.instance" in ::jstatic)) {
+                ::jstatic["OpenGLUtil.instance"] <- null;
+                ::jstatic["OpenGLUtil.instance"] <- ::OpenGLUtil().jinit_OpenGLUtil_0();
+            }
         }
         return ::jstatic["OpenGLUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLUtil.jclinitstate[0] != 3) jclinit(::OpenGLUtil);
         ::jstatic["OpenGLUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::OpenGLUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -60,7 +70,7 @@ class OpenGLUtil extends ::JObject {
         try {
             if (!this.created) {
                 this.created = true;
-                ::PreLogUtil.put_3((jstr(::CommonLabels.getInstance_0().START_LABEL) + ::OpenGLCapabilities.getInstance_0().toString_0()), this, this.renderStrings.ON_SURFACE_CREATED);
+                ::PreLogUtil.put_3((::CommonLabels.getInstance_0().START_LABEL + ::OpenGLCapabilities.getInstance_0().toString_0()), this, this.renderStrings.ON_SURFACE_CREATED);
             }
         } catch (jcaught0) {
             jcaught0 = jcatch(jcaught0);

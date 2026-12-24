@@ -19,6 +19,7 @@ class CommonPhoneStrings extends ::JObject {
     static jclassname = "CommonPhoneStrings";
     static jpackage = "org.allbinary.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonPhoneStrings"];
     UP = null;
     DOWN = null;
     LEFT = null;
@@ -58,21 +59,30 @@ class CommonPhoneStrings extends ::JObject {
     }
 
     function jinit_CommonPhoneStrings_0() {
+        if (::CommonPhoneStrings.jclinitstate[0] != 3) jclinit(::CommonPhoneStrings);
         base.jinit_JObject_0();
         this.initFields_CommonPhoneStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommonPhoneStrings.instance" in ::jstatic)) {
-            ::jstatic["CommonPhoneStrings.instance"] <- null;
-            ::jstatic["CommonPhoneStrings.instance"] <- ::CommonPhoneStrings().jinit_CommonPhoneStrings_0();
+        if (::CommonPhoneStrings.jclinitstate[0] != 3) {
+            jclinit(::CommonPhoneStrings);
+            if (!("CommonPhoneStrings.instance" in ::jstatic)) {
+                ::jstatic["CommonPhoneStrings.instance"] <- null;
+                ::jstatic["CommonPhoneStrings.instance"] <- ::CommonPhoneStrings().jinit_CommonPhoneStrings_0();
+            }
         }
         return ::jstatic["CommonPhoneStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonPhoneStrings.jclinitstate[0] != 3) jclinit(::CommonPhoneStrings);
         ::jstatic["CommonPhoneStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CommonPhoneStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

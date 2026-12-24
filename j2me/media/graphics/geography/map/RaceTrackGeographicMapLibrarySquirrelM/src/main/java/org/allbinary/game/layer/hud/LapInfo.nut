@@ -19,6 +19,7 @@ class LapInfo extends ::JObject {
     static jclassname = "LapInfo";
     static jpackage = "org.allbinary.game.layer.hud";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LapInfo"];
     numberOfLaps = 0;
     totalLaps = 0;
 
@@ -27,19 +28,28 @@ class LapInfo extends ::JObject {
         ;
     }
     function staticGet_NULL_LAP_INFO() {
-        if (!("LapInfo.NULL_LAP_INFO" in ::jstatic)) {
-            ::jstatic["LapInfo.NULL_LAP_INFO"] <- null;
-            ::jstatic["LapInfo.NULL_LAP_INFO"] <- ::LapInfo().jinit_LapInfo_1(jint(-1));
+        if (::LapInfo.jclinitstate[0] != 3) {
+            jclinit(::LapInfo);
+            if (!("LapInfo.NULL_LAP_INFO" in ::jstatic)) {
+                ::jstatic["LapInfo.NULL_LAP_INFO"] <- null;
+                ::jstatic["LapInfo.NULL_LAP_INFO"] <- ::LapInfo().jinit_LapInfo_1(jint(-1));
+            }
         }
         return ::jstatic["LapInfo.NULL_LAP_INFO"];
     }
     function staticSet_NULL_LAP_INFO(value) {
+        if (::LapInfo.jclinitstate[0] != 3) jclinit(::LapInfo);
         ::jstatic["LapInfo.NULL_LAP_INFO"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LapInfo, ["NULL_LAP_INFO"]);
+    }
     
 
     function jinit_LapInfo_1(totalLaps) {
+        if (::LapInfo.jclinitstate[0] != 3) jclinit(::LapInfo);
         base.jinit_JObject_0();
         this.initFields_LapInfo();
         this.totalLaps = totalLaps;
@@ -49,7 +59,7 @@ class LapInfo extends ::JObject {
     
 
     function add_0() {
-        this.numberOfLaps++;
+        this.numberOfLaps += (this.numberOfLaps != 2147483647 ? 1 : -4294967295);
     }
     
 

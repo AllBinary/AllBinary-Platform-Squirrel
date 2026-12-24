@@ -19,6 +19,7 @@ class CellPositionFactory extends ::JObject {
     static jclassname = "CellPositionFactory";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CellPositionFactory"];
     logUtil = null;
     NONE = null;
     cellPositionArray = null;
@@ -29,20 +30,28 @@ class CellPositionFactory extends ::JObject {
         this.logUtil = ::LogUtil.getInstance_0();
         this.NONE = ::CellPosition().jinit_CellPosition_4(jint(-1), jint(-1), jint(-1), jint(-1));
         this.cellPositionArray = jnewarray2(0, 0, null);
-        this.columns = 0;
-        this.rows = 0;
+        ;
+        ;
     }
     function staticGet_SINGLETON() {
-        if (!("CellPositionFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["CellPositionFactory.SINGLETON"] <- null;
-            ::jstatic["CellPositionFactory.SINGLETON"] <- ::CellPositionFactory().jinit_CellPositionFactory_0();
+        if (::CellPositionFactory.jclinitstate[0] != 3) {
+            jclinit(::CellPositionFactory);
+            if (!("CellPositionFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["CellPositionFactory.SINGLETON"] <- null;
+                ::jstatic["CellPositionFactory.SINGLETON"] <- ::CellPositionFactory().jinit_CellPositionFactory_0();
+            }
         }
         return ::jstatic["CellPositionFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::CellPositionFactory.jclinitstate[0] != 3) jclinit(::CellPositionFactory);
         ::jstatic["CellPositionFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::CellPositionFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@ class CellPositionFactory extends ::JObject {
     
 
     function jinit_CellPositionFactory_0() {
+        if (::CellPositionFactory.jclinitstate[0] != 3) jclinit(::CellPositionFactory);
         base.jinit_JObject_0();
         this.initFields_CellPositionFactory();
         return this;

@@ -19,20 +19,29 @@ class ImageCreationUtil extends ::JObject {
     static jclassname = "ImageCreationUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageCreationUtil"];
 
     function initFields_ImageCreationUtil() {
     }
     function staticGet_instance() {
-        if (!("ImageCreationUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageCreationUtil.instance"] <- null;
-            ::jstatic["ImageCreationUtil.instance"] <- ::ImageCreationUtil().jinit_ImageCreationUtil_0();
+        if (::ImageCreationUtil.jclinitstate[0] != 3) {
+            jclinit(::ImageCreationUtil);
+            if (!("ImageCreationUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageCreationUtil.instance"] <- null;
+                ::jstatic["ImageCreationUtil.instance"] <- ::ImageCreationUtil().jinit_ImageCreationUtil_0();
+            }
         }
         return ::jstatic["ImageCreationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageCreationUtil.jclinitstate[0] != 3) jclinit(::ImageCreationUtil);
         ::jstatic["ImageCreationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ImageCreationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@ class ImageCreationUtil extends ::JObject {
     
 
     function jinit_ImageCreationUtil_0() {
+        if (::ImageCreationUtil.jclinitstate[0] != 3) jclinit(::ImageCreationUtil);
         base.jinit_JObject_0();
         this.initFields_ImageCreationUtil();
         return this;

@@ -75,7 +75,7 @@ class HorizontaRotationManeuverAI extends ::BasicAI {
             this.drop_0();
         }
         local index = this.circularIndexUtil.getIndex_0();
-        if ((((index % this.currentSpeedDivisor) == 0) && ((index % 2) == 0))) {
+        if ((((this.currentSpeedDivisor != 0 ? index % this.currentSpeedDivisor : ::jirem(index, 0)) == 0) && ((index % 2) == 0))) {
             base.processKeyAI_1(::Canvas.staticGet_UP());
             this.velocityInterface.limitMaxXYVelocity_1(jint(this.velocityInterface.getMaxForwardVelocity_0() / this.currentSpeedDivisor));
         }
@@ -106,7 +106,7 @@ class HorizontaRotationManeuverAI extends ::BasicAI {
 
     function accelerate_0() {
         if ((this.currentSpeedDivisor > 1)) {
-            this.currentSpeedDivisor--;
+            this.currentSpeedDivisor -= (this.currentSpeedDivisor != -2147483648 ? 1 : -4294967295);
         }
     }
     

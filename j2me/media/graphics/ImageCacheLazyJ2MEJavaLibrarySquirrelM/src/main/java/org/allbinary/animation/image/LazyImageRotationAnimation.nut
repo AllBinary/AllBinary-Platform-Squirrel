@@ -59,22 +59,22 @@ class LazyImageRotationAnimation extends ::RotationAnimation {
         imageCache.add_1(this);
         this.scaleProperties = scaleProperties;
         this.NULL_INDEX_ANIMATION = ::NullRotationAnimationFactory.getFactoryInstance_0().getInstance_1(0);
-        local ActualRotationAnimation = class extends ::RotationAnimation {
-    static jclassname = "ActualRotationAnimation";
+        local jlocalouter_LazyImageRotationAnimation_ActualRotationAnimation = this; ::LazyImageRotationAnimation_ActualRotationAnimation <- class extends ::RotationAnimation {
+    static jclassname = "LazyImageRotationAnimation_ActualRotationAnimation";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
     lazyImageRotationAnimation = null;
     index = 0;
 
-    function initFields_ActualRotationAnimation() {
+    function initFields_LazyImageRotationAnimation_ActualRotationAnimation() {
                 ;
-                this.index = 0;
+                ;
     }
             
 
-            function jinit_ActualRotationAnimation_1(lazyImageRotationAnimation) {
-                base.jinit_RotationAnimation_3(::AngleInfo.getInstance_1(::AngleFactory.getInstance_0().QUARTER_TOTAL_ANGLE), ::CircularIndexUtil.createInstance_1(4), this.animationBehavior);
-                this.initFields_ActualRotationAnimation();
+            function jinit_LazyImageRotationAnimation_ActualRotationAnimation_1(lazyImageRotationAnimation) {
+                base.jinit_RotationAnimation_3(::AngleInfo.getInstance_1(::AngleFactory.getInstance_0().QUARTER_TOTAL_ANGLE), ::CircularIndexUtil.createInstance_1(4), animationBehavior);
+                this.initFields_LazyImageRotationAnimation_ActualRotationAnimation();
                 this.lazyImageRotationAnimation = lazyImageRotationAnimation;
                 return this;
             }
@@ -124,7 +124,7 @@ class LazyImageRotationAnimation extends ::RotationAnimation {
             }
 };
 
-        this.animation = ::ActualRotationAnimation().jinit_ActualRotationAnimation_1(this);
+        this.animation = ::LazyImageRotationAnimation_ActualRotationAnimation().jinit_LazyImageRotationAnimation_ActualRotationAnimation_1(this);
         return this;
     }
     
@@ -346,7 +346,7 @@ class LazyImageRotationAnimation extends ::RotationAnimation {
     function toString_0() {
         local commonSeps = ::CommonSeps.getInstance_0();
         local image = this.animationInterfaceFactoryInterface.getImage_0();
-        return ::StringMaker().jinit_StringMaker_0().append_1(base.toString_0()).append_1(commonSeps.SPACE).append_1(image.getName_0()).append_1(commonSeps.SPACE).appendint_1(jint(image.getWidth_0())).append_1(commonSeps.SPACE).appendint_1(jint(image.getHeight_0())).toString_0();
+        return ::StringMaker().jinit_StringMaker_0().append_1(base.toString_0()).append_1(commonSeps.SPACE).append_1(image.getName_0()).append_1(commonSeps.SPACE).appendint_1(jint(image.getWidth_0())).append_1(commonSeps.SPACE).appendint_1(image.getHeight_0()).toString_0();
     }
 }
 

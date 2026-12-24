@@ -19,26 +19,36 @@ class PreResourceImageUtil extends ::JObject {
     static jclassname = "PreResourceImageUtil";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PreResourceImageUtil"];
 
     function initFields_PreResourceImageUtil() {
     }
 
     function jinit_PreResourceImageUtil_0() {
+        if (::PreResourceImageUtil.jclinitstate[0] != 3) jclinit(::PreResourceImageUtil);
         base.jinit_JObject_0();
         this.initFields_PreResourceImageUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PreResourceImageUtil.instance" in ::jstatic)) {
-            ::jstatic["PreResourceImageUtil.instance"] <- null;
-            ::jstatic["PreResourceImageUtil.instance"] <- ::PreResourceImageUtil().jinit_PreResourceImageUtil_0();
+        if (::PreResourceImageUtil.jclinitstate[0] != 3) {
+            jclinit(::PreResourceImageUtil);
+            if (!("PreResourceImageUtil.instance" in ::jstatic)) {
+                ::jstatic["PreResourceImageUtil.instance"] <- null;
+                ::jstatic["PreResourceImageUtil.instance"] <- ::PreResourceImageUtil().jinit_PreResourceImageUtil_0();
+            }
         }
         return ::jstatic["PreResourceImageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PreResourceImageUtil.jclinitstate[0] != 3) jclinit(::PreResourceImageUtil);
         ::jstatic["PreResourceImageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PreResourceImageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

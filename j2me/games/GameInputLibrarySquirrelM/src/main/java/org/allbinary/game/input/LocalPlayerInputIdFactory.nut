@@ -19,6 +19,7 @@ class LocalPlayerInputIdFactory extends ::JObject {
     static jclassname = "LocalPlayerInputIdFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LocalPlayerInputIdFactory"];
     logUtil = null;
     MAX_NUMBER_OF_PLAYERS = 0;
     MAX_FAST_DEVICEID = 0;
@@ -37,19 +38,28 @@ class LocalPlayerInputIdFactory extends ::JObject {
         this.totalDevicesMapped = 0;
     }
     function staticGet_instance() {
-        if (!("LocalPlayerInputIdFactory.instance" in ::jstatic)) {
-            ::jstatic["LocalPlayerInputIdFactory.instance"] <- null;
-            ::jstatic["LocalPlayerInputIdFactory.instance"] <- ::LocalPlayerInputIdFactory().jinit_LocalPlayerInputIdFactory_0();
+        if (::LocalPlayerInputIdFactory.jclinitstate[0] != 3) {
+            jclinit(::LocalPlayerInputIdFactory);
+            if (!("LocalPlayerInputIdFactory.instance" in ::jstatic)) {
+                ::jstatic["LocalPlayerInputIdFactory.instance"] <- null;
+                ::jstatic["LocalPlayerInputIdFactory.instance"] <- ::LocalPlayerInputIdFactory().jinit_LocalPlayerInputIdFactory_0();
+            }
         }
         return ::jstatic["LocalPlayerInputIdFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::LocalPlayerInputIdFactory.jclinitstate[0] != 3) jclinit(::LocalPlayerInputIdFactory);
         ::jstatic["LocalPlayerInputIdFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::LocalPlayerInputIdFactory, ["instance"]);
+    }
     
 
     function jinit_LocalPlayerInputIdFactory_0() {
+        if (::LocalPlayerInputIdFactory.jclinitstate[0] != 3) jclinit(::LocalPlayerInputIdFactory);
         base.jinit_JObject_0();
         this.initFields_LocalPlayerInputIdFactory();
         for (local index = jint(this.deviceIdToplayerId.len() - 1); (index >= 0); index--) {
@@ -91,7 +101,7 @@ class LocalPlayerInputIdFactory extends ::JObject {
         }
         this.playerIdToDeviceId[index] = deviceId;
         ::AnalogLocationInputFactory.getInstance_0().addPlayer_1(this.totalDevicesMapped);
-        this.totalDevicesMapped++;
+        this.totalDevicesMapped += (this.totalDevicesMapped != 2147483647 ? 1 : -4294967295);
         this.logUtil.putF_3(::StringMaker().jinit_StringMaker_0().append_1("Added DeviceId: ").appendint_1(deviceId).append_1(" at: ").appendint_1(index).append_1(" Total: ").appendint_1(this.totalDevicesMapped).toString_0(), this, "getPlayerForDevice");
         return index;
     }
@@ -101,7 +111,7 @@ class LocalPlayerInputIdFactory extends ::JObject {
         local total = 0;
         for (local index = jint(this.totalDevicesMapped - 1); (index >= 0); index--) {
             if ((this.playersInPlay[index] == true)) {
-                total++;
+                total += (total != 2147483647 ? 1 : -4294967295);
             }
         }
         return total;

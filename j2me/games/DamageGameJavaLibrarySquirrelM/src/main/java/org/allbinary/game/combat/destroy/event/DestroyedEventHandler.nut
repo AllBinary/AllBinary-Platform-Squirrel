@@ -19,22 +19,31 @@ class DestroyedEventHandler extends ::BasicEventHandler {
     static jclassname = "DestroyedEventHandler";
     static jpackage = "org.allbinary.game.combat.destroy.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DestroyedEventHandler"];
     list = null;
 
     function initFields_DestroyedEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("DestroyedEventHandler.instance" in ::jstatic)) {
-            ::jstatic["DestroyedEventHandler.instance"] <- null;
-            ::jstatic["DestroyedEventHandler.instance"] <- ::DestroyedEventHandler().jinit_DestroyedEventHandler_0();
+        if (::DestroyedEventHandler.jclinitstate[0] != 3) {
+            jclinit(::DestroyedEventHandler);
+            if (!("DestroyedEventHandler.instance" in ::jstatic)) {
+                ::jstatic["DestroyedEventHandler.instance"] <- null;
+                ::jstatic["DestroyedEventHandler.instance"] <- ::DestroyedEventHandler().jinit_DestroyedEventHandler_0();
+            }
         }
         return ::jstatic["DestroyedEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::DestroyedEventHandler.jclinitstate[0] != 3) jclinit(::DestroyedEventHandler);
         ::jstatic["DestroyedEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::DestroyedEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@ class DestroyedEventHandler extends ::BasicEventHandler {
     
 
     function jinit_DestroyedEventHandler_0() {
+        if (::DestroyedEventHandler.jclinitstate[0] != 3) jclinit(::DestroyedEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_DestroyedEventHandler();
         return this;
@@ -69,7 +79,7 @@ class DestroyedEventHandler extends ::BasicEventHandler {
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local collidableDestroyableDamageableLayer = this.list.objectArray[index];
                 collidableDestroyableDamageableLayer.onDestroyed_1(eventObject);

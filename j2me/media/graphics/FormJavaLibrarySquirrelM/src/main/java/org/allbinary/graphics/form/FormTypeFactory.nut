@@ -19,6 +19,7 @@ class FormTypeFactory extends ::JObject {
     static jclassname = "FormTypeFactory";
     static jpackage = "org.allbinary.graphics.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FormTypeFactory"];
     UNK = null;
     NULL_FORM_TYPE = null;
     TEMP_HORIZONTAL_FORM = null;
@@ -34,21 +35,30 @@ class FormTypeFactory extends ::JObject {
     }
 
     function jinit_FormTypeFactory_0() {
+        if (::FormTypeFactory.jclinitstate[0] != 3) jclinit(::FormTypeFactory);
         base.jinit_JObject_0();
         this.initFields_FormTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("FormTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["FormTypeFactory.instance"] <- null;
-            ::jstatic["FormTypeFactory.instance"] <- ::FormTypeFactory().jinit_FormTypeFactory_0();
+        if (::FormTypeFactory.jclinitstate[0] != 3) {
+            jclinit(::FormTypeFactory);
+            if (!("FormTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["FormTypeFactory.instance"] <- null;
+                ::jstatic["FormTypeFactory.instance"] <- ::FormTypeFactory().jinit_FormTypeFactory_0();
+            }
         }
         return ::jstatic["FormTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::FormTypeFactory.jclinitstate[0] != 3) jclinit(::FormTypeFactory);
         ::jstatic["FormTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::FormTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

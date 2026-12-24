@@ -19,6 +19,7 @@ class PickedUpLayerTypeFactory extends ::JObject {
     static jclassname = "PickedUpLayerTypeFactory";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PickedUpLayerTypeFactory"];
     NONE = null;
     BEAM = null;
     MINE = null;
@@ -44,21 +45,30 @@ class PickedUpLayerTypeFactory extends ::JObject {
     }
 
     function jinit_PickedUpLayerTypeFactory_0() {
+        if (::PickedUpLayerTypeFactory.jclinitstate[0] != 3) jclinit(::PickedUpLayerTypeFactory);
         base.jinit_JObject_0();
         this.initFields_PickedUpLayerTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("PickedUpLayerTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["PickedUpLayerTypeFactory.instance"] <- null;
-            ::jstatic["PickedUpLayerTypeFactory.instance"] <- ::PickedUpLayerTypeFactory().jinit_PickedUpLayerTypeFactory_0();
+        if (::PickedUpLayerTypeFactory.jclinitstate[0] != 3) {
+            jclinit(::PickedUpLayerTypeFactory);
+            if (!("PickedUpLayerTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["PickedUpLayerTypeFactory.instance"] <- null;
+                ::jstatic["PickedUpLayerTypeFactory.instance"] <- ::PickedUpLayerTypeFactory().jinit_PickedUpLayerTypeFactory_0();
+            }
         }
         return ::jstatic["PickedUpLayerTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PickedUpLayerTypeFactory.jclinitstate[0] != 3) jclinit(::PickedUpLayerTypeFactory);
         ::jstatic["PickedUpLayerTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::PickedUpLayerTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

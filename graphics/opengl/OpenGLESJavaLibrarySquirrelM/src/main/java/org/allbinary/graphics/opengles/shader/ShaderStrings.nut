@@ -19,6 +19,7 @@ class ShaderStrings extends ::JObject {
     static jclassname = "ShaderStrings";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ShaderStrings"];
     NO_PROGRAM_HANDLE = null;
     UNIFORM_BLOCK_HANDLE = null;
     UNIFORM_HANDLE = null;
@@ -32,21 +33,30 @@ class ShaderStrings extends ::JObject {
     }
 
     function jinit_ShaderStrings_0() {
+        if (::ShaderStrings.jclinitstate[0] != 3) jclinit(::ShaderStrings);
         base.jinit_JObject_0();
         this.initFields_ShaderStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("ShaderStrings.instance" in ::jstatic)) {
-            ::jstatic["ShaderStrings.instance"] <- null;
-            ::jstatic["ShaderStrings.instance"] <- ::ShaderStrings().jinit_ShaderStrings_0();
+        if (::ShaderStrings.jclinitstate[0] != 3) {
+            jclinit(::ShaderStrings);
+            if (!("ShaderStrings.instance" in ::jstatic)) {
+                ::jstatic["ShaderStrings.instance"] <- null;
+                ::jstatic["ShaderStrings.instance"] <- ::ShaderStrings().jinit_ShaderStrings_0();
+            }
         }
         return ::jstatic["ShaderStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::ShaderStrings.jclinitstate[0] != 3) jclinit(::ShaderStrings);
         ::jstatic["ShaderStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ShaderStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

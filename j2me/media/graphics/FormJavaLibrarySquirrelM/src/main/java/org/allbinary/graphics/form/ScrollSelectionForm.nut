@@ -19,6 +19,7 @@ class ScrollSelectionForm extends ::PaintableForm {
     static jclassname = "ScrollSelectionForm";
     static jpackage = "org.allbinary.graphics.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScrollSelectionForm"];
     rectangleCollisionUtil = null;
     border = 0;
     halfBorder = 0;
@@ -39,63 +40,70 @@ class ScrollSelectionForm extends ::PaintableForm {
         ;
     }
     function staticGet_NULL_SCROLL_SELECTION_FORM() {
-        if (!("ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM" in ::jstatic)) {
-            ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM"] <- null;
-            ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) {
+            jclinit(::ScrollSelectionForm);
+            if (!("ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM" in ::jstatic)) {
+                ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM"] <- null;
+                ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM"];
     }
     function staticSet_NULL_SCROLL_SELECTION_FORM(value) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM"] <- value;
         return value;
     };
     function staticGet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM() {
-        if (!("ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM" in ::jstatic)) {
-            ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM"] <- null;
-            ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) {
+            jclinit(::ScrollSelectionForm);
+            if (!("ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM" in ::jstatic)) {
+                ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM"] <- null;
+                ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM"];
     }
     function staticSet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(value) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         ::jstatic["ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM"] <- value;
         return value;
     };
     function staticGet_INSIDE_FORM() {
-        if (!("ScrollSelectionForm.INSIDE_FORM" in ::jstatic)) {
-            ::jstatic["ScrollSelectionForm.INSIDE_FORM"] <- null;
-            ::jstatic["ScrollSelectionForm.INSIDE_FORM"] <- " inside form";
-        }
+        if (!("ScrollSelectionForm.INSIDE_FORM" in ::jstatic)) ::jstatic["ScrollSelectionForm.INSIDE_FORM"] <- " inside form";
         return ::jstatic["ScrollSelectionForm.INSIDE_FORM"];
     }
     function staticSet_INSIDE_FORM(value) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         ::jstatic["ScrollSelectionForm.INSIDE_FORM"] <- value;
         return value;
     };
     function staticGet_IS_IN_FORM() {
-        if (!("ScrollSelectionForm.IS_IN_FORM" in ::jstatic)) {
-            ::jstatic["ScrollSelectionForm.IS_IN_FORM"] <- null;
-            ::jstatic["ScrollSelectionForm.IS_IN_FORM"] <- "isInForm";
-        }
+        if (!("ScrollSelectionForm.IS_IN_FORM" in ::jstatic)) ::jstatic["ScrollSelectionForm.IS_IN_FORM"] <- "isInForm";
         return ::jstatic["ScrollSelectionForm.IS_IN_FORM"];
     }
     function staticSet_IS_IN_FORM(value) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         ::jstatic["ScrollSelectionForm.IS_IN_FORM"] <- value;
         return value;
     };
     function staticGet_GET_SELECTED_INDEX() {
-        if (!("ScrollSelectionForm.GET_SELECTED_INDEX" in ::jstatic)) {
-            ::jstatic["ScrollSelectionForm.GET_SELECTED_INDEX"] <- null;
-            ::jstatic["ScrollSelectionForm.GET_SELECTED_INDEX"] <- "getSelectedIndexForPoint";
-        }
+        if (!("ScrollSelectionForm.GET_SELECTED_INDEX" in ::jstatic)) ::jstatic["ScrollSelectionForm.GET_SELECTED_INDEX"] <- "getSelectedIndexForPoint";
         return ::jstatic["ScrollSelectionForm.GET_SELECTED_INDEX"];
     }
     function staticSet_GET_SELECTED_INDEX(value) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         ::jstatic["ScrollSelectionForm.GET_SELECTED_INDEX"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::ScrollSelectionForm, ["NULL_SCROLL_SELECTION_FORM", "NULL_SCROLL_SELECTION_HORIZONTAL_FORM", "INSIDE_FORM", "IS_IN_FORM", "GET_SELECTED_INDEX"]);
+    }
     
 
     function createForm_6(title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         try {
             if ((formPaintableFactory == ::ItemPaintableFactory.getInstance_0())) {
                 return ::ScrollSelectionForm().jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, jint(-3), backgroundBasicColor, foregroundBasicColor);
@@ -121,6 +129,7 @@ class ScrollSelectionForm extends ::PaintableForm {
     
 
     function getNullScrollSelectionForm_0() {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         if ((::ScrollSelectionForm.staticGet_NULL_SCROLL_SELECTION_FORM() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::ScrollSelectionForm.staticSet_NULL_SCROLL_SELECTION_FORM(::ScrollSelectionForm.createForm_6(::StringUtil.getInstance_0().EMPTY_STRING, jnewarray(0, null), ::ItemPaintableFactory.getInstance_0(), 0, ::BasicColorFactory.getInstance_0().BLACK, ::BasicColorFactory.getInstance_0().WHITE));
         }
@@ -129,6 +138,7 @@ class ScrollSelectionForm extends ::PaintableForm {
     
 
     function getNullScrollSelectionFormHorizontal_0() {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         if ((::ScrollSelectionForm.staticGet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::ScrollSelectionForm.staticSet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(::ScrollSelectionForm.createForm_6(::StringUtil.getInstance_0().EMPTY_STRING, jnewarray(0, null), ::ItemPaintableFactory.getInstance_0(), 0, ::BasicColorFactory.getInstance_0().BLACK, ::BasicColorFactory.getInstance_0().WHITE));
         }
@@ -137,6 +147,7 @@ class ScrollSelectionForm extends ::PaintableForm {
     
 
     function jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor) {
+        if (::ScrollSelectionForm.jclinitstate[0] != 3) jclinit(::ScrollSelectionForm);
         base.jinit_PaintableForm_4(title, items, backgroundBasicColor, foregroundBasicColor);
         this.initFields_ScrollSelectionForm();
         this.adjustedExtraBorder = adjustedExtraBorder;
@@ -292,15 +303,15 @@ class ScrollSelectionForm extends ::PaintableForm {
         local index = this.getSelectedIndex_0();
         if (((this.formType == formTypeFactory.HORIZONTAL_FORM) || (this.formType == formTypeFactory.TEMP_HORIZONTAL_FORM))) {
             if ((gameKeyCode == ::Canvas.staticGet_RIGHT())) {
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             } else if ((gameKeyCode == ::Canvas.staticGet_LEFT())) {
-                index--;
+                index -= (index != -2147483648 ? 1 : -4294967295);
             }
         } else if ((this.formType == formTypeFactory.VERTICAL_CENTER_FORM)) {
             if ((gameKeyCode == ::Canvas.staticGet_DOWN())) {
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             } else if ((gameKeyCode == ::Canvas.staticGet_UP())) {
-                index--;
+                index -= (index != -2147483648 ? 1 : -4294967295);
             }
         } else if ((this.formType == formTypeFactory.NULL_FORM_TYPE)) {
         } else {

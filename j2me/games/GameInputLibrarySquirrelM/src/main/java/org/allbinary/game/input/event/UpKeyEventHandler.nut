@@ -19,33 +19,46 @@ class UpKeyEventHandler extends ::UpKeyEventHandlerBase {
     static jclassname = "UpKeyEventHandler";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UpKeyEventHandler"];
     playerInputIdFactory = null;
 
     function initFields_UpKeyEventHandler() {
         this.playerInputIdFactory = ::LocalPlayerInputIdFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("UpKeyEventHandler.instance" in ::jstatic)) {
-            ::jstatic["UpKeyEventHandler.instance"] <- null;
-            ::jstatic["UpKeyEventHandler.instance"] <- ::UpKeyEventHandler().jinit_UpKeyEventHandler_0();
+        if (::UpKeyEventHandler.jclinitstate[0] != 3) {
+            jclinit(::UpKeyEventHandler);
+            if (!("UpKeyEventHandler.instance" in ::jstatic)) {
+                ::jstatic["UpKeyEventHandler.instance"] <- null;
+                ::jstatic["UpKeyEventHandler.instance"] <- ::UpKeyEventHandler().jinit_UpKeyEventHandler_0();
+            }
         }
         return ::jstatic["UpKeyEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::UpKeyEventHandler.jclinitstate[0] != 3) jclinit(::UpKeyEventHandler);
         ::jstatic["UpKeyEventHandler.instance"] <- value;
         return value;
     };
     function staticGet_instanceArray() {
-        if (!("UpKeyEventHandler.instanceArray" in ::jstatic)) {
-            ::jstatic["UpKeyEventHandler.instanceArray"] <- null;
-            ::jstatic["UpKeyEventHandler.instanceArray"] <- [::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0()];
+        if (::UpKeyEventHandler.jclinitstate[0] != 3) {
+            jclinit(::UpKeyEventHandler);
+            if (!("UpKeyEventHandler.instanceArray" in ::jstatic)) {
+                ::jstatic["UpKeyEventHandler.instanceArray"] <- null;
+                ::jstatic["UpKeyEventHandler.instanceArray"] <- [::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), ::UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0()];
+            }
         }
         return ::jstatic["UpKeyEventHandler.instanceArray"];
     }
     function staticSet_instanceArray(value) {
+        if (::UpKeyEventHandler.jclinitstate[0] != 3) jclinit(::UpKeyEventHandler);
         ::jstatic["UpKeyEventHandler.instanceArray"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::UpKeyEventHandler, ["instance", "instanceArray"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +78,7 @@ class UpKeyEventHandler extends ::UpKeyEventHandlerBase {
     
 
     function jinit_UpKeyEventHandler_0() {
+        if (::UpKeyEventHandler.jclinitstate[0] != 3) jclinit(::UpKeyEventHandler);
         base.jinit_UpKeyEventHandlerBase_0();
         this.initFields_UpKeyEventHandler();
         return this;

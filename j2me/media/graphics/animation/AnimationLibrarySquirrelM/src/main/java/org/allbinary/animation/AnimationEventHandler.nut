@@ -19,23 +19,33 @@ class AnimationEventHandler extends ::BasicEventHandler {
     static jclassname = "AnimationEventHandler";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnimationEventHandler"];
 
     function initFields_AnimationEventHandler() {
     }
     function staticGet_eventHandler() {
-        if (!("AnimationEventHandler.eventHandler" in ::jstatic)) {
-            ::jstatic["AnimationEventHandler.eventHandler"] <- null;
-            ::jstatic["AnimationEventHandler.eventHandler"] <- ::AnimationEventHandler().jinit_AnimationEventHandler_0();
+        if (::AnimationEventHandler.jclinitstate[0] != 3) {
+            jclinit(::AnimationEventHandler);
+            if (!("AnimationEventHandler.eventHandler" in ::jstatic)) {
+                ::jstatic["AnimationEventHandler.eventHandler"] <- null;
+                ::jstatic["AnimationEventHandler.eventHandler"] <- ::AnimationEventHandler().jinit_AnimationEventHandler_0();
+            }
         }
         return ::jstatic["AnimationEventHandler.eventHandler"];
     }
     function staticSet_eventHandler(value) {
+        if (::AnimationEventHandler.jclinitstate[0] != 3) jclinit(::AnimationEventHandler);
         ::jstatic["AnimationEventHandler.eventHandler"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::AnimationEventHandler, ["eventHandler"]);
+    }
     
 
     function jinit_AnimationEventHandler_0() {
+        if (::AnimationEventHandler.jclinitstate[0] != 3) jclinit(::AnimationEventHandler);
         base.jinit_BasicEventHandler_0();
         this.initFields_AnimationEventHandler();
         return this;

@@ -19,28 +19,38 @@ class FullScreenPaintableFactory extends ::JObject {
     static jclassname = "FullScreenPaintableFactory";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FullScreenPaintableFactory"];
     paintable = null;
 
     function initFields_FullScreenPaintableFactory() {
-        this.paintable = ::NullPaintable.getInstance_0();
+        this.paintable = ::FullScreenPaintable.getInstance_0();
     }
 
     function jinit_FullScreenPaintableFactory_0() {
+        if (::FullScreenPaintableFactory.jclinitstate[0] != 3) jclinit(::FullScreenPaintableFactory);
         base.jinit_JObject_0();
         this.initFields_FullScreenPaintableFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("FullScreenPaintableFactory.instance" in ::jstatic)) {
-            ::jstatic["FullScreenPaintableFactory.instance"] <- null;
-            ::jstatic["FullScreenPaintableFactory.instance"] <- ::FullScreenPaintableFactory().jinit_FullScreenPaintableFactory_0();
+        if (::FullScreenPaintableFactory.jclinitstate[0] != 3) {
+            jclinit(::FullScreenPaintableFactory);
+            if (!("FullScreenPaintableFactory.instance" in ::jstatic)) {
+                ::jstatic["FullScreenPaintableFactory.instance"] <- null;
+                ::jstatic["FullScreenPaintableFactory.instance"] <- ::FullScreenPaintableFactory().jinit_FullScreenPaintableFactory_0();
+            }
         }
         return ::jstatic["FullScreenPaintableFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::FullScreenPaintableFactory.jclinitstate[0] != 3) jclinit(::FullScreenPaintableFactory);
         ::jstatic["FullScreenPaintableFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::FullScreenPaintableFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

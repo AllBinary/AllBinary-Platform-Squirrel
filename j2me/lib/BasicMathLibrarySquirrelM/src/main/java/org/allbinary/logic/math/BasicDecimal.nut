@@ -19,6 +19,7 @@ class BasicDecimal extends ::JObject {
     static jclassname = "BasicDecimal";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicDecimal"];
     units = 0;
     scaled = 0;
     factor = 0;
@@ -26,29 +27,39 @@ class BasicDecimal extends ::JObject {
 
     function initFields_BasicDecimal() {
         ;
-        this.scaled = 0;
+        ;
         this.factor = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_FACTOR;
         this.factorValue = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_VALUE;
     }
     function staticGet_ZERO_BIGDECIMAL() {
-        if (!("BasicDecimal.ZERO_BIGDECIMAL" in ::jstatic)) {
-            ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- null;
-            ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- ::BasicDecimal().jinit_BasicDecimal_1(0);
+        if (::BasicDecimal.jclinitstate[0] != 3) {
+            jclinit(::BasicDecimal);
+            if (!("BasicDecimal.ZERO_BIGDECIMAL" in ::jstatic)) {
+                ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- null;
+                ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- ::BasicDecimal().jinit_BasicDecimal_1(0);
+            }
         }
         return ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"];
     }
     function staticSet_ZERO_BIGDECIMAL(value) {
+        if (::BasicDecimal.jclinitstate[0] != 3) jclinit(::BasicDecimal);
         ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicDecimal, ["ZERO_BIGDECIMAL"]);
+    }
     
 
     function createBigDecimal_1(bigDecimal) {
+        if (::BasicDecimal.jclinitstate[0] != 3) jclinit(::BasicDecimal);
         return ::BasicDecimal().jinit_BasicDecimal_1(bigDecimal.getUnscaled_0());
     }
     
 
     function jinit_BasicDecimal_1(units) {
+        if (::BasicDecimal.jclinitstate[0] != 3) jclinit(::BasicDecimal);
         base.jinit_JObject_0();
         this.initFields_BasicDecimal();
         this.units = units;
@@ -130,19 +141,19 @@ class BasicDecimal extends ::JObject {
     
 
     function divideint_1(value) {
-        this.units = (this.units / value);
+        this.units = ::jldiv(this.units, value);
         this.updateScaled_0();
     }
     
 
     function dividelong_1(value) {
-        this.units = (this.units / value);
+        this.units = ::jldiv(this.units, value);
         this.updateScaled_0();
     }
     
 
     function divide_1(bigDecimal) {
-        this.units = (this.units / bigDecimal.getUnscaled_0());
+        this.units = ::jldiv(this.units, bigDecimal.getUnscaled_0());
         this.updateScaled_0();
     }
     
@@ -153,7 +164,7 @@ class BasicDecimal extends ::JObject {
     
 
     function updateScaled_0() {
-        this.scaled = jint(((this.units / this.factorValue)));
+        this.scaled = jint((::jldiv(this.units, this.factorValue)));
     }
     
 

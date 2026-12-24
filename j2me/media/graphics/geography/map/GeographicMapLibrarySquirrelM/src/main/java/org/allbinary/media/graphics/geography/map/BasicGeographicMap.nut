@@ -19,6 +19,7 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
     static jclassname = "BasicGeographicMap";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " GeographicMapInterface ";
+    static jclinitstate = [0, "BasicGeographicMap"];
     mathUtil = null;
     geographicMapCellPositionFactory = null;
     geographicMapCellPositionFactoryInterface = null;
@@ -31,19 +32,28 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
         ;
     }
     function staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY() {
-        if (!("BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY" in ::jstatic)) {
-            ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- null;
-            ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- jnewarray(0, null);
+        if (::BasicGeographicMap.jclinitstate[0] != 3) {
+            jclinit(::BasicGeographicMap);
+            if (!("BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY" in ::jstatic)) {
+                ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- null;
+                ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- jnewarray(0, null);
+            }
         }
         return ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"];
     }
     function staticSet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(value) {
+        if (::BasicGeographicMap.jclinitstate[0] != 3) jclinit(::BasicGeographicMap);
         ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        jstaticfields(::BasicGeographicMap, ["NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"]);
+    }
     
 
     function jinit_BasicGeographicMap_9(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) {
+        if (::BasicGeographicMap.jclinitstate[0] != 3) jclinit(::BasicGeographicMap);
         base.jinit_SimpleGeographicMap_6(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
         this.initFields_BasicGeographicMap();
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
@@ -56,13 +66,13 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
     function getCellPosition_2(direction, oldGeographicMapCellPosition) {
         switch (direction) {
         case 0:
-                return this.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() - 1), oldGeographicMapCellPosition.getRow_0());
+                return this.geographicMapCellPositionFactory.getAt_2(jint(oldGeographicMapCellPosition.getColumn_0() - 1), oldGeographicMapCellPosition.getRow_0());
         case 1:
-                return this.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() + 1), oldGeographicMapCellPosition.getRow_0());
+                return this.geographicMapCellPositionFactory.getAt_2(jint(oldGeographicMapCellPosition.getColumn_0() + 1), oldGeographicMapCellPosition.getRow_0());
         case 2:
-                return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() - 1));
+                return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), jint(oldGeographicMapCellPosition.getRow_0() - 1));
         case 3:
-                return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() + 1));
+                return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), jint(oldGeographicMapCellPosition.getRow_0() + 1));
         default:
                 throw ::Exception().jinit_Exception_1("Only Four Directions");
         }
@@ -72,26 +82,26 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
     function getCellPositionNoThrow_2(direction, oldGeographicMapCellPosition) {
         switch (direction) {
         case 0:
-                if (((oldGeographicMapCellPosition.getColumn_0() - 1) >= 0)) {
-                    return this.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() - 1), oldGeographicMapCellPosition.getRow_0());
+                if ((jint(oldGeographicMapCellPosition.getColumn_0() - 1) >= 0)) {
+                    return this.geographicMapCellPositionFactory.getAt_2(jint(oldGeographicMapCellPosition.getColumn_0() - 1), oldGeographicMapCellPosition.getRow_0());
                 } else {
                     return ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
                 }
         case 1:
-                if (((oldGeographicMapCellPosition.getColumn_0() + 1) < this.getAllBinaryTiledLayer_0().getColumns_0())) {
-                    return this.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() + 1), oldGeographicMapCellPosition.getRow_0());
+                if ((jint(oldGeographicMapCellPosition.getColumn_0() + 1) < this.getAllBinaryTiledLayer_0().getColumns_0())) {
+                    return this.geographicMapCellPositionFactory.getAt_2(jint(oldGeographicMapCellPosition.getColumn_0() + 1), oldGeographicMapCellPosition.getRow_0());
                 } else {
                     return ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
                 }
         case 2:
-                if (((oldGeographicMapCellPosition.getRow_0() - 1) >= 0)) {
-                    return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() - 1));
+                if ((jint(oldGeographicMapCellPosition.getRow_0() - 1) >= 0)) {
+                    return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), jint(oldGeographicMapCellPosition.getRow_0() - 1));
                 } else {
                     return ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
                 }
         case 3:
-                if (((oldGeographicMapCellPosition.getRow_0() + 1) < this.getAllBinaryTiledLayer_0().getRows_0())) {
-                    return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() + 1));
+                if ((jint(oldGeographicMapCellPosition.getRow_0() + 1) < this.getAllBinaryTiledLayer_0().getRows_0())) {
+                    return this.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), jint(oldGeographicMapCellPosition.getRow_0() + 1));
                 } else {
                     return ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
                 }
@@ -158,8 +168,8 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
         local allBinaryTiledLayer = this.getAllBinaryTiledLayer_0();
         local i_columnMin = this.mathUtil.abs_1(jint(x / allBinaryTiledLayer.getCellHeight_0()));
         local i_rowMin = this.mathUtil.abs_1(jint(y / allBinaryTiledLayer.getCellWidth_0()));
-        local i_columnMax = (this.mathUtil.abs_1(jint(x2 / allBinaryTiledLayer.getCellHeight_0())) + 1);
-        local i_rowMax = (this.mathUtil.abs_1(jint(y2 / allBinaryTiledLayer.getCellWidth_0())) + 1);
+        local i_columnMax = jint(this.mathUtil.abs_1(jint(x2 / allBinaryTiledLayer.getCellHeight_0())) + 1);
+        local i_rowMax = jint(this.mathUtil.abs_1(jint(y2 / allBinaryTiledLayer.getCellWidth_0())) + 1);
         for (local columnIndex = i_columnMin; (columnIndex < i_columnMax); columnIndex++) {
             for (local rowIndex = i_rowMin; (rowIndex < i_rowMax); rowIndex++) {
                 if (((allBinaryTiledLayer.getColumns_0() > columnIndex) && (allBinaryTiledLayer.getRows_0() > rowIndex))) {
@@ -175,8 +185,8 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
         local hasChanged = false;
         local size = cellPositionArray.len();
         local size2 = cellPositionArray[0].len();
-        local xPortion = (layer.getXP_0() / (jint(size - 1)));
-        local yPortion = (layer.getYP_0() / (jint(size - 1)));
+        local xPortion = jint(layer.getXP_0() / (jint(size - 1)));
+        local yPortion = jint(layer.getYP_0() / (jint(size - 1)));
         for (local index = 0; (index < size); index++) {
             for (local index2 = 0; (index2 < size2); index2++) {
                 local x = jint(xPortion * index);
