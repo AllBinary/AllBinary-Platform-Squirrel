@@ -21,12 +21,12 @@ class BottomToTopImageAnimation extends ::ImageSegmentAnimation {
     static jinterfaces = " ";
     startHeight = 0;
     currentHeight = 0;
-    anchor = 0;
+    anchor_pBottomToTopImageAnimation = 0;
 
     function initFields_BottomToTopImageAnimation() {
         ;
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pBottomToTopImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
@@ -63,7 +63,7 @@ class BottomToTopImageAnimation extends ::ImageSegmentAnimation {
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.startHeight, this.getDrawWidth_0(), this.currentHeight, ::Sprite.staticGet_TRANS_NONE(), x, jint(y + this.startHeight), this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.startHeight, this.getDrawWidth_0(), this.currentHeight, ::Sprite.staticGet_TRANS_NONE(), x, jint(y + this.startHeight), this.anchor_pBottomToTopImageAnimation);
     }
 }
 

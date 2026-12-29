@@ -98,36 +98,38 @@ class GeographicMapCellPositionEventHandler extends ::BasicEventHandler {
     
 
     function fireRemoveEvent_1(eventObject) {
-        local list = this.eventListenerInterfaceList;
-        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
-            try {
-                local miniMapLayer = this.list.get_1(index);
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent_1(eventObject);
-            } catch (jcaught1) {
-                jcaught1 = jcatch(jcaught1);
-                if (jinstanceof(jcaught1, "Exception")) {
-                    local e = jcaught1;
-                this.logUtil.put_4(this.commonStrings.EXCEPTION, this, ::EventStrings.getInstance_0().FIRE_EVENT, e);
-                } else {
-                    throw jcaught1;
+        {
+            local list = this.eventListenerInterfaceList;
+            for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
+                try {
+                    local miniMapLayer = this.list.get_1(index);
+                    miniMapLayer.onRemoveGeographicMapCellPositionEvent_1(eventObject);
+                } catch (jcaught1) {
+                    jcaught1 = jcatch(jcaught1);
+                    if (jinstanceof(jcaught1, "Exception")) {
+                        local e = jcaught1;
+                    this.logUtil.put_4(this.commonStrings.EXCEPTION, this, ::EventStrings.getInstance_0().FIRE_EVENT, e);
+                    } else {
+                        throw jcaught1;
+                    }
                 }
             }
-        }
-        local eventListenerInterface = null;
-        local geographicMapCellPositionEventListenerInterface = null;
-        local size = list.size_0();
-        for (local index = 0; (index < size); index++) {
-            try {
-                eventListenerInterface = list.get_1(index);
-                geographicMapCellPositionEventListenerInterface = (eventListenerInterface);
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent_1(eventObject);
-            } catch (jcaught2) {
-                jcaught2 = jcatch(jcaught2);
-                if (jinstanceof(jcaught2, "Exception")) {
-                    local e = jcaught2;
-                this.logUtil.put_4(this.commonStrings.EXCEPTION, this, ::EventStrings.getInstance_0().FIRE_EVENT, e);
-                } else {
-                    throw jcaught2;
+            local eventListenerInterface = null;
+            local geographicMapCellPositionEventListenerInterface = null;
+            local size = list.size_0();
+            for (local index = 0; (index < size); index++) {
+                try {
+                    eventListenerInterface = list.get_1(index);
+                    geographicMapCellPositionEventListenerInterface = (eventListenerInterface);
+                    geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent_1(eventObject);
+                } catch (jcaught2) {
+                    jcaught2 = jcatch(jcaught2);
+                    if (jinstanceof(jcaught2, "Exception")) {
+                        local e = jcaught2;
+                    this.logUtil.put_4(this.commonStrings.EXCEPTION, this, ::EventStrings.getInstance_0().FIRE_EVENT, e);
+                    } else {
+                        throw jcaught2;
+                    }
                 }
             }
         }

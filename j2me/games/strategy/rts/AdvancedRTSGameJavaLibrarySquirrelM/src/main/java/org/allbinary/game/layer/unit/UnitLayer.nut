@@ -23,7 +23,7 @@ class UnitLayer extends ::AdvancedRTSGameLayer {
     basicColorFactory = null;
     groupCommonFactory = null;
     layerPartialCellPositionsUtil = null;
-    layerDistanceUtil = null;
+    layerDistanceUtil_pUnitLayer = null;
     angleFactory = null;
     cellPositionFactory = null;
     maxResourceLoad = 0;
@@ -55,7 +55,7 @@ class UnitLayer extends ::AdvancedRTSGameLayer {
         this.basicColorFactory = ::BasicColorFactory.getInstance_0();
         this.groupCommonFactory = ::GroupCommonFactory.getInstance_0();
         this.layerPartialCellPositionsUtil = ::LayerPartialCellPositionsUtil.getInstance_0();
-        this.layerDistanceUtil = ::LayerDistanceUtil.getInstance_0();
+        this.layerDistanceUtil_pUnitLayer = ::LayerDistanceUtil.getInstance_0();
         this.angleFactory = ::AngleFactory.getInstance_0();
         this.cellPositionFactory = ::CellPositionFactory.getInstance_0();
         ;
@@ -269,7 +269,7 @@ class UnitLayer extends ::AdvancedRTSGameLayer {
         for (local index = jint(pathsList.size_0() - 1); (index >= 0); index--) {
             local geographicMapCellPositionBasicArrayList = pathsList.get_1(index);
             local geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get_1(jint(geographicMapCellPositionBasicArrayList.size_0() - 1));
-            currentDistance = this.layerDistanceUtil.getDistanceAt_2(this, geographicMapCellPosition.getMidPoint_0());
+            currentDistance = this.layerDistanceUtil_pUnitLayer.getDistanceAt_2(this, geographicMapCellPosition.getMidPoint_0());
             if ((currentDistance < shortestDistance)) {
                 shortestDistance = currentDistance;
                 closestIndex = index;
@@ -356,7 +356,7 @@ class UnitLayer extends ::AdvancedRTSGameLayer {
 
     function teleportTo_1(geographicMapCellPosition) {
         local point = geographicMapCellPosition.getMidPoint_0();
-        this.setPosition_3(jint(point.getX_0() - this.getHalfWidth_0()), jint(point.getY_0() - this.getHalfHeight_0()), this.z);
+        this.setPosition_3((point.getX_0() - this.getHalfWidth_0()), (point.getY_0() - this.getHalfHeight_0()), this.z);
     }
     
 
@@ -473,8 +473,8 @@ class UnitLayer extends ::AdvancedRTSGameLayer {
         local waypointBehaviorBase = this.waypointBehaviorBase;
         local nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0();
         local point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0();
-        local dx = jint((jint(this.getXP_0() + this.getHalfWidth_0())) - point.getX_0());
-        local dy = jint((jint(this.getYP_0() + this.getHalfHeight_0())) - point.getY_0());
+        local dx = (((this.getXP_0() + this.getHalfWidth_0())) - point.getX_0());
+        local dy = (((this.getYP_0() + this.getHalfHeight_0())) - point.getY_0());
         this.rtsLogHelper.trackTo_5(this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason);
         this.trackToDXY_2(dx, dy);
     }

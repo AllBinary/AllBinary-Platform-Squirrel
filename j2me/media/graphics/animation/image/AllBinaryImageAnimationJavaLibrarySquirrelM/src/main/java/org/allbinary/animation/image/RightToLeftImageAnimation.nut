@@ -21,12 +21,12 @@ class RightToLeftImageAnimation extends ::ImageSegmentAnimation {
     static jinterfaces = " ";
     startWidth = 0;
     currentWidth = 0;
-    anchor = 0;
+    anchor_pRightToLeftImageAnimation = 0;
 
     function initFields_RightToLeftImageAnimation() {
         ;
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pRightToLeftImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
@@ -63,7 +63,7 @@ class RightToLeftImageAnimation extends ::ImageSegmentAnimation {
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.startWidth, this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), jint(x + this.startWidth), y, this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.startWidth, this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), jint(x + this.startWidth), y, this.anchor_pRightToLeftImageAnimation);
     }
 }
 

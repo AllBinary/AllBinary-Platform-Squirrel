@@ -20,11 +20,11 @@ class LeftToRightImageAnimation extends ::ImageSegmentAnimation {
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
     currentWidth = 0;
-    anchor = 0;
+    anchor_pLeftToRightImageAnimation = 0;
 
     function initFields_LeftToRightImageAnimation() {
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pLeftToRightImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
@@ -71,7 +71,7 @@ class LeftToRightImageAnimation extends ::ImageSegmentAnimation {
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), x, y, this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), x, y, this.anchor_pLeftToRightImageAnimation);
     }
 }
 

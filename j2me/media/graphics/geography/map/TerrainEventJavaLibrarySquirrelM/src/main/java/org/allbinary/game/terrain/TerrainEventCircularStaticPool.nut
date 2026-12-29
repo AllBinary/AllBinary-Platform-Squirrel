@@ -20,9 +20,11 @@ class TerrainEventCircularStaticPool extends ::JObject {
     static jpackage = "org.allbinary.game.terrain";
     static jinterfaces = " ";
     static jclinitstate = [0, "TerrainEventCircularStaticPool"];
+    lockObject = null;
     EVENT_POOL = null;
 
     function initFields_TerrainEventCircularStaticPool() {
+        this.lockObject = ::JObject().jinit_JObject_0();
         this.EVENT_POOL = ::AllBinaryEventCircularPool().jinit_AllBinaryEventCircularPool_1(20);
     }
 
@@ -64,9 +66,11 @@ class TerrainEventCircularStaticPool extends ::JObject {
     
 
     function getNext_1(basicTerrainInfo) {
-        local trackingEvent = this.EVENT_POOL.getNextInstance_0();
-        trackingEvent.setBasicTerrainInfoForCircularStaticPool_1(basicTerrainInfo);
-        return trackingEvent;
+        {
+            local trackingEvent = this.EVENT_POOL.getNextInstance_0();
+            trackingEvent.setBasicTerrainInfoForCircularStaticPool_1(basicTerrainInfo);
+            return trackingEvent;
+        }
     }
 }
 

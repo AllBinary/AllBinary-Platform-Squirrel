@@ -19,6 +19,7 @@ class MiniMapLayer extends ::AllBinaryLayer {
     static jclassname = "MiniMapLayer";
     static jpackage = "org.allbinary.game.layer.geographic.map";
     static jinterfaces = " GeographicMapCellPositionEventListenerInterface ";
+    lockObject = null;
     allBinaryTiledLayer = null;
     geographicMapCellPositionFactory = null;
     list = null;
@@ -27,6 +28,7 @@ class MiniMapLayer extends ::AllBinaryLayer {
     animationInterface = null;
 
     function initFields_MiniMapLayer() {
+        this.lockObject = ::SynchObject().jinit_SynchObject_0();
         ;
         ;
         ;
@@ -62,38 +64,42 @@ class MiniMapLayer extends ::AllBinaryLayer {
     
 
     function onRemoveGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent) {
-        local colorCompositeInterface = geographicMapCellPositionEvent.getSource_0();
-        local index = this.list.indexOf_1(colorCompositeInterface);
-        if ((index >= 0)) {
-            this.list.removeAt_1(index);
-            this.basicColorList.removeAt_1(index);
-            this.positionList.removeAt_1(index);
+        {
+            local colorCompositeInterface = geographicMapCellPositionEvent.getSource_0();
+            local index = this.list.indexOf_1(colorCompositeInterface);
+            if ((index >= 0)) {
+                this.list.removeAt_1(index);
+                this.basicColorList.removeAt_1(index);
+                this.positionList.removeAt_1(index);
+            }
         }
     }
     
 
     function onGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent) {
-        local colorCompositeInterface = geographicMapCellPositionEvent.getSource_0();
-        local layerIndex = jint(-1);
-        local size = this.list.size_0();
-        local nextColorCompositeInterface = null;
-        for (local index = 0; (index < size); index++) {
-            nextColorCompositeInterface = this.list.get_1(index);
-            if ((nextColorCompositeInterface == colorCompositeInterface)) {
-                layerIndex = index;
-                break;
+        {
+            local colorCompositeInterface = geographicMapCellPositionEvent.getSource_0();
+            local layerIndex = jint(-1);
+            local size = this.list.size_0();
+            local nextColorCompositeInterface = null;
+            for (local index = 0; (index < size); index++) {
+                nextColorCompositeInterface = this.list.get_1(index);
+                if ((nextColorCompositeInterface == colorCompositeInterface)) {
+                    layerIndex = index;
+                    break;
+                }
             }
-        }
-        local geographicMapCellPosition = this.geographicMapCellPositionFactory.getInstance_1(geographicMapCellPositionEvent.getGeographicMapCellPosition_0());
-        local point = geographicMapCellPosition.getPoint_0();
-        if ((layerIndex == jint(-1))) {
-            this.list.add_1(colorCompositeInterface);
-            local basicColor = colorCompositeInterface.getBasicColorP_0();
-            this.basicColorList.add_1(basicColor);
-            this.positionList.add_1(point);
-            layerIndex = jint(this.basicColorList.size_0() - 1);
-        } else {
-            this.positionList.set_2(layerIndex, point);
+            local geographicMapCellPosition = this.geographicMapCellPositionFactory.getInstance_1(geographicMapCellPositionEvent.getGeographicMapCellPosition_0());
+            local point = geographicMapCellPosition.getPoint_0();
+            if ((layerIndex == jint(-1))) {
+                this.list.add_1(colorCompositeInterface);
+                local basicColor = colorCompositeInterface.getBasicColorP_0();
+                this.basicColorList.add_1(basicColor);
+                this.positionList.add_1(point);
+                layerIndex = jint(this.basicColorList.size_0() - 1);
+            } else {
+                this.positionList.set_2(layerIndex, point);
+            }
         }
     }
     

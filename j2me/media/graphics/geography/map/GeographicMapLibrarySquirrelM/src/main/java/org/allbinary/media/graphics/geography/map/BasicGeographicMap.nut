@@ -23,7 +23,7 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
     mathUtil = null;
     geographicMapCellPositionFactory = null;
     geographicMapCellPositionFactoryInterface = null;
-    geographicMapCellTypeFactory = null;
+    geographicMapCellTypeFactory_pBasicGeographicMap = null;
 
     function initFields_BasicGeographicMap() {
         this.mathUtil = ::MathUtil.getInstance_0();
@@ -58,7 +58,7 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
         this.initFields_BasicGeographicMap();
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
         this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance_1(this);
-        this.geographicMapCellTypeFactory = geographicMapCellTypeFactory;
+        this.geographicMapCellTypeFactory_pBasicGeographicMap = geographicMapCellTypeFactory;
         return this;
     }
     
@@ -218,7 +218,7 @@ class BasicGeographicMap extends ::SimpleGeographicMap {
     
 
     function getGeographicMapCellTypeFactory_0() {
-        return this.geographicMapCellTypeFactory;
+        return this.geographicMapCellTypeFactory_pBasicGeographicMap;
     }
     
 

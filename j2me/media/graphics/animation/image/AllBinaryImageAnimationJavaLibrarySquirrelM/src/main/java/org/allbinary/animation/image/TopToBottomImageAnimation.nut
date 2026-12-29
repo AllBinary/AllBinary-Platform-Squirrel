@@ -20,11 +20,11 @@ class TopToBottomImageAnimation extends ::ImageSegmentAnimation {
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
     currentHeight = 0;
-    anchor = 0;
+    anchor_pTopToBottomImageAnimation = 0;
 
     function initFields_TopToBottomImageAnimation() {
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pTopToBottomImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
@@ -71,7 +71,7 @@ class TopToBottomImageAnimation extends ::ImageSegmentAnimation {
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.getStartY_0(), this.getDrawWidth_0(), this.currentHeight, ::Sprite.staticGet_TRANS_NONE(), x, y, this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.getStartY_0(), this.getDrawWidth_0(), this.currentHeight, ::Sprite.staticGet_TRANS_NONE(), x, y, this.anchor_pTopToBottomImageAnimation);
     }
 }
 
