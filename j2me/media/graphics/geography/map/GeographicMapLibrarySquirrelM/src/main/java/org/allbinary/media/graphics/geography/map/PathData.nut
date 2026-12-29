@@ -15,46 +15,47 @@
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
 
-class PathData extends ::JObject {
-    static jclassname = "PathData";
+class GeographicPathData extends ::JObject {
+    static joriginalname_GeographicPathData = "org.allbinary.media.graphics.geography.map.PathData";
+    static jclassname = "GeographicPathData";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
-    static jclinitstate = [0, "PathData"];
+    static jclinitstate = [0, "GeographicPathData"];
     OFFSET = 0;
 
-    function initFields_PathData() {
+    function initFields_GeographicPathData() {
         this.OFFSET = 400;
     }
 
-    function jinit_PathData_0() {
-        if (::PathData.jclinitstate[0] != 3) jclinit(::PathData);
+    function jinit_GeographicPathData_0() {
+        if (::GeographicPathData.jclinitstate[0] != 3) jclinit(::GeographicPathData);
         base.jinit_JObject_0();
-        this.initFields_PathData();
+        this.initFields_GeographicPathData();
         return this;
     }
     function staticGet_instance() {
-        if (::PathData.jclinitstate[0] != 3) {
-            jclinit(::PathData);
-            if (!("PathData.instance" in ::jstatic)) {
-                ::jstatic["PathData.instance"] <- null;
-                ::jstatic["PathData.instance"] <- ::PathData().jinit_PathData_0();
+        if (::GeographicPathData.jclinitstate[0] != 3) {
+            jclinit(::GeographicPathData);
+            if (!("GeographicPathData.instance" in ::jstatic)) {
+                ::jstatic["GeographicPathData.instance"] <- null;
+                ::jstatic["GeographicPathData.instance"] <- ::GeographicPathData().jinit_GeographicPathData_0();
             }
         }
-        return ::jstatic["PathData.instance"];
+        return ::jstatic["GeographicPathData.instance"];
     }
     function staticSet_instance(value) {
-        if (::PathData.jclinitstate[0] != 3) jclinit(::PathData);
-        ::jstatic["PathData.instance"] <- value;
+        if (::GeographicPathData.jclinitstate[0] != 3) jclinit(::GeographicPathData);
+        ::jstatic["GeographicPathData.instance"] <- value;
         return value;
     };
 
     function jstaticinit() {
-        jstaticfields(::PathData, ["instance"]);
+        jstaticfields(::GeographicPathData, ["instance"]);
     }
     
 
     function getInstance_0() {
-        return ::PathData.staticGet_instance();
+        return ::GeographicPathData.staticGet_instance();
     }
 }
 
